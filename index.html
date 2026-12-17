@@ -108,6 +108,24 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .therm{display:flex;align-items:center;gap:12px;margin-top:14px}
 .therm input{accent-color:#ff6b5a;padding:0;border:0;background:none}
 .therm b{font-family:"Baloo 2",Nunito,sans-serif;font-size:30px;width:2ch;text-align:center}
+/* self */
+#v-self{grid-template-columns:minmax(0,1fr);gap:36px}
+.wrow{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){.wrow{grid-template-columns:minmax(0,1fr)}}
+#wheel{width:100%;max-width:420px;display:block;margin:auto}
+#wheelG{transform-box:fill-box;transform-origin:center;transition:transform 3.4s cubic-bezier(.15,.85,.2,1)}
+#wheelG text{font:800 10.5px Nunito,system-ui,sans-serif;fill:#1d2b2e}
+.scard{border-radius:24px;overflow:hidden;background:var(--surf2)}
+.scard .qhead h2{font-size:24px}
+.jo{border-top:3px dashed var(--line);padding-top:28px}
+.jtabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.jtabs button[aria-pressed=true]{background:#1d2b2e;color:#fff}
+.qual .chip[aria-pressed=true]{background:#ff6b8a;color:#fff}
+.jres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:12px}
+.jres .card h3{font-size:26px;margin-bottom:8px}
+.grp{margin:10px 0}.grp p{margin:0 0 6px;font-weight:800}
+.grp .chips span{background:var(--surf);border-radius:999px;padding:6px 12px;font-weight:700}
+.grp.g1 .chips span{background:#ffc23d;color:#1d2b2e}.grp.g2 .chips span{background:#ff6b8a;color:#fff}
 /* cartas */
 #v-cartas{grid-template-columns:minmax(0,1fr);max-width:820px}
 #cList{list-style:none;padding:0;display:grid;gap:8px}
@@ -128,6 +146,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 <nav class="tabs" role="tablist">
   <button role="tab" data-v="trilha" data-trail="eu" aria-selected="true">Trilha Quem sou eu</button>
   <button role="tab" data-v="trilha" data-trail="sent" aria-selected="false">Trilha dos Sentimentos</button>
+  <button role="tab" data-v="self" aria-selected="false">Meu Self</button>
   <button role="tab" data-v="corpo" aria-selected="false">Mapa do corpo</button>
   <button role="tab" data-v="humor" aria-selected="false">Como estou</button>
   <button role="tab" data-v="cartas" aria-selected="false">Cartas</button>
@@ -182,6 +201,29 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   </section>
 
   <section id="v-humor" class="view"></section>
+
+  <section id="v-self" class="view">
+    <div class="wrow">
+      <div class="wbox">
+        <svg id="wheel" viewBox="-115 -122 230 237" role="img" aria-label="Roleta do Self">
+          <g id="wheelG"></g>
+          <path d="M-11 -121 L11 -121 L0 -98 Z" fill="#1d2b2e" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+          <circle r="18" fill="#fff" stroke="#1d2b2e" stroke-width="4"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="sec">Roleta do Self</h2>
+        <p class="note" style="margin-top:0">Self é o jeito como a gente se vê, se sente e se cuida. Qualquer um pode girar.</p>
+        <button class="pri" id="spin" type="button" style="font-size:20px;padding:12px 26px">Girar a roleta</button>
+        <div id="spinCard" style="margin-top:16px"></div>
+      </div>
+    </div>
+    <div class="jo">
+      <h2 class="sec">Espelho das qualidades</h2>
+      <p class="note" style="margin-top:0">Cada um escolhe, em segredo, até 5 qualidades para si e até 5 para o outro. Quando os dois terminarem, o espelho mostra tudo.</p>
+      <div id="joBox"></div>
+    </div>
+  </section>
 
   <section id="v-cartas" class="view">
     <h2 class="sec">Cartas do jogo</h2>
@@ -427,6 +469,65 @@ pergunte:{n:'Sua vez de perguntar!',sq:'Pergunte!',c:'#63cfc6',cards:[
 'Faça uma pergunta e tente adivinhar a resposta antes. Acertou?',
 'Escolha uma carta que já saiu no jogo e faça a mesma pergunta para o outro jogador.']}
 });
+Object.assign(CAT,{
+espelho:{n:'Espelho',sq:'Espelho',c:'#b49bff',cards:[
+'Quando você se olha no espelho, qual a primeira coisa que você pensa?',
+'Se você fosse se descrever para alguém que nunca te viu, o que diria?',
+'O que você mais gosta na sua aparência?',
+'Você acha que se vê do mesmo jeito que os outros te veem?',
+'Em que dias você se sente mais bem consigo? O que acontece nesses dias?',
+'Qual o seu jeito favorito de se vestir? O que ele mostra sobre você?',
+'Se a sua autoestima fosse uma bateria, quanto ela estaria carregada hoje, de 0 a 100%?',
+'O que faz você se sentir bem com você mesmo(a)?',
+'Se o espelho pudesse falar, o que você gostaria que ele te dissesse?']},
+selfie:{n:'Selfie e filtros',sq:'Selfie',c:'#ff8fb1',cards:[
+'Você gosta de tirar selfie? Por quê?',
+'Quantas fotos você tira até escolher uma? O que faz você escolher aquela?',
+'Você usa filtro nas fotos? Qual e por quê?',
+'O que muda numa foto com filtro? E o que não muda?',
+'Você acha que as fotos que as pessoas postam mostram a vida delas de verdade?',
+'Já se comparou com alguém que viu na internet? Como você se sentiu?',
+'Conte de uma foto sua de que você gosta muito. O que ela tem de especial?',
+'Se você postasse uma foto que mostrasse quem você é por dentro, sem aparecer o rosto, o que ela teria?',
+'Curtidas mostram o quanto uma pessoa vale? O que você acha?',
+'Se pudesse inventar um filtro que mostrasse uma qualidade sua, qual seria?']},
+meucorpo:{n:'Meu corpo',sq:'Meu corpo',c:'#ffa94d',cards:[
+'Diga 3 coisas que o seu corpo te deixa fazer e que você curte.',
+'Qual parte do seu corpo te ajuda no que você mais gosta de fazer?',
+'O que você faz para cuidar do seu corpo?',
+'Seu corpo vai mudando conforme você cresce. O que você tem percebido?',
+'Quando alguém comenta sobre o corpo de outra pessoa, o que você pensa?',
+'Se você fosse agradecer ao seu corpo por algo hoje, o que diria?',
+'Qual movimento você adora fazer? Dançar, correr, nadar, pular…?',
+'Corpos são todos diferentes. Por que você acha que é assim?']},
+elogios:{n:'Elogios',sq:'Elogios',c:'#ffd24d',cards:[
+'Faça um elogio para você mesmo(a) que não seja sobre a aparência.',
+'Qual foi o melhor elogio que você já recebeu?',
+'Faça um elogio para o outro jogador.',
+'Diga uma coisa que você fez esta semana e que merece um parabéns.',
+'Qual elogio você gostaria de ouvir mais vezes?',
+'Complete: eu gosto do meu jeito de…',
+'É fácil ou difícil receber um elogio? O que você faz quando recebe um?']},
+outros:{n:'Os outros e eu',sq:'Os outros',c:'#5cb8ff',cards:[
+'A opinião de quem é mais importante para você?',
+'Já se sentiu diferente dos outros? Como foi?',
+'O que você faz quando alguém fala algo chato sobre você?',
+'Já deixou de fazer algo por causa do que iam pensar? Conte.',
+'Ser diferente é bom ou ruim? Por quê?',
+'Quem são as pessoas que fazem você se sentir bem do jeito que você é?',
+'Você é a mesma pessoa em casa, na escola e na internet? O que muda?']},
+gentileza:{n:'Gentileza comigo',sq:'Gentileza',c:'#5ed39a',cards:[
+'Se uma amiga estivesse se achando feia, o que você diria para ela?',
+'Quando você erra, o que você fala para si mesmo(a)? Você falaria isso para um amigo?',
+'Invente uma frase gentil para você lembrar num dia ruim.',
+'Como você se trataria se fosse o seu próprio melhor amigo(a)?',
+'Que conselho você daria para você mesmo(a) com 7 anos?',
+'Qual o seu superpoder de dentro? Algo que não aparece por fora.',
+'O que você faz para se animar quando não está se sentindo bem consigo?']}
+});
+const WHEEL=['espelho','selfie','meucorpo','elogios','outros','gentileza'];
+const QUAL=['Engraçado(a)','Criativo(a)','Corajoso(a)','Gentil','Inteligente','Curioso(a)','Bom amigo(a)','Calmo(a)','Animado(a)','Organizado(a)','Esforçado(a)','Carinhoso(a)','Divertido(a)','Paciente','Honesto(a)','Bom/boa ouvinte','Prestativo(a)','Determinado(a)','Sensível','Responsável','Imaginativo(a)','Educado(a)','Generoso(a)','Alegre','Persistente','Esportista','Artista','Bom/boa em jogos','Protetor(a)','Estiloso(a)'];
+const joNew=()=>({sel:[{self:[],other:[]},{self:[],other:[]}],ready:[false,false],shown:false});
 const TRAIL={eu:{n:'Quem sou eu',cats:['favoritos','personagens','quemsou','pessoas','imagina'],spec:'pergunte'},
 sent:{n:'Trilha dos Sentimentos',cats:['sentir','gostos','corpo','mito','desafio'],spec:'respira'}};
 const CATS=Object.keys(CAT);
@@ -466,7 +567,7 @@ function face(md){
 const SENS=['Coração acelerado','Frio na barriga','Dor de barriga','Falta de ar','Aperto no peito','Mãos suadas','Tremedeira','Dor de cabeça','Músculos duros','Calor no rosto','Vontade de chorar','Tontura','Nó na garganta','Outra coisa'];
 
 // ---------- estado compartilhado ----------
-let S={trail:'eu',players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null};
+let S={trail:'eu',spin:null,jo:joNew(),players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('ts-name','');
 const canAct=p=>!connected||p===me;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
@@ -488,7 +589,8 @@ function draw(cat,p){
 // ---------- animação local ----------
 let disp=[0,0],anim=false,seen={move:'',roll:'',breath:''},first=true;
 function effects(){
-  if(first){first=false;seen={move:S.move?.id||'',roll:S.roll,breath:S.breath};disp=S.players.map(p=>p.pos);return}
+  if(first){first=false;seen={move:S.move?.id||'',roll:S.roll,breath:S.breath,spin:S.spin?.id||''};disp=S.players.map(p=>p.pos);if(S.spin)turnWheel(S.spin.i,false);return}
+  if(S.spin&&S.spin.id!==seen.spin){seen.spin=S.spin.id;turnWheel(S.spin.i,true)}
   if(S.roll!==seen.roll){seen.roll=S.roll;spinDie()}
   if(S.move&&S.move.id!==seen.move){seen.move=S.move.id;walk(S.move)}
   else if(!anim)disp=S.players.map(p=>p.pos);
@@ -583,13 +685,72 @@ function renderMood(){
 }
 function renderCards(){
   const ed=role!=='guest';
-  const cv=$('cCat').value;$('cCat').innerHTML=Object.values(TRAIL).map(T=>`<optgroup label="${T.n}">${T.cats.filter(k=>k!=='mito').map(k=>`<option value="${k}">${CAT[k].n}</option>`).join('')}</optgroup>`).join('');if(cv)$('cCat').value=cv;
+  const cv=$('cCat').value;$('cCat').innerHTML=Object.values(TRAIL).concat({n:'Roleta do Self',cats:WHEEL}).map(T=>`<optgroup label="${T.n}">${T.cats.filter(k=>k!=='mito').map(k=>`<option value="${k}">${CAT[k].n}</option>`).join('')}</optgroup>`).join('');if(cv)$('cCat').value=cv;
   ['cCat','cTxt','cAdd'].forEach(id=>$(id).disabled=!ed);
   $('cNote').textContent=ed?'Crie cartas suas. Elas entram no sorteio e ficam guardadas só neste navegador.':'Quem criou a sala é quem edita as cartas.';
   $('cList').innerHTML=S.custom.map(x=>`<li><span class="tag" style="background:${CAT[x.cat]?.c}">${esc(CAT[x.cat]?.n)}</span><span class="t">${esc(x.t)}</span>${ed?`<button data-cdel="${esc(x.id)}">Apagar</button>`:''}</li>`).join('')||'<li class="note">Nenhuma carta criada ainda.</li>';
   $('cCount').textContent='Cartas prontas: '+CATS.map(k=>`${CAT[k].n} ${CAT[k].cards.length}`).join(' · ');
 }
-function render(){selTabs();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();netUI()}
+// ---------- Meu Self ----------
+let rot=0,spinning=false,joTarget='self',joSolo=1;
+ICON.espelho='<ellipse cx="12" cy="10" rx="6.5" ry="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 18v4M8 22h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>';
+ICON.selfie='<rect x="3" y="7" width="18" height="13" rx="3" fill="currentColor"/><path d="M8 7l1.5-3h5L16 7" fill="currentColor"/><circle cx="12" cy="13.5" r="3.6" fill="#fff"/>';
+ICON.meucorpo=ICON.corpo;ICON.elogios=ICON.gostos;ICON.outros='<circle cx="8" cy="8" r="3" fill="currentColor"/><circle cx="16.5" cy="8" r="3" fill="currentColor"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0zM11 20a5.5 5.5 0 0 1 11 0z" fill="currentColor"/>';ICON.gentileza=ICON.sentir;
+{const g=[];WHEEL.forEach((k,i)=>{const a0=(i*60-90)*Math.PI/180,a1=((i+1)*60-90)*Math.PI/180,m=i*60+30-90;
+  g.push(`<path d="M0 0L${(104*Math.cos(a0)).toFixed(2)} ${(104*Math.sin(a0)).toFixed(2)}A104 104 0 0 1 ${(104*Math.cos(a1)).toFixed(2)} ${(104*Math.sin(a1)).toFixed(2)}Z" fill="${CAT[k].c}" stroke="#fff" stroke-width="3"/>`);
+  g.push(`<g transform="rotate(${m})"><g transform="translate(66 0) rotate(90)"><text text-anchor="middle" y="4">${CAT[k].sq}</text></g><g transform="translate(36 0) rotate(90) translate(-9 -9) scale(.75)" color="#1d2b2e">${ICON[k]||''}</g></g>`)});
+ $('wheelG').innerHTML='<circle r="108" fill="#1d2b2e"/>'+g.join('');}
+function turnWheel(i,animate){
+  const target=(360-(i*60+30))%360;const cur=((rot%360)+360)%360;
+  const g=$('wheelG');
+  if(!animate){g.style.transition='none';rot=target;g.style.transform=`rotate(${rot}deg)`;g.getBoundingClientRect();g.style.transition='';return}
+  rot+=1440+((target-cur+360)%360);spinning=true;g.style.transform=`rotate(${rot}deg)`;renderSelf();
+  setTimeout(()=>{spinning=false;renderSelf()},matchMedia('(prefers-reduced-motion:reduce)').matches?200:3500);
+}
+function spin(){
+  if(spinning)return;
+  const i=Math.floor(Math.random()*WHEEL.length);
+  const p=connected?me:(S.spin?1-S.spin.p:1);
+  S.spin=Object.assign(draw(WHEEL[i],p),{i});S.spin.id=rid();sync();
+}
+function renderSelf(){
+  $('spin').disabled=spinning;
+  const c=S.spin,box=$('spinCard');
+  if(!c||spinning||!CAT[c.cat])box.innerHTML=spinning?'<p class="note">Girando…</p>':'';
+  else{const who=esc(S.players[c.p]?.name),other=esc(S.players[1-c.p]?.name);
+    box.innerHTML=`<div class="scard"><div class="qhead" style="background:${CAT[c.cat].c}">${ic(c.cat,'')}<h2>${CAT[c.cat].n}</h2></div><div class="qbody"><p class="note" style="margin:0 0 6px">Responde: <b style="color:${pcol(c.p)}">${who}</b></p><p class="qtext">${esc(c.text)}</p><p class="note" style="margin:0">Depois ${other} também pode responder.</p></div></div>`}
+  // espelho
+  const J=S.jo,nm=i=>esc(S.players[i].name),Q=i=>esc(QUAL[i]||'');
+  if(J.shown){
+    const grp=(cls,t,a)=>a.length?`<div class="grp ${cls}"><p>${t}</p><div class="chips">${a.map(i=>`<span>${Q(i)}</span>`).join('')}</div></div>`:'';
+    $('joBox').innerHTML=`<div class="jres">${[0,1].map(p=>{const mine=J.sel[p].self,oth=J.sel[1-p].other;
+      const both=mine.filter(x=>oth.includes(x)),seen2=oth.filter(x=>!mine.includes(x)),only=mine.filter(x=>!oth.includes(x));
+      return `<div class="card"><h3 style="color:${pcol(p)}">${nm(p)}</h3>${grp('g1','Vocês dois veem',both)}${grp('g2',`${nm(1-p)} vê em ${nm(p)}`,seen2)}${grp('',`${nm(p)} vê em si`,only)}${!both.length&&!seen2.length&&!only.length?'<p class="note">Nenhuma qualidade escolhida.</p>':''}</div>`}).join('')}</div>
+      <div class="card" style="margin-top:16px"><b>Para conversar:</b> Alguma qualidade te surpreendeu? Qual foi a mais gostosa de ouvir? Tem alguma que você quer cultivar mais?</div>
+      <button id="joAgain" type="button" style="margin-top:12px">Jogar de novo</button>`;
+    return;
+  }
+  const ch=connected?me:joSolo,o=1-ch,sel=J.sel[ch][joTarget];
+  const status=[0,1].map(p=>`${nm(p)}: ${J.ready[p]?'pronto(a)!':`escolheu ${J.sel[p].self.length} para si e ${J.sel[p].other.length} para ${nm(1-p)}`}`).join(' · ');
+  $('joBox').innerHTML=`${connected?'':`<div class="row" style="margin-bottom:8px"><span class="note" style="align-self:center">Quem escolhe agora:</span>${[0,1].map(i=>`<button class="chip" data-josolo="${i}" aria-pressed="${joSolo===i}">${nm(i)}</button>`).join('')}</div>`}
+   <div class="jtabs"><button data-jot="self" aria-pressed="${joTarget==='self'}">${nm(ch)} é…</button><button data-jot="other" aria-pressed="${joTarget==='other'}">${nm(o)} é…</button></div>
+   <p class="note" style="margin:0 0 8px">${sel.length} de 5 escolhidas</p>
+   <div class="chips qual">${QUAL.map((q,i)=>`<button class="chip" data-q="${i}" aria-pressed="${sel.includes(i)}" ${J.ready[ch]?'disabled':''}>${esc(q)}</button>`).join('')}</div>
+   <p class="note">${status}</p>
+   <div class="row">${connected?`<button class="pri" id="joReady" ${J.ready[me]?'disabled':''}>${J.ready[me]?'Esperando o outro…':'Pronto!'}</button>`:`<button class="pri" id="joShow">Mostrar o espelho</button>`}<button id="joReset">Limpar</button></div>`;
+}
+$('spin').onclick=spin;
+$('joBox').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const J=S.jo;
+  if(b.dataset.josolo!=null){joSolo=+b.dataset.josolo;renderSelf();return}
+  if(b.dataset.jot){joTarget=b.dataset.jot;renderSelf();return}
+  const ch=connected?me:joSolo;
+  if(b.dataset.q!=null){if(J.shown||J.ready[ch])return;const q=+b.dataset.q,a=J.sel[ch][joTarget],k=a.indexOf(q);if(k>=0)a.splice(k,1);else if(a.length<5)a.push(q);else return;sync()}
+  else if(b.id==='joReady'){J.ready[me]=true;if(J.ready[0]&&J.ready[1])J.shown=true;sync()}
+  else if(b.id==='joShow'){J.shown=true;sync()}
+  else if(b.id==='joReset'||b.id==='joAgain'){S.jo=joNew();sync()}
+});
+function render(){selTabs();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();renderSelf();netUI()}
 
 // ---------- respiração ----------
 let bT=null;
@@ -671,7 +832,7 @@ function bind(cn){
     if(!m||typeof m!=='object')return;
     if(m.t==='hello'&&role==='host'){S.players[1].name=String(m.name||'Paciente').slice(0,20);sync()}
     else if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){
-      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';S.custom=Array.isArray(S.custom)?S.custom:[];
+      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';if(!S.jo||!Array.isArray(S.jo.sel))S.jo=joNew();S.custom=Array.isArray(S.custom)?S.custom:[];
       effects();render();
     }
   });
