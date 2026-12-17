@@ -126,14 +126,15 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button id="pill" type="button"><i></i><span id="pillTxt">Jogando nesta tela</span></button>
 </header>
 <nav class="tabs" role="tablist">
-  <button role="tab" data-v="trilha" aria-selected="true">Trilha</button>
+  <button role="tab" data-v="trilha" data-trail="eu" aria-selected="true">Trilha Quem sou eu</button>
+  <button role="tab" data-v="trilha" data-trail="sent" aria-selected="false">Trilha dos Sentimentos</button>
   <button role="tab" data-v="corpo" aria-selected="false">Mapa do corpo</button>
   <button role="tab" data-v="humor" aria-selected="false">Como estou</button>
   <button role="tab" data-v="cartas" aria-selected="false">Cartas</button>
 </nav>
 <main>
   <section id="v-trilha" class="view show">
-    <div id="board" aria-label="Tabuleiro"></div>
+    <div><h2 class="sec" id="trailName" style="margin-bottom:12px">Quem sou eu</h2><div id="board" aria-label="Tabuleiro"></div></div>
     <aside class="side">
       <div class="card" id="players"></div>
       <div class="card">
@@ -201,7 +202,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 <div class="ov" id="welcome">
   <div class="dlg">
     <h2>Vamos jogar?</h2>
-    <p style="margin-top:0">Um tabuleiro para conversar sobre sentimentos, gostos e sinais do corpo. Cada um joga do seu computador, ao mesmo tempo.</p>
+    <p style="margin-top:0">Tabuleiros para se conhecer melhor e conversar sobre gostos e sentimentos. Cada um joga do seu computador, ao mesmo tempo.</p>
     <label for="nm"><b>Seu nome</b></label>
     <input id="nm" maxlength="20" autocomplete="off" placeholder="Como quer ser chamado(a)?">
     <div id="wHost" style="display:grid;gap:10px;margin-top:16px">
@@ -258,6 +259,12 @@ respira:'<path d="M3 9c3-3 6 3 9 0s6-3 9 0M3 15c3-3 6 3 9 0s6-3 9 0" stroke="cur
 avanca:'<path d="M4 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
 inicio:'<path d="M6 21V3.5M6 4h11l-2.5 4L17 12H6" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" fill="none"/>',
 chegada:'<path d="M7 3.5h10v5a5 5 0 0 1-10 0zM12 13.5v4M8 21h8M7 5.5H4a3.2 3.2 0 0 0 3.4 4M17 5.5h3a3.2 3.2 0 0 1-3.4 4" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"/>'};
+ICON.favoritos=ICON.gostos;
+ICON.personagens='<rect x="3" y="10" width="18" height="11" rx="2" fill="currentColor"/><path d="M3.2 8.6L18.6 4l1 3.3L4.2 11.9z" fill="currentColor"/>';
+ICON.quemsou='<circle cx="12" cy="12" r="9.3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/><circle cx="15" cy="10" r="1.5" fill="currentColor"/><path d="M8 14.5q4 3.8 8 0" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round"/>';
+ICON.pessoas='<path d="M3 11.5L12 4l9 7.5V21h-6.5v-6h-5v6H3z" fill="currentColor"/>';
+ICON.imagina='<path d="M7 18.5h10a4.3 4.3 0 0 0 .7-8.6A6 6 0 0 0 6.2 9.6 4.5 4.5 0 0 0 7 18.5z" fill="currentColor"/><circle cx="6" cy="21.5" r="1.3" fill="currentColor"/>';
+ICON.pergunte='<path d="M4 4.5h16v11.5h-9.5L5.5 20v-4H4z" fill="currentColor"/>';
 const ic=(k,cls='ic')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 
 const CAT={
@@ -337,11 +344,98 @@ desafio:{n:'Desafio',sq:'Desafio',c:'var(--desafio)',cards:[
 'Escolha uma pessoa importante e diga um sentimento que você tem por ela.',
 'Faça a cara que você faz quando recebe uma notícia muito boa.']}
 };
+Object.assign(CAT,{
+favoritos:{n:'Meus favoritos',sq:'Favoritos',c:'#ffc23d',cards:[
+'Qual desenho ou série você mais gosta de assistir? Conte um pouco sobre ele.',
+'Qual a sua comida favorita? E uma que você não come de jeito nenhum?',
+'Qual jogo você mais gosta de jogar? Pode ser no celular, videogame ou de tabuleiro.',
+'Qual música você ouviria o dia inteiro sem enjoar?',
+'Qual a sua cor favorita? Onde ela aparece nas suas coisas?',
+'Tem algum youtuber, cantor(a) ou artista de que você é fã?',
+'Doce ou salgado? Praia ou piscina? Dia ou noite? Escolha e explique uma.',
+'Qual o melhor filme que você já viu?',
+'Qual matéria da escola você mais curte? E a que você menos curte?',
+'Qual brincadeira ou esporte você mais gosta?',
+'Qual o seu lugar favorito? Pode ser até um cantinho da sua casa.',
+'Tem algum livro, gibi ou mangá de que você gosta?',
+'Qual o seu animal favorito?',
+'Qual a melhor época do ano para você? Férias, Natal, aniversário…?',
+'Qual roupa ou objeto seu você mais gosta?']},
+personagens:{n:'Personagens e histórias',sq:'Personagens',c:'#ff6b5a',cards:[
+'Qual personagem de filme ou desenho você mais admira? O que ele(a) tem de legal?',
+'Se você pudesse ser um personagem por um dia, quem seria?',
+'Qual vilão você acha mais interessante? Por que você acha que ele ficou assim?',
+'Qual personagem se parece com você? Em quê?',
+'Se você pudesse convidar um personagem para jantar na sua casa, quem seria?',
+'Qual personagem você escolheria para ser seu melhor amigo(a)? Por quê?',
+'Qual personagem é muito corajoso? O que ele fez de corajoso?',
+'Se a sua vida fosse um filme, qual seria o nome dele?',
+'Qual personagem você acha que foi injustiçado(a) na história?',
+'Qual cena de filme ou desenho te fez rir muito?',
+'Qual personagem você NÃO queria ser de jeito nenhum? Por quê?',
+'Se você pudesse mudar o final de uma história, qual seria e como ficaria?',
+'Mímica: imite um personagem sem falar o nome. O outro tenta adivinhar!']},
+quemsou:{n:'Quem sou eu',sq:'Quem sou eu',c:'#9b7bff',cards:[
+'Escolha 3 palavras que descrevem você.',
+'O que você sabe fazer muito bem?',
+'O que os seus amigos diriam que é o melhor de você?',
+'O que é mais importante para você num amigo ou numa amiga?',
+'Uma coisa que você aprendeu sozinho(a).',
+'De qual coisa que você fez você tem orgulho?',
+'Para você, o que é ser uma pessoa legal?',
+'O que é justo e o que é injusto para você? Dê um exemplo.',
+'Uma coisa que você gostaria de aprender este ano.',
+'Se você pudesse mudar uma coisa no mundo, o que mudaria?',
+'Você é mais de falar ou de ouvir? Mais agitado(a) ou mais tranquilo(a)?',
+'Uma regra que você acha muito importante e uma que você acha boba.',
+'Complete: eu sou bom/boa em…',
+'O que te faz dar muita risada?',
+'Uma coisa sobre você que pouca gente sabe.',
+'O que você mais gosta em você?']},
+pessoas:{n:'Meu mundo',sq:'Meu mundo',c:'#3fa9f5',cards:[
+'Quem mora na sua casa com você? Conte uma coisa sobre cada um.',
+'Você tem um bicho de estimação ou queria ter? Qual?',
+'Quem é o seu melhor amigo ou amiga? O que vocês gostam de fazer juntos?',
+'Como é um dia normal seu, do acordar até a hora de dormir?',
+'Qual a parte do dia que você mais gosta?',
+'Com quem da família você mais se parece? Em quê?',
+'Quem é uma pessoa da vida real que você admira? Por quê?',
+'O que vocês costumam fazer em família no fim de semana?',
+'Como é a sua escola? O que tem de melhor nela?',
+'Qual o lugar mais legal que você já visitou?',
+'Qual a melhor festa ou comemoração de que você se lembra?',
+'Se você pudesse levar alguém numa viagem dos sonhos, quem levaria?',
+'Mostre na câmera uma coisa do seu quarto de que você gosta muito.']},
+imagina:{n:'Imagina só',sq:'Imagina só',c:'#36b37e',cards:[
+'Se você ganhasse 3 desejos, quais seriam?',
+'Se você fosse um animal, qual seria? Por quê?',
+'Se você inventasse um desenho animado, sobre o que ele seria?',
+'Como seria a sua casa dos sonhos?',
+'Se você pudesse ir para qualquer lugar, de verdade ou de mentira, para onde iria?',
+'O que você quer ser ou fazer quando crescer?',
+'Se você mandasse na escola por um dia, o que faria?',
+'Se você pudesse inventar uma comida nova, como ela seria?',
+'Se você pudesse conversar com um animal, qual escolheria? O que perguntaria?',
+'Se tivesse uma máquina do tempo, você iria para o passado ou para o futuro?',
+'Invente um nome de super-herói para você. Qual seria o seu poder?',
+'Se você fosse um objeto, qual seria?',
+'Se você tivesse um robô ajudante, o que ele faria por você?']},
+pergunte:{n:'Sua vez de perguntar!',sq:'Pergunte!',c:'#63cfc6',cards:[
+'Faça uma pergunta para o outro jogador sobre qualquer coisa que você tenha curiosidade.',
+'Invente uma pergunta do tipo “você prefere…?” para o outro jogador responder.',
+'Pergunte ao outro jogador qual era o desenho favorito dele(a) quando era criança.',
+'Faça uma pergunta e tente adivinhar a resposta antes. Acertou?',
+'Escolha uma carta que já saiu no jogo e faça a mesma pergunta para o outro jogador.']}
+});
+const TRAIL={eu:{n:'Quem sou eu',cats:['favoritos','personagens','quemsou','pessoas','imagina'],spec:'pergunte'},
+sent:{n:'Trilha dos Sentimentos',cats:['sentir','gostos','corpo','mito','desafio'],spec:'respira'}};
 const CATS=Object.keys(CAT);
 const SQN={respira:{sq:'Respira',c:'var(--respira)'},avanca:{sq:'Avance 2',c:'var(--avanca)'},inicio:{sq:'Início',c:'#fff'},chegada:{sq:'Chegada',c:'#ffd76a'}};
 
 const N=30,LAST=N-1,COLS=6;
-const SQ=[];{let k=0;for(let i=0;i<N;i++)SQ.push(i==0?'inicio':i==LAST?'chegada':[7,15,23].includes(i)?'respira':[11,19].includes(i)?'avanca':CATS[k++%CATS.length])}
+const mkSQ=tr=>{const T=TRAIL[tr],a=[];let k=0;for(let i=0;i<N;i++)a.push(i==0?'inicio':i==LAST?'chegada':[7,15,23].includes(i)?T.spec:[11,19].includes(i)?'avanca':T.cats[k++%T.cats.length]);return a};
+const SQS={eu:mkSQ('eu'),sent:mkSQ('sent')};
+const SQ_=()=>SQS[S.trail]||SQS.eu;
 
 const MOODS=[
 {k:'alegre',n:'Alegre',c:'#ffc23d',m:1},{k:'calmo',n:'Calmo(a)',c:'#7fd8d0',m:.5,e:'closed'},
@@ -372,7 +466,7 @@ function face(md){
 const SENS=['Coração acelerado','Frio na barriga','Dor de barriga','Falta de ar','Aperto no peito','Mãos suadas','Tremedeira','Dor de cabeça','Músculos duros','Calor no rosto','Vontade de chorar','Tontura','Nó na garganta','Outra coisa'];
 
 // ---------- estado compartilhado ----------
-let S={players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null};
+let S={trail:'eu',players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('ts-name','');
 const canAct=p=>!connected||p===me;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
@@ -418,9 +512,9 @@ function roll(){
   const p=S.turn;if(!canAct(p))return;
   const d=1+Math.floor(Math.random()*6),from=S.players[p].pos;
   let to=Math.min(from+d,LAST);
-  if(SQ[to]==='avanca')to=Math.min(to+2,LAST);
+  if(SQ_()[to]==='avanca')to=Math.min(to+2,LAST);
   S.die=d;S.roll=rid();S.players[p].pos=to;S.move={p,from,to,id:rid()};
-  const t=SQ[to];
+  const t=SQ_()[to];
   if(to===LAST)S.winner=p;else if(CAT[t])S.card=draw(t,p);else if(t==='respira')S.breath=rid();
   S.turn=1-p;sync();
 }
@@ -428,7 +522,8 @@ function restart(){S.players.forEach(p=>p.pos=0);S.turn=0;S.card=null;S.winner=n
 
 // ---------- render ----------
 function renderBoard(hop=-1){
-  $('board').innerHTML=SQ.map((t,i)=>{
+  $('trailName').textContent=(TRAIL[S.trail]||TRAIL.eu).n;
+  $('board').innerHTML=SQ_().map((t,i)=>{
     const r=Math.floor(i/COLS),c=r%2?COLS-1-i%COLS:i%COLS;
     const m=CAT[t]||SQN[t];
     const pw=[0,1].filter(p=>disp[p]===i).map(p=>`<span class="pawn ${p===hop?'go':''}" style="background:${pcol(p)}" title="${esc(S.players[p].name)}">${esc((S.players[p].name||'?')[0].toUpperCase())}</span>`).join('');
@@ -464,11 +559,12 @@ function renderCard(){
     if(connected)body+=`<p class="note">${[0,1].map(i=>`${esc(S.players[i].name)}: ${i in vs||String(i) in vs?(done?(vs[i]?'Verdade':'Mito'):'já escolheu'):'pensando…'}`).join(' · ')}</p>`;
     if(done)body+=`<div class="reveal"><b>${c.ans?'Verdade!':'Mito!'}</b><p style="margin:4px 0 0">${esc(c.exp)}</p></div>`;
     else body+=`<button data-act="show">Revelar resposta</button> `;
-  }else body+=`<p class="note">Depois que ${who} responder, ${other} também pode contar a sua.</p>`;
+  }else if(c.cat==='pergunte')body+=`<p class="note">${who} pergunta e ${other} responde.</p>`;
+  else body+=`<p class="note">Depois que ${who} responder, ${other} também pode contar a sua.</p>`;
   body+=`<div class="row" style="margin-top:12px"><button class="pri" data-act="close">Pronto, próxima jogada</button></div>`;
   $('qcard').innerHTML=`<div class="qhead" style="background:${m.c}">${ic(c.cat,'')}<h2>${m.n}</h2></div><div class="qbody">${body}</div>`;
 }
-let sens=SENS[0],soloMarker=1;
+let view='trilha',sens=SENS[0],soloMarker=1;
 function renderBody(){
   $('who').innerHTML=connected?'':'<span class="note" style="align-self:center">Quem marca:</span>'+[0,1].map(i=>`<button class="chip" data-who="${i}" aria-pressed="${soloMarker===i}"><span class="dot" style="display:inline-block;width:16px;height:16px;vertical-align:-3px;background:${pcol(i)}"></span> ${esc(S.players[i].name)}</button>`).join('');
   $('chips').innerHTML=SENS.map(s=>`<button class="chip" data-sens="${esc(s)}" aria-pressed="${s===sens}">${esc(s)}</button>`).join('');
@@ -487,13 +583,13 @@ function renderMood(){
 }
 function renderCards(){
   const ed=role!=='guest';
-  $('cCat').innerHTML=['sentir','gostos','corpo','desafio'].map(k=>`<option value="${k}">${CAT[k].n}</option>`).join('');
+  const cv=$('cCat').value;$('cCat').innerHTML=Object.values(TRAIL).map(T=>`<optgroup label="${T.n}">${T.cats.filter(k=>k!=='mito').map(k=>`<option value="${k}">${CAT[k].n}</option>`).join('')}</optgroup>`).join('');if(cv)$('cCat').value=cv;
   ['cCat','cTxt','cAdd'].forEach(id=>$(id).disabled=!ed);
   $('cNote').textContent=ed?'Crie cartas suas. Elas entram no sorteio e ficam guardadas só neste navegador.':'Quem criou a sala é quem edita as cartas.';
   $('cList').innerHTML=S.custom.map(x=>`<li><span class="tag" style="background:${CAT[x.cat]?.c}">${esc(CAT[x.cat]?.n)}</span><span class="t">${esc(x.t)}</span>${ed?`<button data-cdel="${esc(x.id)}">Apagar</button>`:''}</li>`).join('')||'<li class="note">Nenhuma carta criada ainda.</li>';
   $('cCount').textContent='Cartas prontas: '+CATS.map(k=>`${CAT[k].n} ${CAT[k].cards.length}`).join(' · ');
 }
-function render(){renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();netUI()}
+function render(){selTabs();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();netUI()}
 
 // ---------- respiração ----------
 let bT=null;
@@ -514,9 +610,13 @@ const breathWatch=()=>{if(S.breath&&S.breath!==seen.breath&&!anim){seen.breath=S
 $('roll').onclick=roll;
 $('bRestart').onclick=()=>{if(S.winner!=null||S.players.some(p=>p.pos))restart()};
 $('bBreath').onclick=()=>{S.breath=rid();sync()};
+function selTabs(){
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===view&&(!x.dataset.trail||x.dataset.trail===(S.trail||'eu'))));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id==='v-'+view));
+}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
-  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id==='v-'+b.dataset.v));
+  view=b.dataset.v;
+  if(b.dataset.trail&&b.dataset.trail!==S.trail){S.trail=b.dataset.trail;restart()}else selTabs();
 });
 $('qcard').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -571,7 +671,7 @@ function bind(cn){
     if(!m||typeof m!=='object')return;
     if(m.t==='hello'&&role==='host'){S.players[1].name=String(m.name||'Paciente').slice(0,20);sync()}
     else if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){
-      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];S.custom=Array.isArray(S.custom)?S.custom:[];
+      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';S.custom=Array.isArray(S.custom)?S.custom:[];
       effects();render();
     }
   });
