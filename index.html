@@ -51,6 +51,9 @@ main{background:var(--surf);padding:clamp(14px,2.5vw,28px) max(4vw,16px) 40px;mi
 .pl.turn{background:var(--surf);box-shadow:0 0 0 3px var(--focus)}
 .pl input{padding:6px 10px}
 .dot{flex:none;width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 0 #0003}
+#turnTxt .cnt{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;color:#fff;font-size:30px;margin-top:6px;animation:pop .35s}
+@keyframes pop{from{transform:scale(.4)}}
+#turnTxt small{font-size:18px}
 #turnTxt{font-family:"Baloo 2",Nunito,sans-serif;font-size:22px;font-weight:800;text-align:center}
 .dierow{display:flex;gap:14px;align-items:center;justify-content:center}
 .die{width:84px;height:84px;background:#fff;border-radius:18px;box-shadow:inset 0 -6px 0 #0002,0 4px 0 #0003;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12px;gap:4px}
@@ -663,15 +666,17 @@ function effects(){
   if(S.move&&S.move.id!==seen.move){seen.move=S.move.id;walk(S.move)}
   else if(!anim)disp=S.players.map(p=>p.pos);
 }
+let wk=null;
 function walk(mv){
-  anim=true;let cur=mv.from;disp[mv.p]=cur;
+  anim=true;let cur=mv.from;disp[mv.p]=cur;wk={p:mv.p,d:S.die,k:0};render();
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const step=()=>{
-    if(cur<mv.to){cur++;disp[mv.p]=cur;renderBoard(mv.p);setTimeout(step,matchMedia('(prefers-reduced-motion:reduce)').matches?60:280)}
-    else{anim=false;disp=S.players.map(p=>p.pos);render()}
+    if(cur<mv.to){cur++;wk.k++;disp[mv.p]=cur;renderBoard(mv.p);renderSide();setTimeout(step,rm?150:750)}
+    else setTimeout(()=>{anim=false;wk=null;disp=S.players.map(p=>p.pos);render()},rm?300:1400);
   };
-  setTimeout(step,650);
+  setTimeout(step,rm?400:1800);
 }
-function spinDie(){const d=$('die');d.classList.add('spin');let n=0;const t=setInterval(()=>{dieFace(1+Math.floor(Math.random()*6));if(++n>7){clearInterval(t);d.classList.remove('spin');dieFace(S.die)}},70)}
+function spinDie(){const d=$('die');d.classList.add('spin');let n=0;const t=setInterval(()=>{dieFace(1+Math.floor(Math.random()*6));if(++n>14){clearInterval(t);d.classList.remove('spin');dieFace(S.die);if(anim)renderSide()}},85)}
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 function dieFace(v){$('die').innerHTML=Array.from({length:9},(_,i)=>`<span class="${PIPS[v]?.includes(i)?'v':''}"></span>`).join('');$('die').setAttribute('aria-label','Dado: '+v)}
 
@@ -705,6 +710,7 @@ function renderPlayers(){
 }
 function renderSide(){
   const p=S.turn,nm=esc(S.players[p].name);
+  if(anim&&wk){$('turnTxt').innerHTML=$('die').classList.contains('spin')?`${esc(S.players[wk.p].name)} jogou o dado…`:`${esc(S.players[wk.p].name)} tirou ${wk.d}!${wk.k?`<br><span class="cnt" style="background:${pcol(wk.p)}">${wk.k}</span>${wk.k>wk.d?' <small>Avance 2!</small>':''}`:''}`;$('turnTxt').style.color=pcol(wk.p);$('roll').disabled=true;return}
   $('turnTxt').innerHTML=S.winner!=null?'Fim de jogo!':connected?(p===me?'Sua vez!':`Vez de ${nm}`):`Vez de ${nm}`;
   $('turnTxt').style.color=pcol(p);
   $('roll').disabled=!!S.card||anim||S.winner!=null||!canAct(p);
@@ -831,6 +837,7 @@ const EMO=[
 {k:'confusao',n:'Confusão',bi:78,bo:78,rbi:66,rbo:62,eye:'open',gx:4,gy:-2,mo:'slant',pista:'Uma sobrancelha sobe e a outra fica baixa, boca torta.'},
 {k:'calma',n:'Calma',bi:77,bo:77,eye:'closed',mo:'soft',pista:'Rosto relaxado, olhos tranquilos e um sorriso leve.'},
 {k:'preocupacao',n:'Preocupação',bi:68,bo:78,eye:'open',gx:-3,mo:'wavy',pista:'Testa franzida, sobrancelhas levantadas no meio e boca apertada ou tremida.'},
+{k:'ansiedade',n:'Ansiedade',bi:64,bo:74,eye:'wide',gx:-4,gy:1,mo:'bite',sweat:2,pista:'Olhos arregalados e atentos, sobrancelhas levantadas no meio, boca tensa (às vezes mordendo o lábio) e suor. No corpo: coração acelerado, frio na barriga, mãos suadas.'},
 {k:'desconfianca',n:'Desconfiança',bi:84,bo:76,rbi:74,rbo:70,eye:'narrow',gx:5,mo:'smirk',pista:'Olhos apertados olhando de lado e uma sobrancelha mais baixa que a outra.'},
 {k:'orgulho',n:'Orgulho',bi:72,bo:72,eye:'happy',mo:'proud',tilt:6,pista:'Cabeça erguida, sorriso fechado e olhar satisfeito.'}];
 const EK=Object.fromEntries(EMO.map(e=>[e.k,e]));
@@ -861,6 +868,7 @@ function person(e,L){
     slant:`<path d="M84 151L116 143" stroke="${M}" stroke-width="4.5" stroke-linecap="round"/>`,
     soft:`<path d="M86 145Q100 155 114 145" stroke="${M}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
     wavy:`<path d="M82 149q4.5-5 9 0t9 0t9 0t9 0" stroke="${M}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    bite:`<path d="M84 148Q100 143 116 148" stroke="${M}" stroke-width="4.5" fill="none" stroke-linecap="round"/><rect x="94.5" y="142" width="5" height="6" rx="1" fill="#fff" stroke="${M}" stroke-width="1"/><rect x="100.5" y="142" width="5" height="6" rx="1" fill="#fff" stroke="${M}" stroke-width="1"/>`,
     smirk:`<path d="M86 149Q104 151 117 141" stroke="${M}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
     proud:`<path d="M78 142Q100 160 122 142" stroke="${M}" stroke-width="5" fill="none" stroke-linecap="round"/>`}[E.mo];
   const hairBack=st===1?`<path d="M40 112Q38 40 100 38Q162 40 160 112L168 196Q100 210 32 196Z" fill="${hc}"/>`:'';
@@ -869,7 +877,7 @@ function person(e,L){
   else if(st===1)hairF=`<path d="M45 100Q44 44 100 41Q156 44 155 100Q142 58 100 53Q58 58 45 100Z" fill="${hc}"/>`;
   else if(st===2){hairF='';for(let a=190;a<=350;a+=16){const r=a*Math.PI/180;hairF+=`<circle cx="${(100+60*Math.cos(r)).toFixed(1)}" cy="${(96+60*Math.sin(r)).toFixed(1)}" r="17" fill="${hc}"/>`}}
   else hairF=`<circle cx="100" cy="32" r="20" fill="${hc}"/><path d="M44 102Q42 44 100 41Q158 44 156 102Q148 58 100 52Q52 58 44 102Z" fill="${hc}"/>`;
-  const ex=(E.tear?`<path d="M68 112q-5 9 0 12q5-3 0-12z" fill="#6fc3ff"/>`:'')+(E.blush?`<ellipse cx="66" cy="124" rx="12" ry="7" fill="#ff5a7a" opacity=".45"/><ellipse cx="134" cy="124" rx="12" ry="7" fill="#ff5a7a" opacity=".45"/>`:'')+(E.sweat?`<path d="M150 66q-6 10 0 14q6-4 0-14z" fill="#8fd3ff"/>`:'')+(E.wrinkle?`<path d="M93 104l5 3M107 104l-5 3M92 110l4 1M108 110l-4 1" stroke="#0004" stroke-width="2" stroke-linecap="round"/>`:'');
+  const ex=(E.tear?`<path d="M68 112q-5 9 0 12q5-3 0-12z" fill="#6fc3ff"/>`:'')+(E.blush?`<ellipse cx="66" cy="124" rx="12" ry="7" fill="#ff5a7a" opacity=".45"/><ellipse cx="134" cy="124" rx="12" ry="7" fill="#ff5a7a" opacity=".45"/>`:'')+(E.sweat?`<path d="M150 66q-6 10 0 14q6-4 0-14z" fill="#8fd3ff"/>`:'')+(E.sweat>1?`<path d="M52 80q-5 8 0 11q5-3 0-11z" fill="#8fd3ff"/>`:'')+(E.wrinkle?`<path d="M93 104l5 3M107 104l-5 3M92 110l4 1M108 110l-4 1" stroke="#0004" stroke-width="2" stroke-linecap="round"/>`:'');
   return `<svg viewBox="0 0 200 220" role="img" aria-label="Rosto de uma pessoa"><rect width="200" height="220" fill="#dff1f2"/><circle cx="100" cy="100" r="92" fill="#fff" opacity=".5"/>${hairBack}<path d="M26 222Q30 172 100 166Q170 172 174 222Z" fill="${sh}"/><rect x="86" y="148" width="28" height="26" rx="8" fill="${sk}"/><g transform="rotate(${E.tilt||0} 100 160)"><ellipse cx="44" cy="112" rx="9" ry="13" fill="${sk}"/><ellipse cx="156" cy="112" rx="9" ry="13" fill="${sk}"/><ellipse cx="100" cy="108" rx="56" ry="64" fill="${sk}"/>${hairF}${brows}${eye(78)}${eye(122)}<path d="M100 108Q93 126 99 128Q104 129 108 126" stroke="#0003" stroke-width="3" fill="none" stroke-linecap="round"/>${MO}${ex}</g></svg>`;
 }
 let photos=store.get('ts-photos',[]);
