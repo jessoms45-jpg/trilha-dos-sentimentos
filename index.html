@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha dos Sentimentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#0f4c55,#082d33);--surf:light-dark(#fdf6e7,#143c43);--surf2:light-dark(#f3e7cc,#1c4a52);
+--ink:light-dark(#1d2b2e,#f3efe4);--soft:light-dark(#5b6a6c,#b9c9c9);--line:light-dark(#e2d4b4,#2b5a62);
+--sentir:#ff6b5a;--gostos:#ffc23d;--corpo:#9b7bff;--mito:#3fa9f5;--desafio:#36b37e;--respira:#63cfc6;--avanca:#f39a3d;
+--p0:#e2457a;--p1:#2f6bff;--focus:#ffc23d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;font-weight:800;background:var(--surf2);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:#ffc23d;color:#2a1d00}
+.dark{background:#1d2b2e;color:#fff}
+input,select,textarea{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surf);color:var(--ink);width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px max(4vw,16px);color:#fff}
+.brand{display:flex;gap:12px;align-items:center}
+.brand h1{font-size:clamp(28px,4vw,44px);font-weight:800}
+#pill{background:#ffffff1f;color:#fff;border-radius:999px;display:flex;gap:8px;align-items:center}
+#pill i{width:12px;height:12px;border-radius:50%;background:#bbb;display:inline-block}
+#pill.on i{background:#4ade80}#pill.wait i{background:#ffc23d}
+.tabs{display:flex;gap:6px;padding:0 max(4vw,16px);overflow-x:auto}
+.tabs button{background:transparent;color:#ffffffc0;border-radius:14px 14px 0 0;flex:none}
+.tabs button[aria-selected=true]{background:var(--surf);color:var(--ink)}
+main{background:var(--surf);padding:clamp(14px,2.5vw,28px) max(4vw,16px) 40px;min-height:calc(100vh - 130px)}
+.view{max-width:1240px;margin:0 auto}
+#v-trilha{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media(max-width:860px){#v-trilha{grid-template-columns:minmax(0,1fr)}}
+#board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:12px;border-radius:24px;background:var(--surf2)}
+.sq{position:relative;aspect-ratio:1/0.92;border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#1d2b2e;box-shadow:inset 0 -5px 0 #0002}
+.sq svg.ic{width:clamp(18px,3.2vw,32px);height:clamp(18px,3.2vw,32px)}
+.sq b{font-size:clamp(10px,1.3vw,13px);line-height:1.1;font-weight:800}
+.sq small{position:absolute;top:4px;left:8px;font-size:11px;font-weight:800;opacity:.6}
+.pawns{position:absolute;bottom:4px;right:4px;display:flex;gap:2px}
+.pawn{width:clamp(18px,2.6vw,28px);height:clamp(18px,2.6vw,28px);border-radius:50% 50% 45% 45%;border:3px solid #fff;box-shadow:0 3px 0 #0004;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;transition:transform .2s}
+.pawn.go{transform:translateY(-6px) scale(1.1)}
+.side{display:grid;gap:14px}
+.card{background:var(--surf2);border-radius:20px;padding:16px}
+.pl{display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px}
+.pl.turn{background:var(--surf);box-shadow:0 0 0 3px var(--focus)}
+.pl input{padding:6px 10px}
+.dot{flex:none;width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 0 #0003}
+#turnTxt{font-family:"Baloo 2",Nunito,sans-serif;font-size:22px;font-weight:800;text-align:center}
+.dierow{display:flex;gap:14px;align-items:center;justify-content:center}
+.die{width:84px;height:84px;background:#fff;border-radius:18px;box-shadow:inset 0 -6px 0 #0002,0 4px 0 #0003;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12px;gap:4px}
+.die span{border-radius:50%;background:#1d2b2e;visibility:hidden}
+.die span.v{visibility:visible}
+.die.spin{animation:wob .12s infinite alternate}
+@keyframes wob{to{transform:rotate(12deg) scale(1.05)}}
+#roll{font-size:20px;padding:12px 22px}
+.note{font-size:14px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+/* overlays */
+.ov{position:fixed;inset:0;background:#082d33cc;display:grid;place-items:center;padding:16px;z-index:10}
+.ov[hidden]{display:none}
+.dlg{background:var(--surf);color:var(--ink);border-radius:26px;max-width:560px;width:100%;padding:clamp(18px,4vw,30px);box-shadow:0 20px 60px #0006;max-height:92vh;overflow:auto}
+.dlg h2{font-size:clamp(26px,4vw,36px);margin-bottom:8px}
+.qcard{border-radius:26px;max-width:560px;width:100%;overflow:hidden;box-shadow:0 20px 60px #0006;background:var(--surf);max-height:92vh;overflow:auto}
+.qhead{padding:18px 22px;color:#1d2b2e;display:flex;gap:12px;align-items:center}
+.qhead svg{width:40px;height:40px}
+.qhead h2{font-size:28px}
+.qbody{padding:22px}
+.qtext{font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.3;margin:0 0 14px}
+.votes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.votes button{min-height:56px;font-size:20px}
+.votes button.sel{box-shadow:0 0 0 4px var(--focus)}
+.reveal{border-radius:16px;padding:14px;background:var(--surf2);margin:10px 0}
+.reveal b{font-size:22px;font-family:"Baloo 2",Nunito,sans-serif}
+.code{font-family:"Baloo 2",Nunito,sans-serif;font-size:52px;letter-spacing:6px;text-align:center;background:var(--surf2);border-radius:18px;padding:6px}
+#breath .dlg{text-align:center}
+.bub{width:220px;height:220px;margin:16px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bff3ee,#63cfc6 60%,#2a9d95);transform:scale(.55);transition:transform 4s ease-in-out;display:grid;place-items:center}
+.bub span{font-family:"Baloo 2",Nunito,sans-serif;font-size:40px;font-weight:800;color:#0f4c55}
+#bStep{font-family:"Baloo 2",Nunito,sans-serif;font-size:30px;font-weight:800}
+/* corpo */
+.view:not(.show){display:none!important}
+.view.show{display:grid!important}
+#v-corpo{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){#v-corpo{grid-template-columns:minmax(0,1fr)}}
+#bodySvg{width:100%;max-height:72vh;background:var(--surf2);border-radius:24px;cursor:crosshair;touch-action:manipulation}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surf2);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--corpo);color:#fff}
+#marks{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
+#marks li{display:flex;gap:10px;align-items:center;background:var(--surf2);border-radius:12px;padding:6px 10px}
+#marks li button{margin-left:auto;min-height:36px;padding:4px 12px}
+h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+/* humor */
+#v-humor{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.mood{background:var(--surf2);border-radius:24px;padding:18px}
+.mhead{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.mhead svg{width:90px;height:90px;flex:none}
+.mhead h3{font-size:28px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.mgrid button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;background:var(--surf);font-size:13px;font-weight:700}
+.mgrid button svg{width:44px;height:44px}
+.mgrid button.sel{box-shadow:0 0 0 3px var(--focus)}
+.therm{display:flex;align-items:center;gap:12px;margin-top:14px}
+.therm input{accent-color:#ff6b5a;padding:0;border:0;background:none}
+.therm b{font-family:"Baloo 2",Nunito,sans-serif;font-size:30px;width:2ch;text-align:center}
+/* cartas */
+#v-cartas{grid-template-columns:minmax(0,1fr);max-width:820px}
+#cList{list-style:none;padding:0;display:grid;gap:8px}
+#cList li{display:flex;gap:10px;align-items:center;background:var(--surf2);border-radius:12px;padding:8px 12px}
+#cList li span.t{flex:1}
+.tag{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;color:#1d2b2e;flex:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffc23d"/><circle cx="17" cy="20" r="3" fill="#1d2b2e"/><circle cx="31" cy="20" r="3" fill="#1d2b2e"/><path d="M14 29q10 10 20 0" stroke="#1d2b2e" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+    <h1>Trilha dos Sentimentos</h1>
+  </div>
+  <button id="pill" type="button"><i></i><span id="pillTxt">Jogando nesta tela</span></button>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-v="trilha" aria-selected="true">Trilha</button>
+  <button role="tab" data-v="corpo" aria-selected="false">Mapa do corpo</button>
+  <button role="tab" data-v="humor" aria-selected="false">Como estou</button>
+  <button role="tab" data-v="cartas" aria-selected="false">Cartas</button>
+</nav>
+<main>
+  <section id="v-trilha" class="view show">
+    <div id="board" aria-label="Tabuleiro"></div>
+    <aside class="side">
+      <div class="card" id="players"></div>
+      <div class="card">
+        <div id="turnTxt">Sua vez!</div>
+        <div class="dierow" style="margin-top:10px">
+          <div class="die" id="die"></div>
+          <button class="pri" id="roll" type="button">Jogar dado</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row">
+          <button id="bBreath" type="button">Pausa para respirar</button>
+          <button id="bRestart" type="button">Recomeçar</button>
+        </div>
+        <p class="note" style="margin:10px 0 0">Caiu numa casa colorida? Sai uma carta. Quem tirou responde primeiro, depois o outro pode responder também.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section id="v-corpo" class="view">
+    <div>
+      <svg id="bodySvg" viewBox="0 0 200 420" role="img" aria-label="Contorno de um corpo para marcar sensações">
+        <g fill="light-dark(#f4c9a8,#c99878)" stroke="light-dark(#f4c9a8,#c99878)" stroke-linecap="round" id="bodyShape">
+          <circle cx="100" cy="46" r="32" stroke="none"/>
+          <rect x="89" y="72" width="22" height="26" rx="6" stroke="none"/>
+          <rect x="56" y="92" width="88" height="138" rx="28" stroke="none"/>
+          <path d="M66 110 L42 218" stroke-width="24" fill="none"/>
+          <path d="M134 110 L158 218" stroke-width="24" fill="none"/>
+          <circle cx="40" cy="228" r="13" stroke="none"/><circle cx="160" cy="228" r="13" stroke="none"/>
+          <path d="M82 220 L78 392" stroke-width="30" fill="none"/>
+          <path d="M118 220 L122 392" stroke-width="30" fill="none"/>
+          <ellipse cx="72" cy="402" rx="20" ry="10" stroke="none"/><ellipse cx="128" cy="402" rx="20" ry="10" stroke="none"/>
+        </g>
+        <g id="markG"></g>
+      </svg>
+    </div>
+    <div>
+      <h2 class="sec">Onde a ansiedade aparece?</h2>
+      <p class="note" style="margin-top:0">Escolha uma sensação e toque no corpo onde você sente. Cada um marca com a sua cor.</p>
+      <div class="row" id="who" style="margin-bottom:10px"></div>
+      <div class="chips" id="chips"></div>
+      <ul id="marks"></ul>
+      <button id="clearMarks" type="button">Limpar o mapa</button>
+    </div>
+  </section>
+
+  <section id="v-humor" class="view"></section>
+
+  <section id="v-cartas" class="view">
+    <h2 class="sec">Cartas do jogo</h2>
+    <p class="note" style="margin-top:0" id="cNote">Crie cartas suas para a próxima partida. Elas ficam guardadas só neste navegador.</p>
+    <div class="card" style="display:grid;gap:10px">
+      <label for="cCat"><b>Tipo da carta</b></label>
+      <select id="cCat"></select>
+      <label for="cTxt"><b>Pergunta ou desafio</b></label>
+      <textarea id="cTxt" rows="2" placeholder="Ex.: O que te deixa calmo(a) depois da escola?"></textarea>
+      <div><button class="pri" id="cAdd" type="button">Adicionar carta</button></div>
+    </div>
+    <h3 style="font-size:24px;margin:18px 0 0">Suas cartas</h3>
+    <ul id="cList"></ul>
+    <p class="note" id="cCount"></p>
+  </section>
+</main>
+
+<div class="ov" id="welcome">
+  <div class="dlg">
+    <h2>Vamos jogar?</h2>
+    <p style="margin-top:0">Um tabuleiro para conversar sobre sentimentos, gostos e sinais do corpo. Cada um joga do seu computador, ao mesmo tempo.</p>
+    <label for="nm"><b>Seu nome</b></label>
+    <input id="nm" maxlength="20" autocomplete="off" placeholder="Como quer ser chamado(a)?">
+    <div id="wHost" style="display:grid;gap:10px;margin-top:16px">
+      <button class="pri" id="wCreate" type="button">Criar sala para jogar juntos</button>
+      <div class="row"><input id="wCode" maxlength="5" placeholder="Código da sala" style="flex:1;text-transform:uppercase;min-width:140px"><button id="wJoin" type="button">Entrar</button></div>
+      <button id="wSolo" type="button">Jogar só nesta tela</button>
+    </div>
+    <div id="wGuest" hidden style="margin-top:16px">
+      <button class="pri" id="wJoin2" type="button" style="width:100%">Entrar na sala</button>
+    </div>
+    <p class="note" id="wMsg">Nada fica salvo em servidor: as jogadas vão direto de um navegador para o outro.</p>
+  </div>
+</div>
+
+<div class="ov" id="room" hidden>
+  <div class="dlg">
+    <h2>Sala criada</h2>
+    <p style="margin-top:0">Mande este link no chat do Meet. Quem abrir entra direto no seu tabuleiro.</p>
+    <div class="code" id="rCode">-----</div>
+    <input id="rLink" readonly style="margin-top:12px">
+    <div class="row" style="margin-top:10px"><button class="pri" id="rCopy" type="button">Copiar link</button><button id="rClose" type="button">Fechar</button></div>
+    <p class="note" id="rNote"></p>
+  </div>
+</div>
+
+<div class="ov" id="qov" hidden><div class="qcard" id="qcard"></div></div>
+
+<div class="ov" id="breath" hidden>
+  <div class="dlg">
+    <h2>Respiração quadrada</h2>
+    <div class="bub" id="bub"><span id="bNum">4</span></div>
+    <div id="bStep">Inspira…</div>
+    <p class="note">Façam juntos: 3 rodadas.</p>
+    <button id="bClose" type="button">Terminar</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=()=>Math.random().toString(36).slice(2,9);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+const ICON={
+sentir:'<path d="M12 20.5s-7.5-4.6-9.6-9.2A5.3 5.3 0 0 1 12 6.4a5.3 5.3 0 0 1 9.6 4.9c-2.1 4.6-9.6 9.2-9.6 9.2z" fill="currentColor"/>',
+gostos:'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/>',
+corpo:'<circle cx="12" cy="4.8" r="2.6" fill="currentColor"/><path d="M12 8.5v7M6.5 11h11M12 15.5l-3.5 6M12 15.5l3.5 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
+mito:'<path d="M8.6 8.8a3.5 3.5 0 1 1 4.7 3.2c-.8.4-1.3 1-1.3 1.9v1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/>',
+desafio:'<path d="M13.5 2L4 14h7l-1.5 8L19 10h-7z" fill="currentColor"/>',
+respira:'<path d="M3 9c3-3 6 3 9 0s6-3 9 0M3 15c3-3 6 3 9 0s6-3 9 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
+avanca:'<path d="M4 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+inicio:'<path d="M6 21V3.5M6 4h11l-2.5 4L17 12H6" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" fill="none"/>',
+chegada:'<path d="M7 3.5h10v5a5 5 0 0 1-10 0zM12 13.5v4M8 21h8M7 5.5H4a3.2 3.2 0 0 0 3.4 4M17 5.5h3a3.2 3.2 0 0 1-3.4 4" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"/>'};
+const ic=(k,cls='ic')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+
+const CAT={
+sentir:{n:'Sentimentos',sq:'Sentir',c:'var(--sentir)',cards:[
+'Conte de uma vez em que você ficou muito feliz. O que aconteceu?',
+'Qual a diferença entre ficar triste e ficar com raiva?',
+'Como você percebe que alguém da sua família está chateado?',
+'Qual sentimento é mais difícil de mostrar para os outros? Por quê?',
+'Se a raiva fosse um animal, qual seria? E a calma?',
+'Conte de uma vez em que você sentiu vergonha. O que ajudou a passar?',
+'Que sentimento você trouxe hoje para a sessão?',
+'Dá para sentir dois sentimentos ao mesmo tempo? Dê um exemplo.',
+'O que você costuma fazer quando fica muito bravo(a)? Isso ajuda?',
+'Complete: eu fico orgulhoso(a) de mim quando…',
+'Complete: eu fico frustrado(a) quando…',
+'Quem te ajuda quando você está triste? O que essa pessoa faz?',
+'Todo sentimento traz um recado. Que recado o medo traz?',
+'Qual foi o melhor momento da sua semana? E o mais chato?',
+'Qual a cor da alegria para você? E a da preocupação?',
+'Como você sabe que um amigo está com ciúme?']},
+gostos:{n:'Do que eu gosto',sq:'Gostos',c:'var(--gostos)',cards:[
+'Uma comida que você ama e uma que você não suporta.',
+'O que você mais gosta de fazer no fim de semana?',
+'Uma coisa da escola que você gosta e uma que você não gosta.',
+'Se você pudesse ter um superpoder, qual seria? Por quê?',
+'Que música, série ou jogo você indicaria para o outro jogador?',
+'Uma coisa que as pessoas fazem e que te irrita muito.',
+'Qual o lugar onde você se sente mais tranquilo(a)?',
+'Complete: um dia perfeito para mim teria…',
+'Algo que você gostava quando era menor e hoje não gosta mais.',
+'O que você gosta em você?',
+'Algo que você nunca fez e gostaria muito de experimentar.',
+'Com quem você mais gosta de passar o tempo? Por quê?',
+'Um barulho que você não gosta e um cheiro que você adora.',
+'Se você pudesse mudar uma regra da sua casa, qual seria?',
+'Qual o seu animal favorito? O que ele tem de parecido com você?']},
+corpo:{n:'Sinais do corpo',sq:'Corpo',c:'var(--corpo)',cards:[
+'Quando você fica nervoso(a), o que acontece com o seu coração?',
+'Onde no corpo você sente o medo? Marque no Mapa do corpo!',
+'Você já sentiu “frio na barriga”? Quando foi?',
+'O que acontece com a sua respiração quando você está com medo?',
+'Suas mãos já ficaram suadas ou geladas de nervoso? Em que situação?',
+'Quando você está calmo(a), como fica o seu corpo?',
+'Já teve dor de barriga ou de cabeça antes de algo importante? Conte.',
+'Façam 5 respirações bem lentas juntos. O que mudou no corpo?',
+'Aperte as mãos bem forte por 5 segundos e solte. Como elas ficaram?',
+'Como fica o seu sono quando você está preocupado(a)?',
+'Quando você fica com raiva, onde ela aparece no corpo?',
+'Qual parte do corpo avisa primeiro que a ansiedade está chegando?',
+'O que ajuda o seu corpo a se acalmar?',
+'Se a sua ansiedade tivesse um volume de 0 a 10, quanto ela fica nos dias de prova?']},
+mito:{n:'Verdade ou mito?',sq:'Verdade ou mito',c:'var(--mito)',cards:[
+['Ansiedade é um sentimento que todo mundo sente às vezes.',1,'Todo mundo sente. A ansiedade é como um alarme do corpo que avisa: “atenção, pode ter algo importante aí”.'],
+['Sentir ansiedade quer dizer que tem algo errado comigo.',0,'Sentir ansiedade é normal. Ela só precisa de ajuda quando fica grande demais ou atrapalha o dia a dia.'],
+['O coração acelerado na ansiedade é o corpo se preparando para agir.',1,'O corpo manda mais sangue e energia para os músculos, como se fosse correr ou se proteger.'],
+['Se eu fugir de tudo que me dá medo, a ansiedade vai embora para sempre.',0,'Fugir alivia na hora, mas o medo costuma crescer. Enfrentar aos pouquinhos, com ajuda, faz ele diminuir.'],
+['Respirar devagar ajuda o corpo a se acalmar.',1,'Soltar o ar bem devagar avisa o corpo de que está tudo bem e o coração vai desacelerando.'],
+['Ansiedade e medo são exatamente a mesma coisa.',0,'São parentes! O medo costuma ser de algo que está acontecendo agora; a ansiedade, de algo que talvez aconteça.'],
+['Um pouco de ansiedade pode ajudar, por exemplo antes de uma prova.',1,'Um pouquinho deixa a gente atento(a) e preparado(a). O problema é quando ela fica enorme.'],
+['Só criança sente ansiedade.',0,'Adultos, adolescentes e crianças: todo mundo sente.'],
+['Pensamentos do tipo “e se…?” podem aumentar a ansiedade.',1,'“E se der errado?” faz o alarme tocar mesmo sem perigo de verdade. Dá para responder: “e se der certo?”.'],
+['A sensação de ansiedade, mesmo forte, passa depois de um tempo.',1,'Ela é como uma onda: sobe, chega no ponto mais alto e depois desce.'],
+['Falar sobre o que me preocupa deixa tudo pior.',0,'Falar com alguém de confiança costuma deixar a preocupação menor e mais fácil de resolver.'],
+['Quem sente ansiedade é fraco ou medroso.',0,'Ansiedade não tem nada a ver com fraqueza. Muita gente corajosa sente ansiedade.'],
+['A ansiedade pode dar dor de barriga.',1,'A barriga e o cérebro conversam muito. Quando estamos nervosos, a barriga costuma sentir.'],
+['Ansiedade é algo que a gente consegue aprender a lidar.',1,'Com algumas estratégias e treino, dá para fazer o alarme tocar mais baixinho.']]},
+desafio:{n:'Desafio',sq:'Desafio',c:'var(--desafio)',cards:[
+'Mímica: mostre um sentimento só com o rosto. O outro tenta adivinhar!',
+'Diga 3 coisas que você está vendo, 2 que está ouvindo e 1 que está sentindo agora.',
+'Faça um elogio para o outro jogador.',
+'Conte algo engraçado que aconteceu esta semana.',
+'Mostre na câmera um objeto que te deixa feliz.',
+'Invente uma frase de coragem que você pode dizer para si mesmo(a).',
+'Desenhe no ar a forma do seu humor de hoje. O outro tenta adivinhar.',
+'Espreguice o corpo bem devagar, como um gato. Como você se sente agora?',
+'Imite a voz de alguém com muito medo e depois de alguém bem calmo.',
+'Escolha uma pessoa importante e diga um sentimento que você tem por ela.',
+'Faça a cara que você faz quando recebe uma notícia muito boa.']}
+};
+const CATS=Object.keys(CAT);
+const SQN={respira:{sq:'Respira',c:'var(--respira)'},avanca:{sq:'Avance 2',c:'var(--avanca)'},inicio:{sq:'Início',c:'#fff'},chegada:{sq:'Chegada',c:'#ffd76a'}};
+
+const N=30,LAST=N-1,COLS=6;
+const SQ=[];{let k=0;for(let i=0;i<N;i++)SQ.push(i==0?'inicio':i==LAST?'chegada':[7,15,23].includes(i)?'respira':[11,19].includes(i)?'avanca':CATS[k++%CATS.length])}
+
+const MOODS=[
+{k:'alegre',n:'Alegre',c:'#ffc23d',m:1},{k:'calmo',n:'Calmo(a)',c:'#7fd8d0',m:.5,e:'closed'},
+{k:'animado',n:'Animado(a)',c:'#ff9f43',mo:'open'},{k:'orgulhoso',n:'Orgulhoso(a)',c:'#f7a8cf',m:.7,e:'closed',b:'up'},
+{k:'triste',n:'Triste',c:'#6fa8ff',m:-.8,b:'sad'},{k:'raiva',n:'Com raiva',c:'#ff5a4e',m:-.6,b:'angry'},
+{k:'medo',n:'Com medo',c:'#b9a6ff',mo:'o',e:'wide',b:'sad'},{k:'ansioso',n:'Ansioso(a)',c:'#c79bf2',mo:'wave',b:'sad',e:'wide'},
+{k:'vergonha',n:'Com vergonha',c:'#ff9eb0',m:.15,blush:1,e:'down'},{k:'cansado',n:'Cansado(a)',c:'#b8c4cc',m:-.1,e:'half'},
+{k:'entediado',n:'Entediado(a)',c:'#d6cfa8',m:0,e:'half',b:'flat'},{k:'confuso',n:'Confuso(a)',c:'#9fe0a6',mo:'slant',b:'one'}];
+function face(md){
+  const s='stroke="#1d2b2e" stroke-width="5" stroke-linecap="round" fill="none"';
+  let e='';
+  if(md.e=='closed')e=`<path d="M28 44q7 6 14 0M58 44q7 6 14 0" ${s}/>`;
+  else if(md.e=='half')e=`<path d="M28 44h14M58 44h14" ${s}/><path d="M30 46q5 5 10 0M60 46q5 5 10 0" fill="#1d2b2e"/>`;
+  else if(md.e=='wide')e=`<circle cx="35" cy="43" r="8" fill="#fff"/><circle cx="65" cy="43" r="8" fill="#fff"/><circle cx="35" cy="44" r="4" fill="#1d2b2e"/><circle cx="65" cy="44" r="4" fill="#1d2b2e"/>`;
+  else if(md.e=='down')e=`<circle cx="33" cy="48" r="5" fill="#1d2b2e"/><circle cx="63" cy="48" r="5" fill="#1d2b2e"/>`;
+  else e=`<circle cx="35" cy="43" r="5.5" fill="#1d2b2e"/><circle cx="65" cy="43" r="5.5" fill="#1d2b2e"/>`;
+  const B={sad:'M26 32L42 26M74 32L58 26',angry:'M26 25L42 33M74 25L58 33',flat:'M27 31h15M58 31h15',up:'M27 28q8-6 15-2M73 28q-8-6-15-2',one:'M27 33h15M58 27L73 23'}[md.b];
+  const b=B?`<path d="${B}" ${s}/>`:'';
+  let m;
+  if(md.mo=='open')m=`<path d="M28 60Q50 92 72 60Z" fill="#1d2b2e"/><path d="M38 76q12 6 24 0" stroke="#ff8a8a" stroke-width="5" fill="none"/>`;
+  else if(md.mo=='o')m=`<ellipse cx="50" cy="70" rx="7" ry="9" fill="#1d2b2e"/>`;
+  else if(md.mo=='wave')m=`<path d="M30 70q5-6 10 0t10 0t10 0t10 0" ${s}/>`;
+  else if(md.mo=='slant')m=`<path d="M35 72L66 64" ${s}/>`;
+  else m=`<path d="M31 66Q50 ${66+md.m*22} 69 66" ${s}/>`;
+  const bl=md.blush?'<ellipse cx="24" cy="60" rx="8" ry="5" fill="#ff5a7a" opacity=".5"/><ellipse cx="76" cy="60" rx="8" ry="5" fill="#ff5a7a" opacity=".5"/>':'';
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="${md.c}"/><path d="M20 78a46 46 0 0 0 60 0" fill="#0001"/>${bl}${e}${b}${m}</svg>`;
+}
+const SENS=['Coração acelerado','Frio na barriga','Dor de barriga','Falta de ar','Aperto no peito','Mãos suadas','Tremedeira','Dor de cabeça','Músculos duros','Calor no rosto','Vontade de chorar','Tontura','Nó na garganta','Outra coisa'];
+
+// ---------- estado compartilhado ----------
+let S={players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null};
+let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('ts-name','');
+const canAct=p=>!connected||p===me;
+const pcol=p=>p?'var(--p1)':'var(--p0)';
+
+function deck(cat){
+  const base=CAT[cat].cards.map((c,i)=>({id:'d'+i,c}));
+  return base.concat(S.custom.filter(x=>x.cat===cat).map(x=>({id:x.id,c:x.t})));
+}
+function draw(cat,p){
+  const d=deck(cat);let used=S.used[cat]||[];
+  let free=d.filter(x=>!used.includes(x.id));
+  if(!free.length){used=[];free=d}
+  const x=pick(free);S.used[cat]=used.concat(x.id);
+  const c={cat,p,id:rid(),votes:{},shown:false};
+  if(Array.isArray(x.c)){c.text=x.c[0];c.ans=x.c[1];c.exp=x.c[2]}else c.text=x.c;
+  return c;
+}
+
+// ---------- animação local ----------
+let disp=[0,0],anim=false,seen={move:'',roll:'',breath:''},first=true;
+function effects(){
+  if(first){first=false;seen={move:S.move?.id||'',roll:S.roll,breath:S.breath};disp=S.players.map(p=>p.pos);return}
+  if(S.roll!==seen.roll){seen.roll=S.roll;spinDie()}
+  if(S.move&&S.move.id!==seen.move){seen.move=S.move.id;walk(S.move)}
+  else if(!anim)disp=S.players.map(p=>p.pos);
+}
+function walk(mv){
+  anim=true;let cur=mv.from;disp[mv.p]=cur;
+  const step=()=>{
+    if(cur<mv.to){cur++;disp[mv.p]=cur;renderBoard(mv.p);setTimeout(step,matchMedia('(prefers-reduced-motion:reduce)').matches?60:280)}
+    else{anim=false;disp=S.players.map(p=>p.pos);render()}
+  };
+  setTimeout(step,650);
+}
+function spinDie(){const d=$('die');d.classList.add('spin');let n=0;const t=setInterval(()=>{dieFace(1+Math.floor(Math.random()*6));if(++n>7){clearInterval(t);d.classList.remove('spin');dieFace(S.die)}},70)}
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function dieFace(v){$('die').innerHTML=Array.from({length:9},(_,i)=>`<span class="${PIPS[v]?.includes(i)?'v':''}"></span>`).join('');$('die').setAttribute('aria-label','Dado: '+v)}
+
+// ---------- ações ----------
+function sync(){effects();render();send()}
+function roll(){
+  if(S.card||anim||S.winner!=null)return;
+  const p=S.turn;if(!canAct(p))return;
+  const d=1+Math.floor(Math.random()*6),from=S.players[p].pos;
+  let to=Math.min(from+d,LAST);
+  if(SQ[to]==='avanca')to=Math.min(to+2,LAST);
+  S.die=d;S.roll=rid();S.players[p].pos=to;S.move={p,from,to,id:rid()};
+  const t=SQ[to];
+  if(to===LAST)S.winner=p;else if(CAT[t])S.card=draw(t,p);else if(t==='respira')S.breath=rid();
+  S.turn=1-p;sync();
+}
+function restart(){S.players.forEach(p=>p.pos=0);S.turn=0;S.card=null;S.winner=null;S.move={p:0,from:0,to:0,id:rid()};sync()}
+
+// ---------- render ----------
+function renderBoard(hop=-1){
+  $('board').innerHTML=SQ.map((t,i)=>{
+    const r=Math.floor(i/COLS),c=r%2?COLS-1-i%COLS:i%COLS;
+    const m=CAT[t]||SQN[t];
+    const pw=[0,1].filter(p=>disp[p]===i).map(p=>`<span class="pawn ${p===hop?'go':''}" style="background:${pcol(p)}" title="${esc(S.players[p].name)}">${esc((S.players[p].name||'?')[0].toUpperCase())}</span>`).join('');
+    return `<div class="sq" style="grid-row:${r+1};grid-column:${c+1};background:${m.c}"><small>${i||''}</small>${ic(t)}<b>${m.sq}</b><span class="pawns">${pw}</span></div>`;
+  }).join('');
+}
+function renderPlayers(){
+  $('players').innerHTML='<h3 style="font-size:22px;margin-bottom:6px">Jogadores</h3>'+S.players.map((p,i)=>`<div class="pl ${S.turn===i&&S.winner==null?'turn':''}"><span class="dot" style="background:${pcol(i)}"></span>${canAct(i)?`<input data-name="${i}" value="${esc(p.name)}" maxlength="20" aria-label="Nome do jogador ${i+1}">`:`<b>${esc(p.name)}</b>`}<span class="note" style="margin-left:auto;flex:none">casa ${p.pos}</span></div>`).join('');
+}
+function renderSide(){
+  const p=S.turn,nm=esc(S.players[p].name);
+  $('turnTxt').innerHTML=S.winner!=null?'Fim de jogo!':connected?(p===me?'Sua vez!':`Vez de ${nm}`):`Vez de ${nm}`;
+  $('turnTxt').style.color=pcol(p);
+  $('roll').disabled=!!S.card||anim||S.winner!=null||!canAct(p);
+  if(!$('die').classList.contains('spin'))dieFace(S.die);
+}
+function renderCard(){
+  const ov=$('qov');
+  if(anim||(!S.card&&S.winner==null)){ov.hidden=true;return}
+  if(S.winner!=null){
+    ov.hidden=false;
+    $('qcard').innerHTML=`<div class="qhead" style="background:#ffd76a">${ic('chegada','')}<h2>Chegada!</h2></div><div class="qbody"><p class="qtext">${esc(S.players[S.winner].name)} chegou primeiro. Qual foi a pergunta de que vocês mais gostaram hoje?</p><button class="pri" data-act="again">Jogar de novo</button></div>`;
+    return;
+  }
+  const c=S.card,m=CAT[c.cat];if(!m){ov.hidden=true;return}
+  ov.hidden=false;
+  const who=esc(S.players[c.p]?.name),other=esc(S.players[1-c.p]?.name);
+  let body=`<p class="note" style="margin:0 0 6px">Carta de <b style="color:${pcol(c.p)}">${who}</b></p><p class="qtext">${esc(c.text)}</p>`;
+  if(c.cat==='mito'){
+    const vs=c.votes||{},need=connected?2:1,done=c.shown||Object.keys(vs).length>=need;
+    const mine=vs[connected?me:'x'];
+    body+=`<div class="votes"><button data-vote="1" class="${mine===1?'sel':''}" ${done?'disabled':''} style="background:#36b37e;color:#fff">Verdade</button><button data-vote="0" class="${mine===0?'sel':''}" ${done?'disabled':''} style="background:#ff6b5a;color:#fff">Mito</button></div>`;
+    if(connected)body+=`<p class="note">${[0,1].map(i=>`${esc(S.players[i].name)}: ${i in vs||String(i) in vs?(done?(vs[i]?'Verdade':'Mito'):'já escolheu'):'pensando…'}`).join(' · ')}</p>`;
+    if(done)body+=`<div class="reveal"><b>${c.ans?'Verdade!':'Mito!'}</b><p style="margin:4px 0 0">${esc(c.exp)}</p></div>`;
+    else body+=`<button data-act="show">Revelar resposta</button> `;
+  }else body+=`<p class="note">Depois que ${who} responder, ${other} também pode contar a sua.</p>`;
+  body+=`<div class="row" style="margin-top:12px"><button class="pri" data-act="close">Pronto, próxima jogada</button></div>`;
+  $('qcard').innerHTML=`<div class="qhead" style="background:${m.c}">${ic(c.cat,'')}<h2>${m.n}</h2></div><div class="qbody">${body}</div>`;
+}
+let sens=SENS[0],soloMarker=1;
+function renderBody(){
+  $('who').innerHTML=connected?'':'<span class="note" style="align-self:center">Quem marca:</span>'+[0,1].map(i=>`<button class="chip" data-who="${i}" aria-pressed="${soloMarker===i}"><span class="dot" style="display:inline-block;width:16px;height:16px;vertical-align:-3px;background:${pcol(i)}"></span> ${esc(S.players[i].name)}</button>`).join('');
+  $('chips').innerHTML=SENS.map(s=>`<button class="chip" data-sens="${esc(s)}" aria-pressed="${s===sens}">${esc(s)}</button>`).join('');
+  $('markG').innerHTML=S.marks.map((k,i)=>`<g><circle cx="${+k.x}" cy="${+k.y}" r="10" fill="${pcol(k.p?1:0)}" stroke="#fff" stroke-width="3"/><text x="${+k.x}" y="${+k.y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${i+1}</text></g>`).join('');
+  $('marks').innerHTML=S.marks.map((k,i)=>`<li><span class="dot" style="width:22px;height:22px;background:${pcol(k.p?1:0)}"></span><b>${i+1}.</b> ${esc(k.s)} <span class="note">· ${esc(S.players[k.p?1:0].name)}</span>${canAct(k.p?1:0)?`<button data-rm="${i}" aria-label="Apagar marca ${i+1}">Apagar</button>`:''}</li>`).join('')||'<li class="note">Nenhuma marca ainda.</li>';
+}
+function renderMood(){
+  const v=$('v-humor');const keep=document.activeElement?.id;
+  v.innerHTML=S.players.map((p,i)=>{
+    const md=MOODS.find(m=>m.k===p.mood),ok=canAct(i);
+    return `<div class="mood"><div class="mhead">${md?face(md):`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 8" opacity=".4"/></svg>`}<div><h3 style="color:${pcol(i)}">${esc(p.name)}</h3><div>${md?`Estou <b>${md.n.toLowerCase()}</b>, nível ${+p.lvl||0} de 10`:'Como você está agora?'}</div></div></div>
+    <div class="mgrid">${MOODS.map(m=>`<button data-mood="${i}:${m.k}" class="${p.mood===m.k?'sel':''}" ${ok?'':'disabled'}>${face(m)}${m.n}</button>`).join('')}</div>
+    <div class="therm"><label for="lvl${i}">Quanto?</label><input type="range" id="lvl${i}" data-lvl="${i}" min="0" max="10" value="${+p.lvl||0}" ${ok?'':'disabled'}><b>${+p.lvl||0}</b></div></div>`;
+  }).join('');
+  if(keep&&$(keep))$(keep).focus();
+}
+function renderCards(){
+  const ed=role!=='guest';
+  $('cCat').innerHTML=['sentir','gostos','corpo','desafio'].map(k=>`<option value="${k}">${CAT[k].n}</option>`).join('');
+  ['cCat','cTxt','cAdd'].forEach(id=>$(id).disabled=!ed);
+  $('cNote').textContent=ed?'Crie cartas suas. Elas entram no sorteio e ficam guardadas só neste navegador.':'Quem criou a sala é quem edita as cartas.';
+  $('cList').innerHTML=S.custom.map(x=>`<li><span class="tag" style="background:${CAT[x.cat]?.c}">${esc(CAT[x.cat]?.n)}</span><span class="t">${esc(x.t)}</span>${ed?`<button data-cdel="${esc(x.id)}">Apagar</button>`:''}</li>`).join('')||'<li class="note">Nenhuma carta criada ainda.</li>';
+  $('cCount').textContent='Cartas prontas: '+CATS.map(k=>`${CAT[k].n} ${CAT[k].cards.length}`).join(' · ');
+}
+function render(){renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();netUI()}
+
+// ---------- respiração ----------
+let bT=null;
+function openBreath(){
+  $('breath').hidden=false;clearTimeout(bT);
+  const steps=[['Inspira…',1],['Segura…',1],['Solta…',.55],['Segura…',.55]];let k=0,n=4;
+  const tick=()=>{
+    const [t,sc]=steps[Math.floor(k/4)%4];
+    if(k%4===0){$('bStep').textContent=t;$('bub').style.transform=`scale(${sc})`}
+    $('bNum').textContent=4-k%4;
+    k++;if(k<48)bT=setTimeout(tick,1000);else{$('bStep').textContent='Muito bem!';$('bNum').textContent=''}
+  };tick();
+}
+$('bClose').onclick=()=>{clearTimeout(bT);$('breath').hidden=true;$('bub').style.transform='scale(.55)'};
+const breathWatch=()=>{if(S.breath&&S.breath!==seen.breath&&!anim){seen.breath=S.breath;openBreath()}};
+
+// ---------- eventos ----------
+$('roll').onclick=roll;
+$('bRestart').onclick=()=>{if(S.winner!=null||S.players.some(p=>p.pos))restart()};
+$('bBreath').onclick=()=>{S.breath=rid();sync()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id==='v-'+b.dataset.v));
+});
+$('qcard').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.vote!=null&&S.card){S.card.votes[connected?me:'x']=+b.dataset.vote;sync()}
+  else if(b.dataset.act==='show'&&S.card){S.card.shown=true;sync()}
+  else if(b.dataset.act==='close'){S.card=null;sync()}
+  else if(b.dataset.act==='again')restart();
+});
+$('players').addEventListener('change',e=>{const i=e.target.dataset.name;if(i!=null&&canAct(+i)){S.players[i].name=e.target.value.trim().slice(0,20)||'Jogador';if(+i===me&&role!=='solo')store.set('ts-name',S.players[i].name);sync()}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-sens]');if(b){sens=b.dataset.sens;renderBody()}});
+$('bodySvg').addEventListener('click',e=>{
+  const svg=$('bodySvg'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+  const q=pt.matrixTransform(svg.getScreenCTM().inverse());
+  S.marks.push({x:Math.round(q.x),y:Math.round(q.y),s:sens,p:connected?me:soloMarker});sync();
+});
+$('who').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b){soloMarker=+b.dataset.who;renderBody()}});
+$('marks').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i!=null){S.marks.splice(+i,1);sync()}});
+$('clearMarks').onclick=()=>{S.marks=connected?S.marks.filter(k=>k.p!==me):[];sync()};
+$('v-humor').addEventListener('click',e=>{const b=e.target.closest('[data-mood]');if(!b)return;const [i,k]=b.dataset.mood.split(':');if(canAct(+i)){S.players[i].mood=k;sync()}});
+$('v-humor').addEventListener('input',e=>{const i=e.target.dataset.lvl;if(i!=null&&canAct(+i)){S.players[i].lvl=+e.target.value;e.target.nextElementSibling.textContent=e.target.value;send()}});
+$('v-humor').addEventListener('change',e=>{if(e.target.dataset.lvl!=null)sync()});
+$('cAdd').onclick=()=>{const t=$('cTxt').value.trim();if(!t||role==='guest')return;S.custom.push({id:'c'+rid(),cat:$('cCat').value,t:t.slice(0,240)});store.set('ts-custom',S.custom);$('cTxt').value='';sync()};
+$('cList').addEventListener('click',e=>{const id=e.target.dataset.cdel;if(id){S.custom=S.custom.filter(x=>x.id!==id);store.set('ts-custom',S.custom);sync()}});
+
+// ---------- conexão (PeerJS, direta entre navegadores) ----------
+const PFX='trilha-sentimentos-v1-';
+const opts=()=>Object.assign({debug:0},window.__PEER_OPTS||{});
+function mkCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({length:5},()=>a[Math.floor(Math.random()*a.length)]).join('')}
+function send(){if(conn&&conn.open)try{conn.send({t:'state',s:S})}catch{}}
+function netUI(){
+  const p=$('pill');p.className=connected?'on':role==='solo'?'':'wait';
+  $('pillTxt').textContent=connected?`Jogando com ${S.players[1-me].name}`:role==='host'?(roomCode?`Sala ${roomCode} · esperando`:'Criando sala…'):role==='guest'?'Conectando…':'Jogando nesta tela';
+}
+function startHost(){
+  role='host';me=0;S.players[0].name=myName||S.players[0].name;roomCode='';netUI();
+  const c=mkCode();peer=new Peer(PFX+c,opts());
+  peer.on('open',()=>{roomCode=c;netUI();showRoom()});
+  peer.on('connection',cn=>{if(conn&&conn.open){cn.close();return}bind(cn)});
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch{}});
+  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();startHost()}else netErr(e)});
+}
+function startGuest(c){
+  role='guest';me=1;netUI();
+  peer=new Peer(opts());
+  peer.on('open',()=>bind(peer.connect(PFX+c,{reliable:true})));
+  peer.on('error',e=>netErr(e));
+}
+function bind(cn){
+  conn=cn;
+  cn.on('open',()=>{connected=true;if(role==='guest')fresh=true;if(role==='guest')cn.send({t:'hello',name:myName});else send();render()});
+  cn.on('data',m=>{
+    if(!m||typeof m!=='object')return;
+    if(m.t==='hello'&&role==='host'){S.players[1].name=String(m.name||'Paciente').slice(0,20);sync()}
+    else if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){
+      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];S.custom=Array.isArray(S.custom)?S.custom:[];
+      effects();render();
+    }
+  });
+  cn.on('close',()=>{connected=false;conn=null;render();if(role==='guest')$('pillTxt').textContent='Conexão caiu · toque para reconectar'});
+  cn.on('error',()=>{});
+}
+function netErr(e){
+  const msg=e.type==='peer-unavailable'?'Sala não encontrada. Confira o código ou peça um link novo.':e.type==='network'||e.type==='server-error'||e.type==='socket-error'?'Sem conexão com a internet ou servidor de conexão fora do ar. Tente de novo em instantes.':'Não foi possível conectar ('+e.type+').';
+  role='solo';connected=false;netUI();$('welcome').hidden=false;$('wMsg').textContent=msg;
+}
+function showRoom(){
+  $('room').hidden=false;$('rCode').textContent=roomCode;
+  const local=location.protocol==='file:';
+  $('rLink').value=local?'(abra a página por um endereço da internet para ter link)':location.href.split('#')[0]+'#'+roomCode;
+  $('rCopy').disabled=local;
+  $('rNote').textContent=local?'Você abriu o arquivo direto do computador. A criança precisa abrir a mesma página hospedada na internet e digitar o código '+roomCode+'.':'Se preferir, a criança pode abrir a página e digitar o código.';
+}
+$('rCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('rLink').value);$('rCopy').textContent='Copiado!'}catch{$('rLink').select();$('rCopy').textContent='Selecionado: Ctrl+C'}setTimeout(()=>$('rCopy').textContent='Copiar link',2000)};
+$('rClose').onclick=()=>$('room').hidden=true;
+$('pill').onclick=()=>{
+  if(role==='host'&&roomCode)showRoom();
+  else if(role==='guest'&&!connected&&lastCode){try{peer?.destroy()}catch{}startGuest(lastCode)}
+  else if(role==='solo'){$('welcome').hidden=false;$('wMsg').textContent='Crie uma sala para jogarem juntos, cada um no seu computador.'}
+};
+let lastCode='',fresh=false;
+const getName=()=>{myName=$('nm').value.trim().slice(0,20);if(!myName){$('nm').focus();$('wMsg').textContent='Escreva seu nome para começar.';return false}store.set('ts-name',myName);return true};
+const noPeer=()=>{if(window.Peer)return false;$('wMsg').textContent='Não consegui carregar a parte de conexão (sem internet?). Dá para jogar só nesta tela, compartilhando a tela no Meet.';return true};
+$('nm').value=myName;
+$('wCreate').onclick=()=>{if(!getName()||noPeer())return;$('welcome').hidden=true;startHost();render()};
+const joinWith=c=>{c=(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5){$('wMsg').textContent='O código tem 5 letras/números.';return}if(!getName()||noPeer())return;lastCode=c;$('welcome').hidden=true;startGuest(c)};
+$('wJoin').onclick=()=>joinWith($('wCode').value);
+$('wCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinWith($('wCode').value)});
+$('wSolo').onclick=()=>{if(getName()){S.players[0].name=myName;$('welcome').hidden=true;role='solo';render()}};
+const hc=location.hash.slice(1).toUpperCase();
+if(/^[A-Z0-9]{5}$/.test(hc)){$('wHost').hidden=true;$('wGuest').hidden=false;$('wJoin2').textContent='Entrar na sala '+hc;$('wJoin2').onclick=()=>joinWith(hc);$('nm').value='';}
+
+// laço leve para abrir a respiração no momento certo
+setInterval(breathWatch,300);
+effects();render();
+}
+</script>
+</body>
+</html>
