@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espaço ACT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:#173430;--surf:light-dark(#f6f3ee,#121d1b);--surf2:light-dark(#ebe5db,#1c2b28);--surf3:light-dark(#fff,#22332f);
+--ink:light-dark(#1b2422,#eef0ea);--soft:light-dark(#5c6763,#a9b6b1);--line:light-dark(#d9d0c1,#2e413c);
+--pres:#f2c14e;--acei:#6ab0de;--desf:#a38ff0;--self:#ef8a6b;--val:#5cc08a;--acao:#e26d9a;--p0:#d9734e;--p1:#3a86c8;--focus:#f2c14e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:700;background:var(--surf2);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:#f2c14e;color:#2a2000}
+input,select,textarea{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surf3);color:var(--ink);width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px max(4vw,16px) 10px;color:#fff}
+.brand{display:flex;gap:12px;align-items:center}
+.brand h1{font-size:clamp(28px,4vw,42px)}
+.brand small{display:block;font-size:14px;font-weight:600;color:#ffffffa8;letter-spacing:0}
+#pill,#lead{background:#ffffff1a;color:#fff;border-radius:999px}
+#lead[aria-pressed=true]{background:#f2c14e;color:#2a2000}
+#pill{display:flex;gap:8px;align-items:center}
+#pill i{width:12px;height:12px;border-radius:50%;background:#bbb;display:inline-block}
+#pill.on i{background:#4ade80}#pill.wait i{background:#f2c14e}
+.tabs{display:flex;flex-wrap:wrap;gap:6px 4px;padding:0 max(4vw,16px)}
+.tabs button{background:transparent;color:#ffffffbd;border-radius:12px 12px 0 0;flex:none}
+.tabs button[aria-selected=true]{background:var(--surf);color:var(--ink)}
+main{background:var(--surf);padding:clamp(16px,3vw,32px) max(4vw,16px) 48px;min-height:calc(100vh - 140px)}
+.view{max-width:1240px;margin:0 auto;display:grid;gap:28px}
+.view:not(.show){display:none!important}
+h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.note{font-size:14px;color:var(--soft)}
+.lead{font-size:17px;max-width:68ch;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.card{background:var(--surf2);border-radius:20px;padding:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surf2);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700}
+.chip[aria-pressed=true]{background:#1b2422;color:#fff}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:#eef0ea;color:#1b2422}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:#eef0ea;color:#1b2422}}
+/* hexaflex */
+.wrow{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:820px){.wrow{grid-template-columns:minmax(0,1fr)}}
+#wheel{width:100%;max-width:440px;display:block;margin:auto}
+#wheelG{transform-box:fill-box;transform-origin:center;transition:transform 3.6s cubic-bezier(.15,.85,.2,1)}
+#wheelG text{font:800 9.5px Manrope,system-ui,sans-serif;fill:#1b2422}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pick button{border-radius:999px;color:#1b2422;font-size:15px}
+.ccard{border-radius:24px;overflow:hidden;background:var(--surf3);box-shadow:0 10px 30px #0000001a;margin-top:18px}
+.chead{padding:16px 20px;color:#1b2422}
+.chead h3{font-size:24px}.chead p{margin:2px 0 0;font-size:15px;font-weight:600}
+.cbody{padding:20px}
+.qtext{font-size:clamp(20px,2.6vw,25px);font-weight:800;line-height:1.3;margin:0}
+.procs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.procs div{border-radius:16px;padding:14px 16px;background:var(--surf2);border-top:6px solid}
+.procs b{display:block;font-size:17px}
+/* valores */
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.bins{grid-template-columns:minmax(0,1fr)}}
+.bin{border-radius:18px;padding:14px;min-height:120px;background:var(--surf2);border:3px solid transparent;cursor:pointer;text-align:left;display:block;width:100%}
+.bin[aria-pressed=true]{border-color:#1b2422}
+:root[data-theme=dark] .bin[aria-pressed=true]{border-color:#eef0ea}
+.bin h3{font-size:18px;margin-bottom:8px}
+.vchip{display:inline-block;border-radius:999px;padding:6px 12px;margin:3px;font-weight:700;font-size:15px}
+.pool .chip{background:var(--surf3);border:2px solid var(--line)}
+.aim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:center;background:var(--surf2);border-radius:16px;padding:12px 16px}
+@media(max-width:700px){.aim{grid-template-columns:minmax(0,1fr)}}
+.aim .sl{display:flex;gap:10px;align-items:center}
+.aim input[type=range]{padding:0;border:0;background:none;accent-color:#5cc08a}
+.aim b.n{font-size:24px;width:2ch;text-align:center}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:#5cc08a}
+/* folhas */
+.river{position:relative;height:clamp(300px,42vw,420px);border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#6fb7d6,#2f7fa5 60%,#235f7c)}
+.river::before,.river::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(170deg,#ffffff00 0 38px,#ffffff1f 38px 40px,#ffffff00 40px 90px);opacity:.8}
+.river::after{background:linear-gradient(180deg,#3f8f4a 0 14%,transparent 14% 86%,#3f8f4a 86%);opacity:1}
+.leaf{position:absolute;left:-320px;max-width:280px;padding:14px 22px;background:#8ccf6a;color:#13300c;font-weight:800;border-radius:4px 60% 4px 60%;box-shadow:0 6px 0 #0000002a;z-index:2;animation:drift 24s linear forwards;line-height:1.3}
+.leaf small{display:block;font-weight:600;font-size:12px;opacity:.7}
+@keyframes drift{from{left:-320px;transform:rotate(-4deg)}50%{transform:rotate(3deg) translateY(10px)}to{left:105%;transform:rotate(-3deg)}}
+.past{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.past li{background:var(--surf2);border-radius:12px;padding:8px 12px}
+/* matriz */
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;position:relative}
+@media(max-width:700px){.mx{grid-template-columns:minmax(0,1fr)}}
+.q{border-radius:20px;padding:16px;min-height:220px;display:flex;flex-direction:column;gap:8px}
+.q h3{font-size:19px}.q p.h{margin:0;font-size:14px;opacity:.8}
+.q ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start}
+.q li{background:#ffffffcc;color:#1b2422;border-radius:10px;padding:6px 8px 6px 12px;font-weight:700;display:flex;gap:6px;align-items:center}
+.q li button{min-height:28px;padding:0 8px;background:transparent;color:#1b2422}
+.q .row input{flex:1;min-width:140px;padding:8px 10px}
+.axis{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:var(--soft);margin:2px 4px}
+.me{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--surf);border:3px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;z-index:2;text-align:center}
+@media(max-width:700px){.me{display:none}}
+/* corpo */
+.crow{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.crow{grid-template-columns:minmax(0,1fr)}}
+#bodySvg{width:100%;max-height:70vh;background:var(--surf2);border-radius:24px;cursor:crosshair}
+#marks{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
+#marks li{display:flex;gap:10px;align-items:center;background:var(--surf2);border-radius:12px;padding:6px 10px}
+#marks li button{margin-left:auto;min-height:36px;padding:4px 12px}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 0 #0003;display:inline-block}
+/* vídeos */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.vc{background:var(--surf2);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.vc h3{font-size:21px}.vc .o{font-size:14px;color:var(--soft);font-weight:700}
+.vc p{margin:0;font-size:15px}.vc button{margin-top:auto;align-self:flex-start}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;color:#1b2422}
+.badge.w{background:#ffe0a3;color:#5a3a00}
+.vsel{background:#173430;color:#fff;border-radius:26px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px}
+@media(max-width:760px){.vsel{grid-template-columns:minmax(0,1fr)}}
+.vsel h2{font-size:clamp(26px,3.6vw,38px)}.vsel .o{color:#ffffffb0;font-weight:700}
+.vsel a.yt{display:inline-flex;align-items:center;background:#ff3b3b;color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 16px;min-height:44px}
+.vsel a.yt.alt{background:#ffffff26}
+.vq{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.vq li{background:#ffffff14;border-radius:12px;padding:10px 14px;cursor:pointer}
+.vq li.on{background:#f2c14e;color:#1b2422;font-weight:800;font-size:18px}
+#cList{list-style:none;padding:0;display:grid;gap:8px}
+#cList li{display:flex;gap:10px;align-items:center;background:var(--surf2);border-radius:12px;padding:8px 12px}
+#cList li span.t{flex:1}
+/* overlays */
+.ov{position:fixed;inset:0;background:#0d1f1ccc;display:grid;place-items:center;padding:16px;z-index:10}
+.ov[hidden]{display:none}
+.dlg{background:var(--surf);color:var(--ink);border-radius:26px;max-width:560px;width:100%;padding:clamp(18px,4vw,30px);box-shadow:0 20px 60px #0006;max-height:92vh;overflow:auto}
+.dlg h2{font-size:clamp(26px,4vw,34px);margin-bottom:8px}
+.code{font-size:52px;font-weight:800;letter-spacing:6px;text-align:center;background:var(--surf2);border-radius:18px;padding:6px}
+#anc .dlg{text-align:center;max-width:620px}
+#aStep{font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.35;min-height:5.5em;display:grid;place-items:center;margin:10px 0}
+.prog{height:8px;background:var(--surf2);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:#5cc08a;transition:width .4s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}.leaf{animation:none;left:8%!important;position:relative;display:inline-block;margin:6px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="48" height="48" viewBox="-52 -52 104 104" aria-hidden="true"><g stroke="#173430" stroke-width="3"><path d="M0 0L0 -48L41.6 -24Z" fill="#f2c14e"/><path d="M0 0L41.6 -24L41.6 24Z" fill="#6ab0de"/><path d="M0 0L41.6 24L0 48Z" fill="#a38ff0"/><path d="M0 0L0 48L-41.6 24Z" fill="#ef8a6b"/><path d="M0 0L-41.6 24L-41.6 -24Z" fill="#5cc08a"/><path d="M0 0L-41.6 -24L0 -48Z" fill="#e26d9a"/></g></svg>
+    <h1>Espaço ACT<small>Terapia de Aceitação e Compromisso</small></h1>
+  </div>
+  <div class="row" style="align-items:center"><button id="lead" type="button" hidden></button><button id="pill" type="button"><i></i><span id="pillTxt">Usando nesta tela</span></button></div>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-v="hexa" aria-selected="true">Hexaflex</button>
+  <button role="tab" data-v="val" aria-selected="false">Valores</button>
+  <button role="tab" data-v="folhas" aria-selected="false">Folhas no rio</button>
+  <button role="tab" data-v="mx" aria-selected="false">Matriz ACT</button>
+  <button role="tab" data-v="corpo" aria-selected="false">No corpo</button>
+  <button role="tab" data-v="video" aria-selected="false">Vídeos</button>
+  <button role="tab" data-v="cartas" aria-selected="false">Cartas</button>
+</nav>
+<main>
+  <section id="v-hexa" class="view show">
+    <div class="wrow">
+      <svg id="wheel" viewBox="-118 -126 236 244" role="img" aria-label="Roleta do Hexaflex">
+        <g id="wheelG"></g>
+        <path d="M-11 -125 L11 -125 L0 -101 Z" fill="#1b2422" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+        <circle r="20" fill="#fff" stroke="#1b2422" stroke-width="4"/><text text-anchor="middle" y="4" style="font:800 11px Manrope,sans-serif;fill:#1b2422">Eu</text>
+      </svg>
+      <div>
+        <h2 class="sec">Roleta do Hexaflex</h2>
+        <p class="lead">Gire para sortear um processo da ACT, ou escolha direto de qual processo tirar a carta.</p>
+        <div class="row" style="margin-top:14px"><button class="pri" id="spin" type="button" style="font-size:19px;padding:12px 24px">Girar a roleta</button><button id="bAnchor" type="button">Exercício: ancorar</button></div>
+        <div class="pick" id="pick"></div>
+        <div id="spinCard"></div>
+      </div>
+    </div>
+    <div class="procs" id="procs"></div>
+  </section>
+
+  <section id="v-val" class="view">
+    <div>
+      <h2 class="sec">Cartas de valores</h2>
+      <p class="lead">Escolha uma pilha e toque nos valores para colocá-los nela. Toque num valor dentro de uma pilha para devolvê-lo. Não há certo ou errado: é sobre o que importa para você agora.</p>
+    </div>
+    <div class="bins" id="bins"></div>
+    <div class="chips pool" id="pool"></div>
+    <div>
+      <h2 class="sec" style="font-size:clamp(24px,3vw,32px)">Meu alvo</h2>
+      <p class="lead">Para cada valor muito importante: o quanto você tem vivido de acordo com ele (0 a 10) e um pequeno passo possível nesta semana.</p>
+      <div id="valAim" style="display:grid;gap:10px;margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="v-folhas" class="view">
+    <div>
+      <h2 class="sec">Folhas no rio</h2>
+      <p class="lead">Imagine-se à beira de um rio. Cada pensamento que aparecer, coloque numa folha e deixe-a passar, sem empurrar nem segurar. Se a mente se distrair, apenas note e volte.</p>
+    </div>
+    <div class="river" id="river"></div>
+    <div class="card" style="display:grid;gap:10px">
+      <label for="lTxt"><b>Um pensamento que apareceu</b></label>
+      <div class="row"><input id="lTxt" maxlength="120" placeholder="Ex.: eu não vou dar conta" style="flex:1;min-width:220px"><button class="pri" id="lAdd" type="button">Colocar na folha</button></div>
+      <div class="chips" id="lMode"></div>
+    </div>
+    <div>
+      <h3 style="font-size:22px;margin-bottom:8px">Pensamentos que passaram</h3>
+      <ul class="past" id="lPast"></ul>
+      <div class="row" style="margin-top:10px"><button id="lClear" type="button">Limpar a lista</button></div>
+      <p class="note">Para conversar: que pensamento foi mais difícil de deixar passar? O que aconteceu quando você só observou, sem discutir com ele?</p>
+    </div>
+  </section>
+
+  <section id="v-mx" class="view">
+    <div>
+      <h2 class="sec">Matriz ACT</h2>
+      <p class="lead">Comece embaixo à direita: quem e o que importa. Depois, o que aparece por dentro e atrapalha, o que você faz para se afastar disso, e o que você faz (ou poderia fazer) para ir em direção ao que importa.</p>
+    </div>
+    <div>
+      <div class="axis"><span>Experiência pelos cinco sentidos (o que se vê de fora)</span></div>
+      <div class="mx" id="mx"></div>
+      <div class="axis"><span>Experiência mental (o que acontece por dentro)</span></div>
+      <div class="axis" style="justify-content:space-between;margin-top:6px"><span>← Afastamento</span><span>Aproximação →</span></div>
+    </div>
+  </section>
+
+  <section id="v-corpo" class="view">
+    <div class="crow">
+      <svg id="bodySvg" viewBox="0 0 200 420" role="img" aria-label="Contorno de um corpo para marcar sensações">
+        <g fill="light-dark(#e3c7b0,#a88a74)" stroke="light-dark(#e3c7b0,#a88a74)" stroke-linecap="round">
+          <circle cx="100" cy="44" r="28" stroke="none"/>
+          <rect x="90" y="68" width="20" height="24" rx="6" stroke="none"/>
+          <rect x="58" y="88" width="84" height="146" rx="26" stroke="none"/>
+          <path d="M66 106 L44 222" stroke-width="22" fill="none"/>
+          <path d="M134 106 L156 222" stroke-width="22" fill="none"/>
+          <circle cx="42" cy="232" r="12" stroke="none"/><circle cx="158" cy="232" r="12" stroke="none"/>
+          <path d="M82 224 L78 394" stroke-width="28" fill="none"/>
+          <path d="M118 224 L122 394" stroke-width="28" fill="none"/>
+          <ellipse cx="72" cy="404" rx="19" ry="9" stroke="none"/><ellipse cx="128" cy="404" rx="19" ry="9" stroke="none"/>
+        </g>
+        <g id="markG"></g>
+      </svg>
+      <div>
+        <h2 class="sec">Onde eu sinto no corpo?</h2>
+        <p class="lead">Escolha uma sensação e toque onde ela aparece. Depois, observe-a com curiosidade: forma, tamanho, temperatura, movimento. Respire em direção a ela e veja se consegue abrir um pouco de espaço ao redor.</p>
+        <div class="row" id="who" style="margin:12px 0 10px"></div>
+        <div class="chips" id="chips"></div>
+        <ul id="marks"></ul>
+        <button id="clearMarks" type="button">Limpar o mapa</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-video" class="view">
+    <div id="vSel"></div>
+    <div class="card" id="vLinkBox" hidden>
+      <label for="vLink"><b>Link direto do vídeo (opcional)</b></label>
+      <p class="note" style="margin:2px 0 8px">Achou o trecho certo no YouTube? Cole o link aqui. Ele fica guardado neste navegador e aparece também na tela do(a) paciente.</p>
+      <div class="row"><input id="vLink" placeholder="https://www.youtube.com/watch?v=…" style="flex:1;min-width:220px"><button id="vLinkSave" type="button">Salvar link</button></div>
+    </div>
+    <div>
+      <h2 class="sec">Vídeos para conversar</h2>
+      <p class="note" style="margin-top:0">Escolha o trecho do dia. No Meet, compartilhe a aba do YouTube com a opção de compartilhar o áudio.</p>
+      <div class="chips" id="vFilter"></div>
+    </div>
+    <div class="vgrid" id="vList"></div>
+  </section>
+
+  <section id="v-cartas" class="view" style="max-width:820px">
+    <div>
+      <h2 class="sec">Cartas</h2>
+      <p class="note" style="margin-top:0" id="cNote">Crie perguntas suas para a Roleta do Hexaflex. Elas entram no sorteio e ficam guardadas só neste navegador.</p>
+    </div>
+    <div class="card" style="display:grid;gap:10px">
+      <label for="cCat"><b>Processo</b></label>
+      <select id="cCat"></select>
+      <label for="cTxt"><b>Pergunta ou exercício</b></label>
+      <textarea id="cTxt" rows="2"></textarea>
+      <div><button class="pri" id="cAdd" type="button">Adicionar carta</button></div>
+    </div>
+    <ul id="cList"></ul>
+    <p class="note" id="cCount"></p>
+  </section>
+</main>
+
+<div class="ov" id="welcome">
+  <div class="dlg">
+    <h2>Bem-vindo(a)</h2>
+    <p style="margin-top:0">Um espaço para trabalhar os processos da ACT juntos, cada um no seu computador, ao mesmo tempo.</p>
+    <label for="nm"><b>Seu nome</b></label>
+    <input id="nm" maxlength="24" autocomplete="off" placeholder="Como quer ser chamado(a)?">
+    <div id="wHost" style="display:grid;gap:10px;margin-top:16px">
+      <button class="pri" id="wCreate" type="button">Criar sala para a sessão</button>
+      <div class="row"><input id="wCode" maxlength="5" placeholder="Código da sala" style="flex:1;text-transform:uppercase;min-width:140px"><button id="wJoin" type="button">Entrar</button></div>
+      <button id="wSolo" type="button">Usar só nesta tela</button>
+    </div>
+    <div id="wGuest" hidden style="margin-top:16px"><button class="pri" id="wJoin2" type="button" style="width:100%">Entrar na sala</button></div>
+    <p class="note" id="wMsg">Nada fica salvo em servidor: tudo vai direto de um navegador para o outro.</p>
+  </div>
+</div>
+
+<div class="ov" id="room" hidden>
+  <div class="dlg">
+    <h2>Sala criada</h2>
+    <p style="margin-top:0">Envie este link no chat do Meet. Quem abrir entra direto na sessão.</p>
+    <div class="code" id="rCode">-----</div>
+    <input id="rLink" readonly style="margin-top:12px">
+    <div class="row" style="margin-top:10px"><button class="pri" id="rCopy" type="button">Copiar link</button><button id="rClose" type="button">Fechar</button></div>
+  </div>
+</div>
+
+<div class="ov" id="anc" hidden>
+  <div class="dlg">
+    <h2>Ancorar</h2>
+    <div class="prog"><i id="aBar" style="width:0"></i></div>
+    <div id="aStep"></div>
+    <div class="row" style="justify-content:center"><button id="aPrev" type="button">Voltar</button><button class="pri" id="aNext" type="button">Próximo</button><button id="aClose" type="button">Terminar</button></div>
+    <p class="note">Avança sozinho a cada 15 segundos. Cada um no seu ritmo.</p>
+  </div>
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=()=>Math.random().toString(36).slice(2,9);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+// ---------- conteúdo ----------
+const P={
+pres:{n:'Momento presente',sh:'Presente',c:'var(--pres)',hex:'#f2c14e',d:'Estar aqui e agora, com curiosidade e abertura.',cards:[
+'Neste momento, o que você percebe com os cinco sentidos? Cite uma coisa para cada.',
+'Em que momentos desta semana você esteve no “piloto automático”? O que deixou de perceber?',
+'Quando foi a última vez que você esteve inteiramente presente em algo? Como foi?',
+'Para onde a sua mente costuma ir quando você não está prestando atenção: passado ou futuro?',
+'Escolha uma atividade de rotina (o café, o banho, o caminho) para fazer com atenção plena nesta semana. Qual será?',
+'O que você nota no seu corpo agora, sem tentar mudar nada?',
+'Exercício: por 60 segundos, apenas observe a respiração. O que a mente fez nesse tempo?',
+'Quais situações mais te puxam para fora do presente?',
+'Como seria estar mais presente com as pessoas que você ama?',
+'Descreva este lugar como se fosse a primeira vez que você o vê.',
+'O que acontece com uma emoção difícil quando você a observa com curiosidade, em vez de fugir dela?']},
+acei:{n:'Aceitação',sh:'Aceitação',c:'var(--acei)',hex:'#6ab0de',d:'Abrir espaço para emoções e sensações difíceis, em vez de lutar contra elas.',cards:[
+'Qual sentimento ou sensação você mais tem tentado evitar ultimamente?',
+'O que você já fez para se livrar desse desconforto? Funcionou a curto prazo? E a longo prazo?',
+'Quanto essa luta te custou: tempo, energia, relações, oportunidades?',
+'Se essa emoção fosse um objeto, como seria? Tamanho, cor, peso, temperatura?',
+'Onde no corpo você sente essa emoção? Consegue respirar em direção a ela e abrir um pouco de espaço?',
+'O que você estaria disposto(a) a sentir, se isso te aproximasse de algo que importa?',
+'Disposição não é gostar. Para você, qual a diferença entre aceitar, tolerar e desistir?',
+'O “botão da luta”: o que acontece com a ansiedade quando você luta contra ela? E quando para de lutar?',
+'Areia movediça: quanto mais a gente se debate, mais afunda. Onde isso aparece na sua vida?',
+'Que emoção você aprendeu, na sua história, que não era permitido sentir?',
+'Uma pessoa que sente dor pode viver uma vida rica e com sentido? O que você pensa sobre isso?',
+'O que você diria a um amigo que estivesse sentindo exatamente o que você sente agora?']},
+desf:{n:'Desfusão cognitiva',sh:'Desfusão',c:'var(--desf)',hex:'#a38ff0',d:'Ver os pensamentos como pensamentos, e não como verdades absolutas ou ordens.',cards:[
+'Qual pensamento mais “gruda” em você ultimamente? Diga-o em voz alta.',
+'Agora diga “Estou tendo o pensamento de que…” antes dele. O que muda?',
+'Se a sua mente fosse uma rádio, qual seria o nome da estação? Que programa mais toca?',
+'Esse pensamento é útil? Ele te ajuda a viver a vida que você quer? (A pergunta não é se ele é verdadeiro.)',
+'Dê um nome para a história que a sua mente mais conta. Ex.: “a história do não sou suficiente”.',
+'Diga o pensamento na voz de um personagem de desenho animado. Como ele soa agora?',
+'“Obrigado(a), mente!” Que pensamento merece esse agradecimento hoje?',
+'Quando você “compra” esse pensamento, o que costuma fazer em seguida?',
+'Que regras a sua mente cria sobre como você deveria ser? (“Eu tenho que…”, “Eu nunca posso…”)',
+'Você dirige um ônibus e os pensamentos são passageiros. Quem grita mais alto? Você precisa obedecer?',
+'Quais julgamentos a sua mente faz sobre você com mais frequência?',
+'Segure o pensamento como se estivesse nas mãos, bem perto dos olhos. O que deixa de ver? E se apoiasse as mãos no colo?']},
+self:{n:'Self como contexto',sh:'Self',c:'var(--self)',hex:'#ef8a6b',d:'Perceber o “eu observador”, que nota tudo e é maior do que qualquer história sobre si.',cards:[
+'Quem é que percebe os seus pensamentos? Essa parte muda quando os pensamentos mudam?',
+'Pense em você aos 8 anos, aos 15 e hoje. O que mudou? E o que esteve sempre ali, observando?',
+'Quais rótulos você usa para se descrever? Você é só isso?',
+'Você é o céu; pensamentos e emoções são o clima. Que clima está passando hoje?',
+'Que história sobre si mesmo(a) você mais conta? Ela mostra a pessoa inteira?',
+'Se alguém escrevesse sua biografia sem falar dos seus problemas, o que contaria?',
+'O tabuleiro de xadrez: as peças lutam e você é o tabuleiro. Como seria olhar a luta daí?',
+'Em quais papéis você vive (profissional, filho(a), amigo(a)…)? Quem você é por trás de todos eles?',
+'Lembre de um momento difícil que você atravessou. Quem estava lá, notando tudo?',
+'O que seria possível se você segurasse com mais leveza as histórias sobre quem você é?',
+'Como você falaria consigo se fosse o seu melhor amigo?']},
+val:{n:'Valores',sh:'Valores',c:'var(--val)',hex:'#5cc08a',d:'O que realmente importa para você; a direção que dá sentido à vida.',cards:[
+'O que você quer que a sua vida represente? Pelo que gostaria de ser lembrado(a)?',
+'Imagine o seu aniversário de 80 anos. O que você gostaria que as pessoas dissessem sobre você?',
+'Em qual área da vida você está mais longe do que importa: relações, trabalho, saúde, lazer, crescimento?',
+'Qual a diferença entre um valor e uma meta? Dê um exemplo da sua vida.',
+'Que tipo de parceiro(a), amigo(a) ou profissional você quer ser?',
+'Pense numa dor recente. Para o que ela aponta? Muitas vezes a dor mostra onde está o valor.',
+'Se ninguém nunca soubesse das suas escolhas, o que você continuaria fazendo?',
+'Quais qualidades você admira nas pessoas que admira?',
+'O que faz você se sentir vivo(a)?',
+'Se o medo não estivesse decidindo, o que você escolheria fazer?',
+'Que valor você gostaria de trazer mais para o seu dia a dia nesta semana?',
+'Valores são como uma bússola: dão direção, mas nunca “chegam”. Que direção você quer tomar?']},
+acao:{n:'Ação comprometida',sh:'Ação',c:'var(--acao)',hex:'#e26d9a',d:'Passos concretos na direção dos valores, mesmo com desconforto.',cards:[
+'Qual pequeno passo, nesta semana, te aproxima de um valor seu?',
+'Que obstáculos internos (pensamentos, sentimentos) podem aparecer? Como você quer responder a eles?',
+'Defina uma ação: o quê, quando, onde e com quem?',
+'Quando você se desvia do caminho, como pode voltar sem se atacar?',
+'Que hábito você gostaria de construir? Qual seria a versão mínima dele?',
+'O que você tem evitado fazer e que é importante para você?',
+'Quem pode te apoiar nessa ação?',
+'Que lembrete vai te ajudar a agir de acordo com o que importa?',
+'Lembre da última vez que você agiu pelos seus valores mesmo com desconforto. O que aprendeu?',
+'Se você desse 1% a mais nessa direção, o que faria diferente amanhã?',
+'Comprometer-se não é ser perfeito: é voltar. O que isso significa para você?']}};
+const PK=Object.keys(P);
+const ANCHOR=['Note o que está aparecendo aí dentro: pensamentos, emoções, sensações. Apenas nomeie, com gentileza: “estou notando…”.','Pressione devagar os pés no chão. Sinta o chão te sustentando.','Endireite as costas devagar e sinta o apoio da cadeira.','Pressione as pontas dos dedos umas nas outras. Note a pressão.','Agora perceba o corpo inteiro, e tudo o que está sentindo, tudo ao mesmo tempo.','Olhe ao redor e note cinco coisas que você consegue ver.','Note três sons que você consegue ouvir.','Perceba onde você está e o que está fazendo agora.','Há pensamentos e sentimentos difíceis aí, e também há você, o seu corpo e este lugar. Gentilmente, volte a atenção para o que importa agora.'];
+const VALS=['Aceitação','Amizade','Amor','Aprendizado','Autenticidade','Autocuidado','Aventura','Beleza','Compaixão','Competência','Conexão','Contribuição','Cooperação','Coragem','Criatividade','Curiosidade','Diversão','Espiritualidade','Família','Generosidade','Gentileza','Gratidão','Honestidade','Humor','Independência','Justiça','Liberdade','Natureza','Paciência','Persistência','Respeito','Responsabilidade','Saúde','Segurança'];
+const BINS=[['a','Muito importante','#5cc08a'],['b','Importante','#a8dcbf'],['c','Pouco importante agora','#d9d0c1']];
+const MXQ=[['tl','O que faço para me afastar','Ações que dá para ver: evitar, fugir, discutir, rolar o celular…','#f4c9b8'],['tr','O que faço para ir em direção','Ações que te aproximam de quem e do que importa.','#bfe5cf'],['bl','O que aparece por dentro e atrapalha','Pensamentos, emoções, memórias, sensações difíceis.','#d8cff7'],['br','Quem e o que importa','Pessoas, qualidades e valores que dão sentido.','#fbe3a6']];
+const LMODE=[['','Do jeito que veio'],['Estou tendo o pensamento de que ','“Estou tendo o pensamento de que…”'],['Percebo que estou tendo o pensamento de que ','“Percebo que estou tendo o pensamento…”']];
+const SENS=['Aperto no peito','Nó na garganta','Coração acelerado','Tensão nos ombros','Peso','Calor','Frio na barriga','Respiração curta','Dor de cabeça','Inquietação','Cansaço','Vazio','Formigamento','Outra'];
+const VIDS=[
+{id:'lasso-dardos',t:'“Seja curioso, não julgue”',o:'Ted Lasso (Apple TV+, 1ª temporada)',tg:['desf','self'],q:'Ted Lasso be curious not judgmental dardos cena legendado',s:'Num jogo de dardos, Ted conta como as pessoas o subestimaram a vida inteira porque julgaram sem fazer perguntas. A frase que ele usa é atribuída a Walt Whitman.',p:['Quais julgamentos a sua mente faz rapidamente sobre os outros? E sobre você?','O que mudaria se você trocasse julgamento por curiosidade em relação a si mesmo(a)?','Ted não discute com os rótulos que recebe. Como ele se relaciona com eles?','Que pergunta curiosa você poderia fazer a um pensamento difícil, em vez de acreditar nele?']},
+{id:'lasso-panico',t:'A crise de pânico do Ted',o:'Ted Lasso (Apple TV+, 1ª temporada)',tg:['acei','pres'],w:'Mostra uma crise de pânico',q:'Ted Lasso crise de pânico karaokê cena',s:'Numa noite de karaokê, Ted é tomado por uma crise de pânico e sai do bar. A série mostra o que acontece por dentro e quem o ajuda a voltar.',p:['O que você notou no corpo e no rosto do Ted?','O que ele tentou fazer com o que estava sentindo?','O que ajudou o Ted a voltar para o momento presente?','Quando as emoções ficam fortes assim, o que você costuma fazer? E o que gostaria de experimentar?']},
+{id:'soul-peixe',t:'A história do peixe e do oceano',o:'Soul (Pixar, 2020)',tg:['pres','val'],q:'Soul peixe oceano Dorothea história dublado',s:'Depois de realizar o grande sonho, Joe se sente vazio. A saxofonista Dorothea conta a história de um peixinho que procura “o oceano” sem perceber que já está nele.',p:['O que você entende da história do peixe?','Existe algum “oceano” que você procura e talvez já esteja ao seu redor?','O que você costuma esperar acontecer para começar a viver de verdade?','Que pequenas coisas do seu dia você quase não percebe?']},
+{id:'soul-faisca',t:'A faísca não é um propósito',o:'Soul (Pixar, 2020)',tg:['val','pres'],q:'Soul a faísca não é um propósito cena dublado',s:'Joe descobre que a “faísca” que faltava para 22 não era uma paixão ou um propósito grandioso, e sim a vontade de viver os momentos comuns.',p:['O que é viver com sentido para você: um grande propósito ou algo do dia a dia?','Que momentos simples fazem você se sentir vivo(a)?','Você já sentiu que “ainda não encontrou o seu propósito”? Como isso pesa?','Como os seus valores podem aparecer em atos pequenos de hoje?']},
+{id:'guerreiro',t:'“Onde você está? Aqui. Que horas são? Agora.”',o:'Poder Além da Vida (Peaceful Warrior, 2006)',tg:['pres'],q:'Poder Além da Vida onde você está aqui que horas são agora cena',s:'O mentor Sócrates ensina ao jovem atleta Dan que a vida acontece só no momento presente, e que a mente o arrasta o tempo todo para outros lugares.',p:['Onde a sua mente estava há cinco minutos?','O que você perde quando está sempre no próximo passo?','Que âncora pode te trazer de volta ao “aqui e agora” durante o dia?','Experimente agora: onde você está? Que horas são?']},
+{id:'tempo',t:'Viver cada dia duas vezes',o:'Questão de Tempo (About Time, 2013)',tg:['pres','val'],q:'Questão de Tempo viver cada dia duas vezes cena final',s:'Tim pode voltar no tempo. O pai sugere viver cada dia duas vezes: a primeira com tensão e preocupação; a segunda percebendo o que há de bom.',p:['O que mudou para o Tim no “segundo dia”?','Como seria o seu dia de ontem vivido pela segunda vez, com atenção?','O que a preocupação costuma te impedir de notar?','Que valor aparece nessa forma de viver?']},
+{id:'kfp',t:'O ontem é história, o amanhã é mistério',o:'Kung Fu Panda (DreamWorks, 2008)',tg:['pres','acei'],q:'Kung Fu Panda ontem é história amanhã é mistério hoje é uma dádiva dublado',s:'Mestre Oogway conversa com Po debaixo do pessegueiro: o ontem é história, o amanhã é um mistério e o hoje é uma dádiva, por isso se chama presente.',p:['Quanto do seu dia é ocupado por ontem e amanhã?','O que significa, para você, tratar o hoje como um presente?','O que Oogway diz sobre aquilo que a gente não controla?','Que preocupação com o futuro poderia ficar num canto enquanto você vive o agora?']},
+{id:'dm-bingbong',t:'A Tristeza consola o Bing Bong',o:'Divertida Mente (Pixar, 2015)',tg:['acei'],q:'Divertida Mente Tristeza consola Bing Bong dublado',s:'A Alegria tenta animar o Bing Bong e não consegue. A Tristeza senta ao lado dele, nomeia a dor e acolhe, e é isso que o ajuda a seguir.',p:['Por que a tentativa de “animar” não funcionou?','O que a Tristeza fez de diferente?','Como você costuma reagir à própria tristeza: com a Alegria ou com a Tristeza?','O que mudaria se você se acolhesse do jeito que a Tristeza acolheu?']},
+{id:'dm2-self',t:'O senso de si da Riley',o:'Divertida Mente 2 (Pixar, 2024)',tg:['self','desf'],q:'Divertida Mente 2 senso de si cena final dublado',s:'As crenças de Riley sobre si mesma formam o seu “senso de si”. No fim, ele passa a abrigar crenças boas e difíceis ao mesmo tempo, sem que nenhuma defina tudo.',p:['Que crenças fariam parte do seu senso de si?','Alguma dessas crenças ficou rígida demais e passou a mandar em você?','É possível acolher “eu sou egoísta às vezes” e “eu sou uma boa pessoa” ao mesmo tempo?','Quem observa essas crenças todas?']},
+{id:'genio',t:'“Não é culpa sua”',o:'Gênio Indomável (Good Will Hunting, 1997)',tg:['acei','self'],w:'Cena intensa: fala de violência na infância',q:'Gênio Indomável não é culpa sua cena dublado',s:'O terapeuta Sean repete a Will, até ele conseguir ouvir, que o que ele viveu na infância não foi culpa dele.',p:['O que você sentiu assistindo a essa cena?','Por que Will resiste tanto a ouvir a frase?','Existe alguma história sobre você que carrega culpa? De onde ela vem?','Como seria olhar para a sua história com a compaixão que Sean teve?']},
+{id:'reileao',t:'“O passado pode doer”',o:'O Rei Leão (Disney, 1994)',tg:['acei','acao'],q:'O Rei Leão Rafiki o passado pode doer cena dublado',s:'Rafiki dá uma bengalada em Simba e explica: o passado pode doer, mas você pode fugir dele ou aprender com ele.',p:['Do que Simba estava fugindo?','O que fugir do passado custou a ele?','Existe algo que você evita olhar? O que isso tem custado?','Aprender com o passado não é apagá-lo. Qual seria o próximo passo do Simba? E o seu?']},
+{id:'up',t:'“Obrigada pela aventura”',o:'Up: Altas Aventuras (Pixar, 2009)',tg:['val','acei'],w:'Fala de luto',q:'Up Altas Aventuras livro de aventuras Ellie obrigada pela aventura cena dublado',s:'Carl folheia o livro de aventuras de Ellie e descobre que ela viveu a vida com ele como a sua grande aventura, e o encoraja a viver uma nova.',p:['O que Carl achava que eles nunca tinham vivido?','O que Ellie valorizava de verdade?','Que “aventuras” você está adiando à espera do momento certo?','Como honrar alguém que importa através das suas escolhas de hoje?']},
+{id:'felicidade',t:'A cena da quadra de basquete',o:'À Procura da Felicidade (2006)',tg:['val','acao'],q:'À Procura da Felicidade cena quadra basquete nunca deixe ninguém dizer dublado',s:'Chris diz ao filho para não deixar ninguém dizer que ele não pode fazer algo, nem o próprio pai, e para proteger os seus sonhos.',p:['Quais vozes (de fora ou de dentro) dizem que você não pode?','Você precisa calar essas vozes para agir, ou pode agir com elas junto?','O que Chris faz com o desânimo dele mesmo durante a cena?','Que passo concreto protegeria algo que importa para você?']},
+{id:'mitty',t:'O longboard na Islândia',o:'A Vida Secreta de Walter Mitty (2013)',tg:['acao','val'],q:'A Vida Secreta de Walter Mitty longboard Islândia cena',s:'Walter, que vivia de devaneios, passa a agir no mundo real. Na Islândia, ele desce uma estrada de longboard ao som de “Stay Alive”.',p:['O que mudou quando Walter trocou o devaneio pela ação?','Em que você tem “sonhado acordado(a)” em vez de agir?','Que desconforto ele aceitou para viver aquilo?','Qual seria o seu primeiro passo, mesmo pequeno?']},
+{id:'bojack',t:'“Fica mais fácil, mas tem que ser todo dia”',o:'BoJack Horseman (Netflix, 2ª temporada)',tg:['acao'],w:'Série adulta',q:'BoJack Horseman it gets easier every day babuíno corrida cena',s:'BoJack tenta correr e desiste. Um corredor que passa diz: fica mais fácil, a cada dia um pouco mais, mas é preciso fazer todo dia, e essa é a parte difícil.',p:['O que essa frase diz sobre mudar hábitos?','Em que área você espera “ficar fácil” antes de começar?','Como seria o seu “correr todo dia” na direção de um valor?','O que você pode fazer nos dias em que não der vontade?']},
+{id:'click',t:'Vivendo no piloto automático',o:'Click (2006)',tg:['pres','val'],q:'Click Adam Sandler cena final controle remoto pular a vida',s:'Michael ganha um controle remoto que adianta as partes “chatas” da vida. Aos poucos, percebe que pulou justamente os momentos que importavam.',p:['Que partes da sua vida você gostaria de “adiantar”?','O que pode estar escondido nesses momentos?','Quem você está deixando de ver enquanto corre para o próximo objetivo?','O que você quer viver com mais presença nesta semana?']},
+{id:'struggle',t:'O botão da luta (animação)',o:'Russ Harris, The Struggle Switch',tg:['acei'],q:'Russ Harris The Struggle Switch legendado',s:'Animação curta de Russ Harris, um dos principais autores de ACT, que explica como “ligar o botão da luta” contra a ansiedade costuma aumentar o sofrimento.',p:['O que acontece quando o botão da luta está ligado?','Em que situações você liga o seu?','Como seria desligá-lo por alguns minutos?','Desligar o botão significa gostar da ansiedade? O que significa?']},
+{id:'onibus',t:'Passageiros no ônibus (metáfora)',o:'Animações sobre a metáfora clássica da ACT',tg:['desf','val'],q:'passageiros no ônibus metáfora ACT animação',s:'Você dirige o ônibus da sua vida. Os passageiros (pensamentos, memórias, medos) gritam e ameaçam para que você mude o caminho.',p:['Quem são os passageiros mais barulhentos do seu ônibus?','O que eles costumam dizer?','O que acontece quando você para o ônibus para discutir com eles?','Para onde você quer dirigir, mesmo com eles a bordo?']},
+{id:'demonios',t:'Demônios no barco (animação)',o:'Russ Harris, Demons on the Boat',tg:['desf','acao'],q:'Russ Harris demons on the boat legendado',s:'Animação de Russ Harris: você está num barco e os demônios ameaçam se você for para a terra que deseja. Eles assustam, mas não podem de fato te machucar.',p:['Quais são os “demônios” que aparecem quando você tenta mudar o rumo?','O que você faz para mantê-los quietos? Quanto isso te custa?','Que terra você quer alcançar?','Como seria remar com os demônios a bordo?']}];
+const VT={pres:'Presente',acei:'Aceitação',desf:'Desfusão',self:'Self',val:'Valores',acao:'Ação'};
+
+// ---------- estado ----------
+let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa'};
+let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('act-name',''),view='hexa',first=true;
+const pcol=p=>p?'var(--p1)':'var(--p0)';
+const nm=i=>esc(S.players[i]?.name||'');
+
+function deck(k){return P[k].cards.map((c,i)=>({id:'d'+i,c})).concat(S.custom.filter(x=>x.cat===k).map(x=>({id:x.id,c:x.t})))}
+function draw(k){const d=deck(k);let used=S.used[k]||[];let free=d.filter(x=>!used.includes(x.id));if(!free.length){used=[];free=d}const x=pick(free);S.used[k]=used.concat(x.id);return {cat:k,text:x.c,id:rid()}}
+
+// ---------- hexaflex ----------
+let rot=0,spinning=false,seen={spin:'',anchor:'',leaves:new Set()};
+{const g=[],V=i=>{const a=(i*60-90)*Math.PI/180;return [(110*Math.cos(a)).toFixed(2),(110*Math.sin(a)).toFixed(2)]};
+ PK.forEach((k,i)=>{const [x0,y0]=V(i),[x1,y1]=V(i+1),m=i*60+30-90;
+  g.push(`<path d="M0 0L${x0} ${y0}L${x1} ${y1}Z" fill="${P[k].hex}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`);
+  g.push(`<g transform="rotate(${m})"><g transform="translate(62 0) rotate(90)"><text text-anchor="middle" y="3">${P[k].sh}</text></g></g>`)});
+ $('wheelG').innerHTML=`<path d="${PK.map((k,i)=>(i?'L':'M')+V(i).join(' ')).join('')}Z" fill="#1b2422" stroke="#1b2422" stroke-width="10" stroke-linejoin="round"/>`+g.join('');}
+$('pick').innerHTML=PK.map(k=>`<button data-pk="${k}" style="background:${P[k].hex}">${P[k].sh}</button>`).join('');
+$('procs').innerHTML=PK.map(k=>`<div style="border-color:${P[k].hex}"><b>${P[k].n}</b>${P[k].d}</div>`).join('');
+function turnWheel(i,animate){
+  const target=(360-(i*60+30))%360,cur=((rot%360)+360)%360,g=$('wheelG');
+  if(!animate){g.style.transition='none';rot=target;g.style.transform=`rotate(${rot}deg)`;g.getBoundingClientRect();g.style.transition='';return}
+  rot+=1440+((target-cur+360)%360);spinning=true;g.style.transform=`rotate(${rot}deg)`;renderHexa();
+  setTimeout(()=>{spinning=false;renderHexa()},matchMedia('(prefers-reduced-motion:reduce)').matches?200:3700);
+}
+function renderHexa(){
+  $('spin').disabled=spinning;
+  const c=S.spin,box=$('spinCard');
+  if(!c||!P[c.cat]){box.innerHTML='';return}
+  if(spinning&&c.spun){box.innerHTML='<p class="note" style="margin-top:16px">Girando…</p>';return}
+  const p=P[c.cat];
+  box.innerHTML=`<div class="ccard"><div class="chead" style="background:${p.hex}"><h3>${p.n}</h3><p>${p.d}</p></div><div class="cbody"><p class="qtext">${esc(c.text)}</p></div></div>`;
+}
+$('spin').onclick=()=>{if(spinning)return;const i=Math.floor(Math.random()*6);S.spin=Object.assign(draw(PK[i]),{i,spun:true});sync()};
+$('pick').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b||spinning)return;const i=PK.indexOf(b.dataset.pk);S.spin=Object.assign(draw(b.dataset.pk),{i,spun:false});sync()});
+
+// ---------- ancorar ----------
+let aI=0,aT=null;
+function showAnchor(){$('anc').hidden=false;aI=0;stepAnchor()}
+function stepAnchor(){clearTimeout(aT);$('aStep').textContent=ANCHOR[aI];$('aBar').style.width=((aI+1)/ANCHOR.length*100)+'%';$('aNext').hidden=aI>=ANCHOR.length-1;if(aI<ANCHOR.length-1)aT=setTimeout(()=>{aI++;stepAnchor()},15000)}
+$('aNext').onclick=()=>{if(aI<ANCHOR.length-1){aI++;stepAnchor()}};
+$('aPrev').onclick=()=>{if(aI>0){aI--;stepAnchor()}};
+$('aClose').onclick=()=>{clearTimeout(aT);$('anc').hidden=true};
+$('bAnchor').onclick=()=>{S.anchor=rid();sync()};
+
+// ---------- valores ----------
+let curBin='a';
+function renderVals(){
+  const B=S.vals.bin||{};
+  $('bins').innerHTML=BINS.map(([k,n,c])=>`<button class="bin" data-bin="${k}" aria-pressed="${curBin===k}" style="background:${curBin===k?'var(--surf3)':''}"><h3><span class="dot" style="background:${c};vertical-align:-4px;margin-right:6px"></span>${n} <span class="note">(${VALS.filter((_,i)=>B[i]===k).length})</span></h3>${VALS.map((v,i)=>B[i]===k?`<span class="vchip" data-unbin="${i}" style="background:${c};color:#1b2422">${v}</span>`:'').join('')}</button>`).join('');
+  const free=VALS.map((v,i)=>[v,i]).filter(([,i])=>!B[i]);
+  $('pool').innerHTML=free.length?free.map(([v,i])=>`<button class="chip" data-val="${i}">${v}</button>`).join(''):'<p class="note">Todos os valores foram separados.</p>';
+  if($('valAim').contains(document.activeElement))return;
+  const top=VALS.map((v,i)=>[v,i]).filter(([,i])=>B[i]==='a');
+  const A=S.vals.aim||{};
+  $('valAim').innerHTML=top.length?top.map(([v,i])=>{const a=A[i]||{};const n=Math.max(0,Math.min(10,+a.n||0));return `<div class="aim"><div><b style="font-size:19px">${v}</b><div class="sl"><input type="range" min="0" max="10" value="${n}" data-an="${i}" aria-label="Quanto tenho vivido ${v}"><b class="n">${n}</b></div><div class="bar"><i style="width:${n*10}%"></i></div></div><div><label class="note" for="ap${i}">Pequeno passo nesta semana</label><input id="ap${i}" data-ap="${i}" maxlength="160" value="${esc(a.t||'')}" placeholder="Ex.: ligar para minha irmã no domingo"></div></div>`}).join(''):'<p class="card note" style="margin:0">Coloque valores na pilha “Muito importante” para que apareçam aqui.</p>';
+}
+$('bins').addEventListener('click',e=>{const u=e.target.closest('[data-unbin]');if(u){delete S.vals.bin[u.dataset.unbin];sync();return}const b=e.target.closest('[data-bin]');if(b){curBin=b.dataset.bin;renderVals()}});
+$('pool').addEventListener('click',e=>{const b=e.target.closest('[data-val]');if(b){S.vals.bin[b.dataset.val]=curBin;sync()}});
+$('valAim').addEventListener('input',e=>{const i=e.target.dataset.an;if(i!=null){(S.vals.aim[i]=S.vals.aim[i]||{}).n=+e.target.value;e.target.nextElementSibling.textContent=e.target.value;e.target.closest('.aim').querySelector('.bar i').style.width=(e.target.value*10)+'%';send()}});
+$('valAim').addEventListener('change',e=>{const i=e.target.dataset.ap;if(i!=null){(S.vals.aim[i]=S.vals.aim[i]||{}).t=e.target.value.slice(0,160);send()}});
+$('valAim').addEventListener('focusout',()=>setTimeout(()=>{if(!$('valAim').contains(document.activeElement))renderVals()},0));
+
+// ---------- folhas no rio ----------
+let lPre='';
+$('lMode').innerHTML=LMODE.map(([k,n],i)=>`<button class="chip" data-lm="${i}" aria-pressed="${!i}">${n}</button>`).join('');
+$('lMode').addEventListener('click',e=>{const b=e.target.closest('[data-lm]');if(!b)return;lPre=LMODE[+b.dataset.lm][0];$('lMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function addLeaf(){const t=$('lTxt').value.trim();if(!t)return;S.leaves.push({id:rid(),t:(lPre?lPre+t.charAt(0).toLowerCase()+t.slice(1):t).slice(0,180),p:connected?me:0});S.leaves=S.leaves.slice(-30);$('lTxt').value='';sync()}
+$('lAdd').onclick=addLeaf;$('lTxt').addEventListener('keydown',e=>{if(e.key==='Enter')addLeaf()});
+$('lClear').onclick=()=>{S.leaves=[];sync()};
+function floatLeaf(l){const d=document.createElement('div');d.className='leaf';d.style.top=(16+Math.random()*52)+'%';d.textContent=l.t;const s=document.createElement('small');s.textContent=S.players[l.p?1:0]?.name||'';d.prepend(s);$('river').append(d);d.addEventListener('animationend',()=>d.remove())}
+function renderLeaves(){
+  for(const l of S.leaves){if(!seen.leaves.has(l.id)){seen.leaves.add(l.id);floatLeaf(l)}}
+  $('lPast').innerHTML=S.leaves.length?S.leaves.slice().reverse().map(l=>`<li><span class="dot" style="background:${pcol(l.p?1:0)};width:14px;height:14px;border-width:2px;margin-right:8px"></span>${esc(l.t)}</li>`).join(''):'<li class="note">Nenhum pensamento ainda.</li>';
+}
+
+// ---------- matriz ----------
+function renderMx(){
+  const keep=document.activeElement?.dataset?.mxin,val=keep?document.activeElement.value:'';
+  $('mx').innerHTML=MXQ.map(([k,t,h,c])=>`<div class="q" style="background:${c};color:#1b2422"><h3>${t}</h3><p class="h">${h}</p><ul>${S.mx.filter(x=>x.q===k).map(x=>`<li>${esc(x.t)}<button data-mxdel="${esc(x.id)}" aria-label="Apagar">×</button></li>`).join('')}</ul><div class="row"><input data-mxin="${k}" maxlength="80" placeholder="Escreva e tecle Enter" aria-label="${t}"><button data-mxadd="${k}" type="button">Adicionar</button></div></div>`).join('')+'<div class="me">Eu, que<br>percebo</div>';
+  if(keep){const i=$('mx').querySelector(`[data-mxin="${keep}"]`);i.value=val;i.focus()}
+}
+const mxAdd=k=>{const i=$('mx').querySelector(`[data-mxin="${k}"]`),t=i.value.trim();if(!t)return;i.value='';S.mx.push({id:rid(),q:k,t:t.slice(0,80)});sync()};
+$('mx').addEventListener('click',e=>{const a=e.target.closest('[data-mxadd]'),d=e.target.closest('[data-mxdel]');if(a)mxAdd(a.dataset.mxadd);if(d){S.mx=S.mx.filter(x=>x.id!==d.dataset.mxdel);sync()}});
+$('mx').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.mxin)mxAdd(e.target.dataset.mxin)});
+
+// ---------- corpo ----------
+let sens=SENS[0],soloMarker=1;
+function renderBody(){
+  $('who').innerHTML=connected?'':'<span class="note" style="align-self:center">Quem marca:</span>'+[0,1].map(i=>`<button class="chip" data-who="${i}" aria-pressed="${soloMarker===i}"><span class="dot" style="width:14px;height:14px;border-width:2px;vertical-align:-2px;background:${pcol(i)}"></span> ${nm(i)}</button>`).join('');
+  $('chips').innerHTML=SENS.map(s=>`<button class="chip" data-sens="${esc(s)}" aria-pressed="${s===sens}">${esc(s)}</button>`).join('');
+  $('markG').innerHTML=S.marks.map((k,i)=>`<g><circle cx="${+k.x}" cy="${+k.y}" r="10" fill="${pcol(k.p?1:0)}" stroke="#fff" stroke-width="3"/><text x="${+k.x}" y="${+k.y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${i+1}</text></g>`).join('');
+  $('marks').innerHTML=S.marks.map((k,i)=>`<li><span class="dot" style="background:${pcol(k.p?1:0)}"></span><b>${i+1}.</b> ${esc(k.s)} <span class="note">· ${nm(k.p?1:0)}</span><button data-rm="${i}">Apagar</button></li>`).join('')||'<li class="note">Nenhuma marca ainda.</li>';
+}
+$('who').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b){soloMarker=+b.dataset.who;renderBody()}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-sens]');if(b){sens=b.dataset.sens;renderBody()}});
+$('bodySvg').addEventListener('click',e=>{const svg=$('bodySvg'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());S.marks.push({x:Math.round(q.x),y:Math.round(q.y),s:sens,p:connected?me:soloMarker});sync()});
+$('marks').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i!=null){S.marks.splice(+i,1);sync()}});
+$('clearMarks').onclick=()=>{S.marks=[];sync()};
+
+// ---------- vídeos ----------
+const VK=Object.fromEntries(VIDS.map(v=>[v.id,v]));
+let vF='',vLinks=store.get('act-links',{}),vSeen='';
+const okYT=u=>typeof u==='string'&&/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/[^\s"'<>]*$/.test(u);
+const ytS=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const bdg=v=>v.tg.map(t=>`<span class="badge" style="background:${P[t].hex}">${VT[t]}</span>`).join('')+(v.w?`<span class="badge w">${v.w}</span>`:'');
+function renderVList(){
+  $('vFilter').innerHTML=[['','Todos'],...Object.entries(VT)].map(([k,n])=>`<button class="chip" data-vf="${k}" aria-pressed="${vF===k}">${n}</button>`).join('');
+  $('vList').innerHTML=VIDS.filter(v=>!vF||v.tg.includes(vF)).map(v=>`<div class="vc"><span class="o">${v.o}</span><h3>${v.t}</h3><div class="badges">${bdg(v)}</div><p>${v.s}</p><button class="pri" data-vpick="${v.id}" type="button">Escolher para hoje</button></div>`).join('');
+}
+function renderVideo(){
+  const sv=S.video,v=sv&&VK[sv.id];
+  $('vLinkBox').hidden=!v||role==='guest';
+  if(!v){$('vSel').innerHTML='<div class="card"><b>Nenhum vídeo escolhido ainda.</b> Escolha um trecho na lista abaixo e ele aparece aqui, com as perguntas, nas duas telas.</div>';return}
+  const link=okYT(sv.link)?sv.link:'';
+  if(vSeen!==v.id&&document.activeElement!==$('vLink')){$('vLink').value=vLinks[v.id]||'';vSeen=v.id}
+  const qi=Math.max(0,Math.min(v.p.length-1,sv.q|0));
+  $('vSel').innerHTML=`<div class="vsel"><div><span class="o">${v.o}</span><h2>${v.t}</h2><div class="badges" style="margin:8px 0">${bdg(v)}</div><p>${v.s}</p>
+   <div class="row">${link?`<a class="yt" href="${esc(link)}" target="_blank" rel="noopener">Abrir o vídeo</a>`:''}<a class="yt ${link?'alt':''}" href="${ytS(v.q)}" target="_blank" rel="noopener">Buscar no YouTube</a></div></div>
+   <div><h3 style="font-size:22px;margin-bottom:10px">Perguntas para conversar</h3><ol class="vq">${v.p.map((x,i)=>`<li data-vq="${i}" class="${i===qi?'on':''}">${i+1}. ${x}</li>`).join('')}</ol>
+   <div class="row" style="margin-top:12px"><button data-vnav="-1" type="button">Anterior</button><button class="pri" data-vnav="1" type="button">Próxima pergunta</button></div></div></div>`;
+}
+$('vFilter').addEventListener('click',e=>{const b=e.target.closest('[data-vf]');if(b){vF=b.dataset.vf;renderVList()}});
+$('vList').addEventListener('click',e=>{const b=e.target.closest('[data-vpick]');if(!b)return;const id=b.dataset.vpick;S.video={id,q:0,link:okYT(vLinks[id])?vLinks[id]:''};sync();window.scrollTo({top:0,behavior:'smooth'})});
+$('vSel').addEventListener('click',e=>{if(!S.video)return;const li=e.target.closest('[data-vq]'),b=e.target.closest('[data-vnav]'),n=VK[S.video.id]?.p.length||1;
+  if(li){S.video.q=+li.dataset.vq;sync()}else if(b){S.video.q=Math.max(0,Math.min(n-1,(S.video.q|0)+ +b.dataset.vnav));sync()}});
+$('vLinkSave').onclick=()=>{if(!S.video)return;const u=$('vLink').value.trim();
+  if(u&&!okYT(u)){$('vLink').setCustomValidity('Cole um link do YouTube que comece com https://');$('vLink').reportValidity();return}
+  $('vLink').setCustomValidity('');if(u)vLinks[S.video.id]=u;else delete vLinks[S.video.id];store.set('act-links',vLinks);S.video.link=u;sync();
+  $('vLinkSave').textContent='Salvo!';setTimeout(()=>$('vLinkSave').textContent='Salvar link',1500)};
+renderVList();
+
+// ---------- cartas ----------
+function renderCards(){
+  const ed=role!=='guest',cv=$('cCat').value;
+  $('cCat').innerHTML=PK.map(k=>`<option value="${k}">${P[k].n}</option>`).join('');if(cv)$('cCat').value=cv;
+  ['cCat','cTxt','cAdd'].forEach(id=>$(id).disabled=!ed);
+  if(!ed)$('cNote').textContent='Quem criou a sala é quem edita as cartas.';
+  $('cList').innerHTML=S.custom.map(x=>`<li><span class="badge" style="background:${P[x.cat]?.hex}">${esc(P[x.cat]?.sh)}</span><span class="t">${esc(x.t)}</span>${ed?`<button data-cdel="${esc(x.id)}">Apagar</button>`:''}</li>`).join('')||'<li class="note">Nenhuma carta criada ainda.</li>';
+  $('cCount').textContent='Cartas prontas: '+PK.map(k=>`${P[k].sh} ${P[k].cards.length}`).join(' · ');
+}
+$('cAdd').onclick=()=>{const t=$('cTxt').value.trim();if(!t||role==='guest')return;S.custom.push({id:'c'+rid(),cat:$('cCat').value,t:t.slice(0,300)});store.set('act-custom',S.custom);$('cTxt').value='';sync()};
+$('cList').addEventListener('click',e=>{const id=e.target.dataset.cdel;if(id){S.custom=S.custom.filter(x=>x.id!==id);store.set('act-custom',S.custom);sync()}});
+
+// ---------- abas e condução ----------
+const follows=()=>role==='guest'&&connected&&S.lead!==false;
+function selTabs(){
+  if(follows()&&S.view&&$('v-'+S.view)&&view!==S.view){view=S.view;window.scrollTo(0,0)}
+  const f=follows();
+  document.querySelectorAll('.tabs button').forEach(x=>{const on=x.dataset.v===view;x.setAttribute('aria-selected',on);x.hidden=f&&!on});
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id==='v-'+view));
+  const L=$('lead');L.hidden=role!=='host';
+  if(role==='host'){const on=S.lead!==false,n=connected?S.players[1].name:'Paciente';L.setAttribute('aria-pressed',on);L.textContent=on?`${n} vê só a sua aba`:`${n} navega sozinho(a)`}
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(follows())return;view=b.dataset.v;if(role==='host')sync();else selTabs()});
+$('lead').onclick=()=>{S.lead=S.lead===false;sync()};
+
+// ---------- sincronização ----------
+function effects(){
+  if(first){first=false;seen.spin=S.spin?.id||'';seen.anchor=S.anchor;S.leaves.forEach(l=>seen.leaves.add(l.id));if(S.spin)turnWheel(S.spin.i,false);return}
+  if(S.spin&&S.spin.id!==seen.spin){seen.spin=S.spin.id;turnWheel(S.spin.i,!!S.spin.spun)}
+  if(S.anchor&&S.anchor!==seen.anchor){seen.anchor=S.anchor;showAnchor()}
+}
+function render(){selTabs();renderHexa();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
+function sync(){effects();render();send()}
+
+// ---------- conexão (PeerJS, direta entre navegadores) ----------
+const PFX='espaco-act-v1-';
+const opts=()=>Object.assign({debug:0},window.__PEER_OPTS||{});
+function mkCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({length:5},()=>a[Math.floor(Math.random()*a.length)]).join('')}
+function send(){if(role==='host')S.view=view;if(conn&&conn.open)try{conn.send({t:'state',s:S})}catch{}}
+function netUI(){
+  $('pill').className=connected?'on':role==='solo'?'':'wait';
+  $('pillTxt').textContent=connected?`Conectado com ${S.players[1-me].name}`:role==='host'?(roomCode?`Sala ${roomCode} · esperando`:'Criando sala…'):role==='guest'?'Conectando…':'Usando nesta tela';
+}
+function clean(s){
+  const A=v=>Array.isArray(v)?v:[];
+  s.players=A(s.players).slice(0,2);while(s.players.length<2)s.players.push({name:'Paciente'});
+  s.custom=A(s.custom);s.leaves=A(s.leaves);s.mx=A(s.mx);s.marks=A(s.marks);
+  if(!s.vals||typeof s.vals!=='object')s.vals={bin:{},aim:{}};s.vals.bin=s.vals.bin||{};s.vals.aim=s.vals.aim||{};
+  if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;
+  return s;
+}
+let lastCode='',fresh=false;
+function startHost(){
+  role='host';me=0;S.players[0].name=myName||S.players[0].name;roomCode='';netUI();
+  const c=mkCode();peer=new Peer(PFX+c,opts());
+  peer.on('open',()=>{roomCode=c;netUI();showRoom()});
+  peer.on('connection',cn=>{if(conn&&conn.open){cn.close();return}bind(cn)});
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch{}});
+  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();startHost()}else netErr(e)});
+}
+function startGuest(c){role='guest';me=1;netUI();peer=new Peer(opts());peer.on('open',()=>bind(peer.connect(PFX+c,{reliable:true})));peer.on('error',e=>netErr(e))}
+function bind(cn){
+  conn=cn;
+  cn.on('open',()=>{connected=true;if(role==='guest'){fresh=true;cn.send({t:'hello',name:myName})}else send();render()});
+  cn.on('data',m=>{
+    if(!m||typeof m!=='object')return;
+    if(m.t==='hello'&&role==='host'){S.players[1].name=String(m.name||'Paciente').slice(0,24);sync()}
+    else if(m.t==='state'&&m.s&&typeof m.s==='object'){
+      const mine=S.custom;S=clean(m.s);if(role==='host'&&!S.custom.length)S.custom=mine;if(fresh){fresh=false;first=true}
+      effects();render();
+    }
+  });
+  cn.on('close',()=>{connected=false;conn=null;render();if(role==='guest')$('pillTxt').textContent='Conexão caiu · toque para reconectar'});
+  cn.on('error',()=>{});
+}
+function netErr(e){
+  const msg=e.type==='peer-unavailable'?'Sala não encontrada. Confira o código ou peça um link novo.':['network','server-error','socket-error'].includes(e.type)?'Sem conexão com a internet ou servidor de conexão fora do ar. Tente de novo em instantes.':'Não foi possível conectar ('+e.type+').';
+  role='solo';connected=false;netUI();$('welcome').hidden=false;$('wMsg').textContent=msg;
+}
+function showRoom(){
+  $('room').hidden=false;$('rCode').textContent=roomCode;
+  const local=location.protocol==='file:';
+  $('rLink').value=local?'(abra a página por um endereço da internet para ter link)':location.href.split('#')[0]+'#'+roomCode;
+  $('rCopy').disabled=local;
+}
+$('rCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('rLink').value);$('rCopy').textContent='Copiado!'}catch{$('rLink').select();$('rCopy').textContent='Selecionado: Ctrl+C'}setTimeout(()=>$('rCopy').textContent='Copiar link',2000)};
+$('rClose').onclick=()=>$('room').hidden=true;
+$('pill').onclick=()=>{
+  if(role==='host'&&roomCode)showRoom();
+  else if(role==='guest'&&!connected&&lastCode){try{peer?.destroy()}catch{}startGuest(lastCode)}
+  else if(role==='solo'){$('welcome').hidden=false;$('wMsg').textContent='Crie uma sala para usar junto com o(a) paciente, cada um no seu computador.'}
+};
+const getName=()=>{myName=$('nm').value.trim().slice(0,24);if(!myName){$('nm').focus();$('wMsg').textContent='Escreva seu nome para começar.';return false}store.set('act-name',myName);return true};
+const noPeer=()=>{if(window.Peer)return false;$('wMsg').textContent='Não consegui carregar a parte de conexão (sem internet?). Dá para usar só nesta tela, compartilhando a tela no Meet.';return true};
+$('nm').value=myName;
+$('wCreate').onclick=()=>{if(!getName()||noPeer())return;$('welcome').hidden=true;startHost();render()};
+const joinWith=c=>{c=(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5){$('wMsg').textContent='O código tem 5 letras/números.';return}if(!getName()||noPeer())return;lastCode=c;$('welcome').hidden=true;startGuest(c)};
+$('wJoin').onclick=()=>joinWith($('wCode').value);
+$('wCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinWith($('wCode').value)});
+$('wSolo').onclick=()=>{if(getName()){S.players[0].name=myName;$('welcome').hidden=true;role='solo';render()}};
+const hc=location.hash.slice(1).toUpperCase();
+if(/^[A-Z0-9]{5}$/.test(hc)){$('wHost').hidden=true;$('wGuest').hidden=false;$('wJoin2').textContent='Entrar na sala '+hc;$('wJoin2').onclick=()=>joinWith(hc);$('nm').value=''}
+
+effects();render();
+}
+</script>
+</body>
+</html>
