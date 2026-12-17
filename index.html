@@ -480,17 +480,18 @@ espelho:{n:'Espelho',sq:'Espelho',c:'#b49bff',cards:[
 'Se a sua autoestima fosse uma bateria, quanto ela estaria carregada hoje, de 0 a 100%?',
 'O que faz você se sentir bem com você mesmo(a)?',
 'Se o espelho pudesse falar, o que você gostaria que ele te dissesse?']},
-selfie:{n:'Selfie e filtros',sq:'Selfie',c:'#ff8fb1',cards:[
-'Você gosta de tirar selfie? Por quê?',
-'Quantas fotos você tira até escolher uma? O que faz você escolher aquela?',
-'Você usa filtro nas fotos? Qual e por quê?',
-'O que muda numa foto com filtro? E o que não muda?',
-'Você acha que as fotos que as pessoas postam mostram a vida delas de verdade?',
-'Já se comparou com alguém que viu na internet? Como você se sentiu?',
-'Conte de uma foto sua de que você gosta muito. O que ela tem de especial?',
-'Se você postasse uma foto que mostrasse quem você é por dentro, sem aparecer o rosto, o que ela teria?',
-'Curtidas mostram o quanto uma pessoa vale? O que você acha?',
-'Se pudesse inventar um filtro que mostrasse uma qualidade sua, qual seria?']},
+selfie:{n:'Eu por dentro',sq:'Por dentro',c:'#ff8fb1',cards:[
+'Se você fosse se apresentar sem falar da aparência, o que diria sobre você?',
+'O que faz você ser você? Algo que é só seu.',
+'Como você é hoje? E como você gostaria de ser daqui a um ano?',
+'Quais são as coisas mais importantes para você na vida?',
+'O que você pensa de você quando consegue algo difícil? E quando não consegue?',
+'Tem uma parte de você que você mostra pouco para os outros? Qual?',
+'Se você fosse uma cor, uma música e uma estação do ano, quais seriam?',
+'O que mudou em você desde que você era menor? E o que continua igual?',
+'Uma coisa que você pensa sobre você e que é verdade. E uma que talvez não seja?',
+'Quando você se sente mais você mesmo(a)? Onde e com quem?',
+'Se você escrevesse um livro sobre a sua vida, qual seria o título?']},
 meucorpo:{n:'Meu corpo',sq:'Meu corpo',c:'#ffa94d',cards:[
 'Diga 3 coisas que o seu corpo te deixa fazer e que você curte.',
 'Qual parte do seu corpo te ajuda no que você mais gosta de fazer?',
@@ -694,7 +695,7 @@ function renderCards(){
 // ---------- Meu Self ----------
 let rot=0,spinning=false,joTarget='self',joSolo=1;
 ICON.espelho='<ellipse cx="12" cy="10" rx="6.5" ry="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 18v4M8 22h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>';
-ICON.selfie='<rect x="3" y="7" width="18" height="13" rx="3" fill="currentColor"/><path d="M8 7l1.5-3h5L16 7" fill="currentColor"/><circle cx="12" cy="13.5" r="3.6" fill="#fff"/>';
+ICON.selfie='<circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21a8 8 0 0 1 16 0z" fill="currentColor"/><path d="M12 17.2s-2.6-1.6-2.6-3.1a1.4 1.4 0 0 1 2.6-.8 1.4 1.4 0 0 1 2.6.8c0 1.5-2.6 3.1-2.6 3.1z" fill="#fff"/>';
 ICON.meucorpo=ICON.corpo;ICON.elogios=ICON.gostos;ICON.outros='<circle cx="8" cy="8" r="3" fill="currentColor"/><circle cx="16.5" cy="8" r="3" fill="currentColor"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0zM11 20a5.5 5.5 0 0 1 11 0z" fill="currentColor"/>';ICON.gentileza=ICON.sentir;
 {const g=[];WHEEL.forEach((k,i)=>{const a0=(i*60-90)*Math.PI/180,a1=((i+1)*60-90)*Math.PI/180,m=i*60+30-90;
   g.push(`<path d="M0 0L${(104*Math.cos(a0)).toFixed(2)} ${(104*Math.sin(a0)).toFixed(2)}A104 104 0 0 1 ${(104*Math.cos(a1)).toFixed(2)} ${(104*Math.sin(a1)).toFixed(2)}Z" fill="${CAT[k].c}" stroke="#fff" stroke-width="3"/>`);
