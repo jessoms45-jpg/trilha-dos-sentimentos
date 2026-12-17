@@ -27,6 +27,7 @@ input,select,textarea{border:2px solid var(--line);border-radius:12px;padding:10
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px max(4vw,16px);color:#fff}
 .brand{display:flex;gap:12px;align-items:center}
 .brand h1{font-size:clamp(28px,4vw,44px);font-weight:800}
+#lead{background:#ffffff1f;color:#fff;border-radius:999px}#lead[aria-pressed=true]{background:#ffc23d;color:#2a1d00}
 #pill{background:#ffffff1f;color:#fff;border-radius:999px;display:flex;gap:8px;align-items:center}
 #pill i{width:12px;height:12px;border-radius:50%;background:#bbb;display:inline-block}
 #pill.on i{background:#4ade80}#pill.wait i{background:#ffc23d}
@@ -175,7 +176,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffc23d"/><circle cx="17" cy="20" r="3" fill="#1d2b2e"/><circle cx="31" cy="20" r="3" fill="#1d2b2e"/><path d="M14 29q10 10 20 0" stroke="#1d2b2e" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
     <h1>Trilha dos Sentimentos</h1>
   </div>
-  <button id="pill" type="button"><i></i><span id="pillTxt">Jogando nesta tela</span></button>
+  <div class="row" style="align-items:center"><button id="lead" type="button" hidden></button><button id="pill" type="button"><i></i><span id="pillTxt">Jogando nesta tela</span></button></div>
 </header>
 <nav class="tabs" role="tablist">
   <button role="tab" data-v="trilha" data-trail="eu" aria-selected="true">Trilha Quem sou eu</button>
@@ -1004,14 +1005,21 @@ const breathWatch=()=>{if(S.breath&&S.breath!==seen.breath&&!anim){seen.breath=S
 $('roll').onclick=roll;
 $('bRestart').onclick=()=>{if(S.winner!=null||S.players.some(p=>p.pos))restart()};
 $('bBreath').onclick=()=>{S.breath=rid();sync()};
+const follows=()=>role==='guest'&&connected&&S.lead!==false;
 function selTabs(){
-  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===view&&(!x.dataset.trail||x.dataset.trail===(S.trail||'eu'))));
+  if(follows()&&S.view&&$('v-'+S.view)&&view!==S.view){view=S.view;window.scrollTo(0,0)}
+  const f=follows();
+  document.querySelectorAll('.tabs button').forEach(x=>{const on=x.dataset.v===view&&(!x.dataset.trail||x.dataset.trail===(S.trail||'eu'));x.setAttribute('aria-selected',on);x.hidden=f&&!on});
+  const L=$('lead');L.hidden=role!=='host';
+  if(role==='host'){const on=S.lead!==false,nm=connected?S.players[1].name:'Paciente';L.setAttribute('aria-pressed',on);L.textContent=on?`${nm} vê só a sua aba`:`${nm} navega sozinho(a)`;L.title='Clique para trocar'}
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id==='v-'+view));
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  if(follows())return;
   view=b.dataset.v;
-  if(b.dataset.trail&&b.dataset.trail!==S.trail){S.trail=b.dataset.trail;restart()}else selTabs();
+  if(b.dataset.trail&&b.dataset.trail!==S.trail){S.trail=b.dataset.trail;restart()}else if(role==='host')sync();else selTabs();
 });
+$('lead').onclick=()=>{S.lead=S.lead===false;sync()};
 $('qcard').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.vote!=null&&S.card){S.card.votes[connected?me:'x']=+b.dataset.vote;sync()}
@@ -1039,7 +1047,7 @@ $('cList').addEventListener('click',e=>{const id=e.target.dataset.cdel;if(id){S.
 const PFX='trilha-sentimentos-v1-';
 const opts=()=>Object.assign({debug:0},window.__PEER_OPTS||{});
 function mkCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({length:5},()=>a[Math.floor(Math.random()*a.length)]).join('')}
-function send(){if(conn&&conn.open)try{conn.send({t:'state',s:S})}catch{}}
+function send(){if(role==='host')S.view=view;if(conn&&conn.open)try{conn.send({t:'state',s:S})}catch{}}
 function netUI(){
   const p=$('pill');p.className=connected?'on':role==='solo'?'':'wait';
   $('pillTxt').textContent=connected?`Jogando com ${S.players[1-me].name}`:role==='host'?(roomCode?`Sala ${roomCode} · esperando`:'Criando sala…'):role==='guest'?'Conectando…':'Jogando nesta tela';
