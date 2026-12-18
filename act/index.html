@@ -55,6 +55,28 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 #wheelG text{font:800 9.5px Manrope,system-ui,sans-serif;fill:#1b2422}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pick button{border-radius:999px;color:#1b2422;font-size:15px}
+.table{display:grid;grid-template-columns:minmax(200px,260px) 1fr;gap:clamp(18px,4vw,48px);align-items:start;margin-top:22px}
+@media (max-width:640px){.table{grid-template-columns:1fr}}
+.deckcol{display:flex;flex-direction:column;align-items:center}
+.deck{position:relative;width:200px;height:280px;padding:0;border-radius:20px;background:transparent;margin:8px 8px 0 0}
+.deck .bk{position:absolute;inset:0;border-radius:20px;border:3px solid #fff;box-shadow:0 6px 16px #00000030;display:grid;place-items:center;color:#1b2422;overflow:hidden}
+.deck .bk::before{content:"";position:absolute;inset:10px;border:2px dashed #ffffffa0;border-radius:13px}
+.deck .bk .lbl{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;font-size:20px;text-align:center;padding:0 16px}
+.deck:not(:disabled):hover .bk:last-child{transform:translate(-3px,-5px) rotate(-1deg)}
+.deck .bk{transition:transform .2s}
+.deck.empty .bk{background:var(--surf2)!important;border-style:dashed;border-color:var(--line);box-shadow:none}
+.drawn{min-height:280px}
+.drawn .pcard{border-radius:24px;overflow:hidden;background:var(--surf3);box-shadow:0 12px 32px #00000022;max-width:520px;border:3px solid #fff}
+.drawn .pcard .chead{padding:18px 22px}
+.drawn .pcard .cbody{padding:26px 22px 30px}
+.drawn .pcard .who{font-size:14px;opacity:.85;margin:0 0 6px;font-weight:700}
+.drawn .empty{border:2px dashed var(--line);border-radius:24px;min-height:280px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--soft);font-weight:700;max-width:520px}
+.flipin{animation:flipin .75s cubic-bezier(.2,.8,.2,1)}
+@keyframes flipin{0%{transform:translateX(-90px) rotateY(90deg) scale(.85);opacity:.2}55%{transform:translateX(0) rotateY(-8deg) scale(1.02);opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.flipin{animation:none}}
+#barHist{margin-top:26px}
+#barHist ol{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}
+#barHist li{background:var(--surf2);border-radius:12px;padding:8px 12px}
 .ccard{border-radius:24px;overflow:hidden;background:var(--surf3);box-shadow:0 10px 30px #0000001a;margin-top:18px}
 .chead{padding:16px 20px;color:#1b2422}
 .chead h3{font-size:24px}.chead p{margin:2px 0 0;font-size:15px;font-weight:600}
@@ -148,6 +170,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 </header>
 <nav class="tabs" role="tablist">
   <button role="tab" data-v="hexa" aria-selected="true">Hexaflex</button>
+  <button role="tab" data-v="bar" aria-selected="false">Baralho</button>
   <button role="tab" data-v="val" aria-selected="false">Valores</button>
   <button role="tab" data-v="folhas" aria-selected="false">Folhas no rio</button>
   <button role="tab" data-v="mx" aria-selected="false">Matriz ACT</button>
@@ -175,6 +198,20 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     <div class="procs" id="procs"></div>
   </section>
 
+  <section id="v-bar" class="view">
+    <h2 class="sec">Baralho</h2>
+    <p class="lead">Escolha de qual parte do hexaflex é o baralho, e tirem uma carta de cada vez. As cartas não se repetem até o baralho acabar.</p>
+    <div class="pick" id="barPick" role="group" aria-label="Escolher baralho"></div>
+    <div class="table">
+      <div class="deckcol">
+        <button type="button" id="barDeck" class="deck" aria-label="Tirar uma carta"></button>
+        <p id="barLeft" class="note" style="text-align:center;margin:20px 0 0"></p>
+        <div class="row" style="justify-content:center;margin-top:8px"><button class="pri" id="barDraw" type="button">Tirar uma carta</button><button id="barShuf" type="button">Embaralhar de novo</button></div>
+      </div>
+      <div id="barCard" class="drawn" aria-live="polite"></div>
+    </div>
+    <div id="barHist"></div>
+  </section>
   <section id="v-val" class="view">
     <div>
       <h2 class="sec">Cartas de valores</h2>
@@ -433,7 +470,7 @@ const VIDS=[
 const VT={pres:'Presente',acei:'Aceitação',desf:'Desfusão',self:'Self',val:'Valores',acao:'Ação'};
 
 // ---------- estado ----------
-let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0};
+let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,bar:{k:'',order:[],cur:null,hist:[]}};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('act-name',''),view='hexa',first=true;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
 const nm=i=>esc(S.players[i]?.name||'');
@@ -593,12 +630,46 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(follows()
 $('lead').onclick=()=>{S.lead=S.lead===false;sync()};
 
 // ---------- sincronização ----------
+// ---------- Baralho ----------
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const barCats=k=>k==='mix'?PK:[k];
+const barNew=k=>({k,order:shuffle(barCats(k).flatMap(c=>deck(c).map(x=>[c,x.id]))),cur:null,hist:[]});
+const barName=k=>k==='mix'?'Misturado':P[k].n;
+const barBg=k=>k==='mix'?`conic-gradient(${PK.map((c,i)=>`${P[c].hex} ${i*60}deg ${(i+1)*60}deg`).join(',')})`:P[k].hex;
+let barShown='';
+function renderBar(){
+  const B=S.bar,k=B.k;
+  $('barPick').innerHTML=['mix',...PK].map(c=>`<button type="button" data-bk="${c}" aria-pressed="${k===c}" style="background:${c==='mix'?'var(--surf2)':P[c].hex};${k===c?'box-shadow:0 0 0 3px var(--ink)':''}">${c==='mix'?'Misturado':P[c].sh}</button>`).join('');
+  const n=B.order.length,dk=$('barDeck');
+  if(!k){dk.className='deck empty';dk.disabled=true;dk.innerHTML='<div class="bk"><div class="lbl" style="color:var(--soft);font-size:17px">Escolha um baralho acima</div></div>'}
+  else if(!n){dk.className='deck empty';dk.disabled=true;dk.innerHTML='<div class="bk"><div class="lbl" style="color:var(--soft);font-size:17px">O baralho acabou</div></div>'}
+  else{dk.className='deck';dk.disabled=false;const layers=Math.min(4,n);
+    dk.innerHTML=Array.from({length:layers},(_,i)=>{const o=(layers-1-i)*5;return `<div class="bk" style="background:${barBg(k)};transform:translate(${o}px,${o}px)">${i===layers-1?`<div class="lbl"><svg width="46" height="46" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="0,-11 9.5,-5.5 9.5,5.5 0,11 -9.5,5.5 -9.5,-5.5" fill="#fff" fill-opacity=".85" stroke="#1b2422" stroke-width="1.6"/></svg><span style="background:#ffffffd9;border-radius:10px;padding:2px 10px">${barName(k)}</span></div>`:''}</div>`}).join('')}
+  $('barLeft').textContent=k?`${n} carta${n===1?'':'s'} no baralho`:'';
+  $('barDraw').disabled=!k||!n;$('barShuf').disabled=!k;
+  const c=B.cur,box=$('barCard'),key=c?c.id:'none-'+k;
+  if(key!==barShown){
+    const anim=c&&barShown!==''&&barAnim===c.id;barShown=key;
+    if(!c)box.innerHTML=`<div class="empty">${k?'Clique no baralho ou em “Tirar uma carta”.':'Escolha de qual parte do hexaflex vai ser o baralho.'}</div>`;
+    else{const p=P[c.cat],who=S.players[c.by]?`<p class="who">${esc(S.players[c.by].name)} tirou esta carta</p>`:'';
+      box.innerHTML=`<div class="pcard${anim?' flipin':''}"><div class="chead" style="background:${p.hex}">${who}<h3>${p.n}</h3><p>${p.d}</p></div><div class="cbody"><p class="qtext">${esc(c.text)}</p></div></div>`}
+  }
+  const H=B.hist.slice(0,-1);
+  $('barHist').innerHTML=H.length?`<h3 style="font-size:19px">Cartas já tiradas</h3><ol>${H.map(x=>`<li><span class="badge" style="background:${P[x.cat].hex}">${P[x.cat].sh}</span> ${esc(x.text)}</li>`).join('')}</ol>`:'';
+}
+let barAnim='';
+$('barPick').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;const k=b.dataset.bk;if(S.bar.k===k)return;S.bar=barNew(k);sync()});
+const barDraw=()=>{const B=S.bar;while(B.order.length){const [cat,id]=B.order.shift(),x=deck(cat).find(d=>d.id===id);if(x){B.cur={cat,text:x.c,id:rid(),by:connected?me:-1};B.hist.push({cat,text:x.c});B.hist=B.hist.slice(-40);break}}sync()};
+$('barDeck').onclick=barDraw;$('barDraw').onclick=barDraw;
+$('barShuf').onclick=()=>{if(S.bar.k){S.bar=barNew(S.bar.k);sync()}};
+
 function effects(){
-  if(first){first=false;seen.spin=S.spin?.id||'';seen.anchor=S.anchor;S.leaves.forEach(l=>seen.leaves.add(l.id));if(S.spin)turnWheel(S.spin.i,false);return}
+  if(first){first=false;seen.spin=S.spin?.id||'';seen.anchor=S.anchor;seen.bar=S.bar.cur?.id||'';S.leaves.forEach(l=>seen.leaves.add(l.id));if(S.spin)turnWheel(S.spin.i,false);return}
   if(S.spin&&S.spin.id!==seen.spin){seen.spin=S.spin.id;turnWheel(S.spin.i,!!S.spin.spun)}
   if(S.anchor&&S.anchor!==seen.anchor){seen.anchor=S.anchor;showAnchor()}
+  if(S.bar.cur&&S.bar.cur.id!==seen.bar){seen.bar=S.bar.cur.id;barAnim=S.bar.cur.id}
 }
-function render(){selTabs();renderHexa();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
+function render(){selTabs();renderHexa();renderBar();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
 function sync(){effects();render();send()}
 
 // ---------- conexão (PeerJS, direta entre navegadores) ----------
@@ -615,7 +686,7 @@ function clean(s){
   s.players=A(s.players).slice(0,2);while(s.players.length<2)s.players.push({name:'Paciente'});
   s.custom=A(s.custom);s.leaves=A(s.leaves);s.mx=A(s.mx);s.marks=A(s.marks);
   if(!s.vals||typeof s.vals!=='object')s.vals={bin:{},aim:{}};s.vals.bin=s.vals.bin||{};s.vals.aim=s.vals.aim||{};
-  if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;s.hturn=s.hturn===1?1:0;if(s.spin)s.spin.by=s.spin.by===1?1:0;
+  if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;s.hturn=s.hturn===1?1:0;{const b=s.bar&&typeof s.bar==='object'?s.bar:{};s.bar={k:b.k==='mix'||P[b.k]?b.k:'',order:A(b.order).filter(x=>Array.isArray(x)&&P[x[0]]),cur:b.cur&&typeof b.cur==='object'&&P[b.cur.cat]&&typeof b.cur.text==='string'?b.cur:null,hist:A(b.hist).filter(x=>x&&P[x.cat]&&typeof x.text==='string').slice(-40)}}if(s.spin)s.spin.by=s.spin.by===1?1:0;
   return s;
 }
 let lastCode='',fresh=false;
