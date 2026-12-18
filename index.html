@@ -102,6 +102,39 @@ main{background:var(--surf);padding:clamp(14px,2.5vw,28px) max(4vw,16px) 40px;mi
 #marks{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
 #marks li{display:flex;gap:10px;align-items:center;background:var(--surf2);border-radius:12px;padding:6px 10px}
 #marks li button{margin-left:auto;min-height:36px;padding:4px 12px}
+/* ---- Pescaria de conversas ---- */
+#v-conversa{gap:14px;align-content:start}
+#v-conversa [hidden]{display:none!important}
+.cv-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.cv-top>div:first-child{flex:1 1 420px}
+.cv-turn{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:22px;background:var(--surf2);border-radius:999px;padding:6px 18px;display:flex;gap:8px;align-items:center}
+.cv-turn i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.cv-themes{display:flex;flex-wrap:wrap;gap:8px}
+.cv-themes button{border-radius:999px;color:#1d2b2e;font-size:15px;padding:6px 14px;border:3px solid transparent}
+.cv-themes button[aria-pressed=false]{background:var(--surf2)!important;color:var(--soft);text-decoration:line-through}
+.cv-themes button[aria-pressed=true]{border-color:#1d2b2e}
+.cv-wrap{position:relative}
+#cvLake{width:100%;height:auto;display:block;border-radius:36px;box-shadow:0 10px 30px #0003;touch-action:manipulation;user-select:none}
+.fish{cursor:pointer}
+.fish .bd{transition:transform .15s}
+.fish:hover .bd,.fish:focus .bd{transform:scale(1.12)}
+.fish:focus{outline:none}.fish:focus-visible .bd ellipse{stroke:#ffc23d;stroke-width:6}
+.lake-off .fish{cursor:not-allowed}
+.cv-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92%);background:#fffdf5;color:#1d2b2e;border-radius:28px;border:4px solid #1d2b2e;box-shadow:8px 8px 0 #1d2b2e;padding:20px 22px;animation:catch .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes catch{from{transform:translate(-50%,-10%) scale(.4) rotate(-8deg);opacity:0}}
+@media (max-width:640px){.cv-card{position:relative;left:auto;top:auto;transform:none;width:100%;margin-top:12px;animation:pop .4s}}
+.cv-card .tg{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px}
+.cv-card .who{font-size:14px;font-weight:800;color:#5b6a6c;margin-left:8px}
+.cv-card .q{font-family:"Baloo 2",Nunito,sans-serif;font-size:clamp(22px,3.2vw,30px);line-height:1.15;font-weight:800;margin:12px 0 14px}
+.cv-card .both{background:#e9f7ff;border-radius:14px;padding:8px 12px;font-weight:700;margin-bottom:12px}
+.cv-card .btns{display:flex;flex-wrap:wrap;gap:8px}
+.cv-buckets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.cv-buckets{grid-template-columns:1fr}}
+.bucket{background:var(--surf2);border-radius:20px;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.bucket .nm{font-weight:800;white-space:nowrap}
+.bucket .fs{display:flex;flex-wrap:wrap;gap:2px;font-size:20px}
+.bucket .ct{margin-left:auto;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:22px}
+
 /* ---- Nosso combinado ---- */
 #v-contrato{gap:16px;align-content:start}
 #v-contrato [hidden]{display:none!important}
@@ -265,6 +298,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 <nav class="tabs" role="tablist">
   <button role="tab" data-v="contrato" aria-selected="false">Nosso combinado</button>
   <button role="tab" data-v="trilha" data-trail="eu" aria-selected="true">Trilha Quem sou eu</button>
+  <button role="tab" data-v="conversa" aria-selected="false">Pescaria de conversas</button>
   <button role="tab" data-v="trilha" data-trail="sent" aria-selected="false">Trilha dos Sentimentos</button>
   <button role="tab" data-v="self" aria-selected="false">Meu Self</button>
   <button role="tab" data-v="emo" aria-selected="false">Que emoção é essa?</button>
@@ -328,6 +362,34 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   </section>
 
   <section id="v-humor" class="view"></section>
+
+  <section id="v-conversa" class="view">
+    <div class="cv-top">
+      <div><h2 class="sec">Pescaria de conversas</h2>
+      <p class="lead" style="margin:0">Cada uma pesca na sua vez. A cor do peixe mostra o tema da pergunta. Pegou o <b>peixe dourado</b>? Então é você quem faz a pergunta!</p></div>
+      <div class="cv-turn" id="cvTurn" aria-live="polite"></div>
+    </div>
+    <div class="cv-themes" id="cvThemes" role="group" aria-label="Temas no lago"></div>
+    <div class="cv-wrap">
+      <svg id="cvLake" viewBox="0 0 1000 520" role="img" aria-label="Lago com peixes. Toque em um peixe para pescar.">
+        <defs>
+          <linearGradient id="cvW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd6e8"/><stop offset="1" stop-color="#2a8fb0"/></linearGradient>
+          <radialGradient id="cvG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffd23d"/><stop offset="1" stop-color="#e0a100"/></radialGradient>
+        </defs>
+        <rect width="1000" height="520" rx="36" fill="url(#cvW)"/>
+        <g opacity=".35" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+          <path d="M60 70 q25 -14 50 0 t50 0"/><path d="M760 120 q25 -14 50 0 t50 0"/><path d="M420 40 q25 -14 50 0 t50 0"/><path d="M200 470 q25 -14 50 0 t50 0"/><path d="M820 440 q25 -14 50 0 t50 0"/>
+        </g>
+        <g fill="#2f9e6a"><path d="M70 520 q-20 -90 10 -150 q-6 70 20 150z"/><path d="M95 520 q10 -70 -5 -120 q30 50 25 120z"/><path d="M930 520 q-15 -110 20 -170 q-4 90 10 170z"/><path d="M905 520 q-10 -60 5 -95 q20 40 15 95z"/><path d="M520 520 q-8 -50 12 -80 q0 40 8 80z"/></g>
+        <g fill="#c79a5a"><ellipse cx="300" cy="512" rx="70" ry="22"/><ellipse cx="700" cy="515" rx="90" ry="20"/></g>
+        <g id="cvBub" fill="#ffffff70"></g>
+        <g id="cvFish"></g>
+        <g id="cvHook" style="display:none"><line id="cvLine" x1="500" y1="-10" x2="500" y2="100" stroke="#1d2b2e" stroke-width="3"/><path id="cvHk" d="M0 0 v14 a8 8 0 1 1 -10 -6" fill="none" stroke="#1d2b2e" stroke-width="4" stroke-linecap="round"/></g>
+      </svg>
+      <div class="cv-card" id="cvCard" hidden></div>
+    </div>
+    <div class="cv-buckets" id="cvBuckets"></div>
+  </section>
 
   <section id="v-contrato" class="view">
     <div class="ct-head">
@@ -793,7 +855,7 @@ const SENS=['Coração acelerado','Frio na barriga','Dor de barriga','Falta de a
 
 // ---------- estado compartilhado ----------
 function ctNew(){return {step:0,q:0,qa:{},qr:{},picks:['dia','dura','sig','pais','naoq','erro','lugar'],f:{dia:'',hora:'',min:'50'},own:[],g:['','','',''],prom:[0,1,2,3,4,5],sig:[null,null],stamp:['',''],date:new Date().toLocaleDateString('pt-BR')}}
-let S={trail:'eu',spin:null,emo:null,video:null,jo:joNew(),players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null,ct:ctNew()};
+let S={trail:'eu',spin:null,emo:null,video:null,jo:joNew(),players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null,ct:ctNew(),cv:null};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('ts-name','');
 const canAct=p=>!connected||p===me;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
@@ -815,6 +877,7 @@ function draw(cat,p){
 // ---------- animação local ----------
 let disp=[0,0],anim=false,seen={move:'',roll:'',breath:''},first=true;
 function effects(){
+  cvFx();
   if(first){first=false;seen={move:S.move?.id||'',roll:S.roll,breath:S.breath,spin:S.spin?.id||''};disp=S.players.map(p=>p.pos);if(S.spin)turnWheel(S.spin.i,false);return}
   if(S.spin&&S.spin.id!==seen.spin){seen.spin=S.spin.id;turnWheel(S.spin.i,true)}
   if(S.roll!==seen.roll){seen.roll=S.roll;spinDie()}
@@ -834,6 +897,92 @@ function walk(mv){
 function spinDie(){const d=$('die');d.classList.add('spin');let n=0;const t=setInterval(()=>{dieFace(1+Math.floor(Math.random()*6));if(++n>14){clearInterval(t);d.classList.remove('spin');dieFace(S.die);if(anim)renderSide()}},85)}
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 function dieFace(v){$('die').innerHTML=Array.from({length:9},(_,i)=>`<span class="${PIPS[v]?.includes(i)?'v':''}"></span>`).join('');$('die').setAttribute('aria-label','Dado: '+v)}
+
+// ---------- Pescaria de conversas ----------
+const CV_TH={
+ casa:{n:'Casa e família',e:'🏠',c:'#ff9f5a',q:['Quem mora na sua casa? Conta um pouquinho de cada pessoa.','Quem é mais bravo(a): seu pai ou sua mãe? Ou outra pessoa da casa?','E quem é a pessoa mais calma da sua casa?','Com quem da família você mais gosta de ficar? O que vocês fazem juntos?','Se você pudesse mudar alguma coisa no seu quarto, o que mudaria?','Se você pudesse mudar uma regra da sua casa, qual seria?','Qual é o momento mais gostoso na sua casa? E o mais chato?','Quando alguém da sua casa fica bravo, o que acontece?','Quem te ajuda quando você está triste?','O que a sua família costuma fazer no fim de semana?','Se a sua família fosse um animal, qual seria? Por quê?','Qual comida tem a cara da sua casa?','Quando você faz algo errado em casa, o que acontece?','Tem alguém da família de quem você sente saudade?','Se você pudesse passar um dia inteiro sozinho(a) com alguém da família, quem seria?']},
+ escola:{n:'Escola',e:'🏫',c:'#5aa8ff',q:['Como é um dia na sua escola, do começo ao fim?','Qual matéria você mais gosta? E qual menos gosta?','Quem é o professor ou a professora mais legal? O que faz essa pessoa ser legal?','O que você faz no recreio?','Tem alguma coisa na escola que te deixa nervoso(a)?','Se você fosse diretor(a) da escola por um dia, o que mudaria?','Como você se sente no dia de prova?','Tem alguém na escola que te incomoda? O que acontece?','Qual foi o dia mais legal que você já teve na escola?','Se a sua turma fosse um filme, que filme seria?','Você prefere fazer trabalho em grupo ou sozinho(a)? Por quê?','O que você gostaria de aprender que não ensinam na escola?','Onde você gosta de sentar na sala? Por quê?']},
+ amigos:{n:'Amigos',e:'🤝',c:'#4cc98a',q:['Quem é a pessoa que você mais gosta? Por quê?','Como é o seu melhor amigo ou amiga? Como vocês se conheceram?','O que vocês mais gostam de fazer juntos?','O que faz alguém ser um bom amigo ou uma boa amiga?','Já brigou com algum amigo? Como vocês fizeram as pazes?','Você prefere um grupo grande de amigos ou poucos amigos?','Tem alguém que você gostaria de ter como amigo(a), mas ainda não é?','O que os seus amigos diriam que é o melhor do seu jeito?','Já se sentiu deixado(a) de lado? Como foi?','Sobre o que vocês conversam quando estão juntos?','Qual jogo ou brincadeira você mais gosta de fazer com amigos?','Tem algum amigo ou amiga que mora longe ou que você não vê mais?']},
+ dia:{n:'Meu dia a dia',e:'⏰',c:'#ffd04a',q:['Como é o seu dia, da hora que acorda até a hora de dormir?','Qual é a parte favorita do seu dia? E a mais chata?','O que você faz quando chega da escola?','O que você mais gosta de ver ou jogar no celular, no computador ou no videogame?','Como é a hora de dormir na sua casa?','O que você come no café da manhã?','Você tem alguma tarefa em casa? Qual?','Você gosta mais da manhã, da tarde ou da noite? Por quê?','O que você faz quando fica entediado(a)?','Como seria o seu domingo perfeito?','Você faz alguma atividade além da escola, como esporte, curso ou aula de alguma coisa?','Quem te leva e te busca na escola? Como é esse caminho?']},
+ eu:{n:'Sobre mim',e:'🙋',c:'#b28cff',q:['Se você pudesse mudar alguma coisa em você, o que mudaria?','Uma coisa que você faz muito bem.','Três palavras que descrevem você.','O que te deixa muito feliz? E o que te deixa bravo(a)?','Do que você tem medo?','O que você quer ser quando crescer?','Uma coisa que as pessoas não sabem sobre você.','Com quem da família você se acha mais parecido(a)? Em quê?','Qual é a coisa que você mais gosta em você?','Qual é o seu maior sonho?','Se você fosse um animal, qual seria? Por quê?','Quando foi a última vez que você sentiu orgulho de você?']},
+ memo:{n:'Lembranças',e:'📸',c:'#ff7fb0',q:['Qual foi o dia mais feliz da sua vida?','Qual é a sua lembrança mais antiga?','Qual foi o melhor presente que você já ganhou?','Conta de uma vez em que você sentiu muito medo.','Qual foi o passeio ou a viagem mais legal que você já fez?','Conta de uma vez em que você ficou muito orgulhoso(a).','Qual foi o dia mais difícil de que você lembra?','Do que você brincava quando era menor?','Teve algum aniversário inesquecível? Como foi?','Conta de uma vez em que você riu muito, muito.','Tem alguma pessoa ou bichinho de quem você sente saudade?']},
+ ese:{n:'E se…?',e:'🪄',c:'#3fd0c4',q:['Se você ganhasse um superpoder, qual seria? O que faria com ele?','Se você pudesse morar em qualquer lugar do mundo, onde seria?','Se você tivesse três desejos, quais seriam?','Se você ficasse invisível por um dia, o que faria?','Se você pudesse trocar de vida com alguém por um dia, quem seria?','Se você tivesse uma máquina do tempo, iria para o passado ou para o futuro?','Se você virasse adulto(a) amanhã, o que faria primeiro?','Se você pudesse criar uma lei para o mundo todo, qual seria?','Se um bicho de estimação pudesse falar, o que ele diria sobre você?','Se você ganhasse um dia sem nenhuma regra, o que faria?','Se você pudesse conversar com você do futuro, o que perguntaria?']},
+};
+const CV_K=Object.keys(CV_TH),CV_N=8;
+const cvFishNew=th=>{const gold=Math.random()<.09;return {id:rid(),th:gold?'gold':pick(th),y:70+Math.floor(Math.random()*360),x0:Math.floor(Math.random()*1200),spd:35+Math.floor(Math.random()*45),dir:Math.random()<.5?1:-1,sz:.85+Math.random()*.4}};
+const cvNew=()=>({th:CV_K.slice(),fish:Array.from({length:CV_N},()=>cvFishNew(CV_K)),cur:null,turn:0,used:{},bk:[[],[]]});
+function cvClean(c){
+  if(!c||typeof c!=='object')return cvNew();
+  const A=v=>Array.isArray(v)?v:[];const th=A(c.th).filter(k=>CV_TH[k]);
+  const fish=A(c.fish).filter(f=>f&&(CV_TH[f.th]||f.th==='gold')).slice(0,12).map(f=>({id:String(f.id).slice(0,12),th:f.th,y:+f.y||200,x0:+f.x0||0,spd:Math.min(90,Math.max(20,+f.spd||40)),dir:f.dir===-1?-1:1,sz:Math.min(1.4,Math.max(.7,+f.sz||1))}));
+  const cu=c.cur&&typeof c.cur==='object'&&(CV_TH[c.cur.th]||c.cur.th==='gold')&&typeof c.cur.text==='string'?{id:String(c.cur.id).slice(0,12),fid:String(c.cur.fid||'').slice(0,12),th:c.cur.th,text:c.cur.text.slice(0,300),by:c.cur.by===1?1:0,x:+c.cur.x||500,y:+c.cur.y||200,both:!!c.cur.both}:null;
+  const used={};for(const k of CV_K)if(Array.isArray(c.used?.[k]))used[k]=c.used[k].filter(Number.isInteger);
+  return {th:th.length?th:CV_K.slice(),fish,cur:cu,turn:c.turn===1?1:0,used,bk:[0,1].map(i=>A(A(c.bk)[i]).filter(k=>CV_TH[k]||k==='gold').slice(-60))};
+}
+if(!S.cv)S.cv=cvNew();
+function fishSVG(f){
+  const g=f.th==='gold',T=CV_TH[f.th],col=g?'url(#cvG)':T.c,em=g?'⭐':T.e;
+  return `<g class="bd"><path d="M-38 0 L-64 -20 Q-58 0 -64 20 Z" fill="${g?'#e0a100':col}" stroke="#1d2b2e" stroke-width="3" stroke-linejoin="round"/><path d="M-6 -26 Q8 -42 22 -27" fill="${g?'#e0a100':col}" stroke="#1d2b2e" stroke-width="3"/><ellipse rx="46" ry="29" fill="${col}" stroke="#1d2b2e" stroke-width="3.5"/><circle cx="26" cy="-8" r="7" fill="#fff" stroke="#1d2b2e" stroke-width="2"/><circle cx="28" cy="-8" r="3.4" fill="#1d2b2e"/><path d="M36 8 q5 4 9 0" fill="none" stroke="#1d2b2e" stroke-width="2.5" stroke-linecap="round"/><text x="-6" y="9" text-anchor="middle" font-size="24">${em}</text></g>`;
+}
+let cvT0=performance.now(),cvRAF=0,cvAnim=null,cvSeen=null,cvKey='';
+const fishX=(f,t)=>{const span=1200,x=(f.x0+f.dir*f.spd*t/1000)%span;return (x<0?x+span:x)-100};
+function cvLoop(){
+  cvRAF=0;if(view!=='conversa'||document.hidden)return;
+  const t=performance.now()-cvT0,M=innerWidth<640?1.5:1;
+  for(const el of $('cvFish').children){const f=el._f;if(!f||el._caught)continue;const x=fishX(f,t),y=f.y+Math.sin(t/700+f.x0)*8;el._x=x;el._y=y;el.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${f.dir*f.sz*M} ${f.sz*M})`)}
+  cvRAF=requestAnimationFrame(cvLoop);
+}
+function cvBubbles(){$('cvBub').innerHTML=Array.from({length:14},(_,i)=>`<circle cx="${40+i*70}" cy="${80+((i*137)%380)}" r="${4+(i%4)*2}"><animate attributeName="cy" from="${500-(i*53)%200}" to="-20" dur="${6+i%5}s" repeatCount="indefinite"/></circle>`).join('')}
+let cvBuilt=false;
+function renderCv(){
+  const C=S.cv;
+  if(!cvBuilt){cvBuilt=true;cvBubbles()}
+  $('cvThemes').innerHTML=CV_K.map(k=>`<button type="button" data-cvth="${k}" aria-pressed="${C.th.includes(k)}" style="background:${CV_TH[k].c}">${CV_TH[k].e} ${CV_TH[k].n}</button>`).join('');
+  const key=C.fish.map(f=>f.id).join();
+  if(key!==cvKey){cvKey=key;const box=$('cvFish');const keep=new Map([...box.children].map(el=>[el.dataset.fid,el]));
+    box.innerHTML='';for(const f of C.fish){let el=keep.get(f.id);if(!el||el._caught){el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('class','fish');el.dataset.fid=f.id;el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',f.th==='gold'?'Peixe dourado':'Peixe do tema '+CV_TH[f.th].n);el.innerHTML=fishSVG(f);el.setAttribute('transform','translate(-200 -200)')}el._f=f;box.appendChild(el)}for(const el of keep.values())if(el._caught)box.appendChild(el)}
+  const t=C.turn,mine=!connected||t===me,nm=S.players[t].name,busy=!!C.cur||!!cvAnim;
+  $('cvLake').classList.toggle('lake-off',!mine||busy);
+  $('cvTurn').innerHTML=`<i style="background:var(--p${t})"></i>${busy?(C.cur?`${esc(S.players[C.cur.by].name)} pescou!`:'Pescando…'):connected?(mine?'Sua vez de pescar!':`Vez de ${esc(nm)} pescar`):`Vez de ${esc(nm)} pescar`}`;
+  const card=$('cvCard'),cu=C.cur;
+  if(!cu||cvAnim){card.hidden=true;card._id=''}
+  else if(card._id!==cu.id+cu.both){card._id=cu.id+cu.both;card.hidden=false;
+    const g=cu.th==='gold',T=g?{n:'Peixe dourado',e:'⭐',c:'#ffd23d'}:CV_TH[cu.th],other=S.players[1-cu.by].name,can=!connected||cu.by===me||true;
+    card.innerHTML=`<span class="tg" style="background:${T.c}">${T.e} ${T.n}</span><span class="who">${esc(S.players[cu.by].name)} pescou</span><p class="q">${g?`Agora é você quem pergunta! Faça uma pergunta para ${esc(other)} responder.`:esc(cu.text)}</p>${cu.both?`<div class="both">🔁 Vale para as duas: depois, ${esc(other)} responde também!</div>`:''}<div class="btns"><button class="pri" type="button" data-cvact="ok">Respondi! Passar a vez</button>${g?'':`<button type="button" data-cvact="both">${cu.both?'Só uma responde':'🔁 Vale para as duas'}</button><button type="button" data-cvact="skip">Prefiro pular</button>`}</div>`}
+  $('cvBuckets').innerHTML=[1,0].map(p=>{const b=C.bk[p];return `<div class="bucket"><span class="nm" style="color:var(--p${p})">🪣 ${esc(S.players[p].name)}</span><span class="fs">${b.slice(-14).map(k=>k==='gold'?'⭐':CV_TH[k].e).join('')}</span><span class="ct">${b.length}</span></div>`}).join('');
+  if(view==='conversa'&&!cvRAF)cvRAF=requestAnimationFrame(cvLoop);
+}
+function cvCatchAnim(cu){
+  const el=[...$('cvFish').children].find(e=>e.dataset.fid===cu.fid),x=el?._x??cu.x,y=el?._y??cu.y;
+  cvAnim=cu.id;if(el)el._caught=true;
+  const hk=$('cvHook'),ln=$('cvLine'),h=$('cvHk');hk.style.display='';
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,D1=rm?100:700,D2=rm?100:900,t0=performance.now();
+  const step=now=>{const k=now-t0;let yy;
+    if(k<D1){yy=-10+(y+10)*(k/D1)}else{const u=Math.min(1,(k-D1)/D2);yy=y-(y+80)*u*u;if(el)el.setAttribute('transform',`translate(${x} ${yy+20}) rotate(${-70*u}) scale(${el._f.dir*el._f.sz} ${el._f.sz})`)}
+    ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y2',yy);h.setAttribute('transform',`translate(${x} ${yy})`);
+    if(k<D1+D2)requestAnimationFrame(step);else{hk.style.display='none';cvAnim=null;if(el)el.remove();renderCv()}};
+  requestAnimationFrame(step);
+}
+const cvV=$('v-conversa');
+cvV.addEventListener('click',e=>{
+  const C=S.cv;let b;
+  if(b=e.target.closest('[data-cvth]')){const k=b.dataset.cvth;const on=C.th.includes(k);if(on&&C.th.length===1)return;C.th=on?C.th.filter(x=>x!==k):C.th.concat(k);C.fish=Array.from({length:CV_N},()=>cvFishNew(C.th));sync();return}
+  if(b=e.target.closest('.fish')){cvFishClick(b);return}
+  if(b=e.target.closest('[data-cvact]')){const a=b.dataset.cvact,cu=C.cur;if(!cu)return;
+    if(a==='both'){cu.both=!cu.both;sync();return}
+    if(a==='ok'){C.bk[cu.by].push(cu.th);C.turn=1-cu.by}
+    C.cur=null;sync()}
+});
+cvV.addEventListener('keydown',e=>{const f=e.target.closest('.fish');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cvFishClick(f)}});
+function cvFishClick(el){
+  const C=S.cv,t=C.turn;if(C.cur||cvAnim||connected&&t!==me)return;
+  const f=C.fish.find(x=>x.id===el.dataset.fid);if(!f)return;
+  let text='';if(f.th!=='gold'){const qs=CV_TH[f.th].q;let used=C.used[f.th]||[];let free=qs.map((_,i)=>i).filter(i=>!used.includes(i));if(!free.length){used=[];free=qs.map((_,i)=>i)}const i=pick(free);C.used[f.th]=used.concat(i);text=qs[i]}
+  C.cur={id:rid(),fid:f.id,th:f.th,text,by:t,x:el._x||500,y:el._y||200,both:false};
+  C.fish=C.fish.filter(x=>x.id!==f.id).concat(cvFishNew(C.th));sync();
+}
+function cvFx(){const cu=S.cv&&S.cv.cur;if(first||cvSeen===null){cvSeen=cu?cu.id:'';return}if(cu&&cu.id!==cvSeen){cvSeen=cu.id;cvCatchAnim(cu)}else if(!cu)cvSeen=''}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='conversa'&&!cvRAF)cvRAF=requestAnimationFrame(cvLoop)});
 
 // ---------- Nosso combinado (contrato terapêutico) ----------
 const CT_Q=[
@@ -1285,7 +1434,7 @@ $('vLinkSave').onclick=()=>{if(!S.video)return;const u=$('vLink').value.trim();
   $('vLinkSave').textContent='Salvo!';setTimeout(()=>$('vLinkSave').textContent='Salvar link',1500)};
 renderVList();
 
-function render(){selTabs();renderCt();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();renderSelf();renderEmo();renderPhotos();renderVideo();netUI()}
+function render(){selTabs();renderCt();renderCv();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();renderSelf();renderEmo();renderPhotos();renderVideo();netUI()}
 
 // ---------- respiração ----------
 let bT=null;
@@ -1496,7 +1645,7 @@ function bind(cn){
     if(!m||typeof m!=='object')return;if(cn===conn)lastRx=Date.now();if(m.t==='ping')return;
     if(m.t==='hello'&&role==='host'){S.players[1].name=String(m.name||'Paciente').slice(0,20);sync()}
     else if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){
-      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';if(!S.jo||!Array.isArray(S.jo.sel))S.jo=joNew();if(S.emo&&typeof S.emo!=='object')S.emo=null;if(S.video&&!VK[S.video.id])S.video=null;S.custom=Array.isArray(S.custom)?S.custom:[];S.ct=ctClean(S.ct);
+      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';if(!S.jo||!Array.isArray(S.jo.sel))S.jo=joNew();if(S.emo&&typeof S.emo!=='object')S.emo=null;if(S.video&&!VK[S.video.id])S.video=null;S.custom=Array.isArray(S.custom)?S.custom:[];S.ct=ctClean(S.ct);S.cv=cvClean(S.cv);
       effects();render();
     }
   });
