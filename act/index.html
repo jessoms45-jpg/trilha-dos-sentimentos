@@ -317,13 +317,13 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .mb-m .e{font-size:clamp(30px,5vw,44px);line-height:1}.mb-m b{font-size:11px;background:#fff;border:2px solid #1b2422;border-radius:999px;padding:0 6px;white-space:nowrap}
 .mb-m .say{font-style:normal;font-size:11.5px;font-weight:800;background:#fff;border:2px solid #e2453c;color:#b3261e;border-radius:10px;padding:2px 6px;margin-bottom:2px;max-width:120px;text-align:center;opacity:0;transition:opacity .4s}
 .mb-m b{opacity:0}
-.mb-sea.deck .mb-m{transform:none;opacity:1;animation:mbShout .5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*.13s)}.mb-sea.deck .mb-m .say,.mb-sea.deck .mb-m b{opacity:1}
+.mb-sea.onDeck .mb-m{transform:none;opacity:1;animation:mbShout .5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*.13s)}.mb-sea.onDeck .mb-m .say,.mb-sea.onDeck .mb-m b{opacity:1}
 @keyframes mbShout{to{transform:translateY(-4px) scale(1.04)}}
 .mb-waves{position:absolute;left:0;right:0;bottom:0;height:24%;background:repeating-radial-gradient(circle at 20px -6px,transparent 0 16px,#ffffff33 17px 19px,transparent 20px 40px);background-size:40px 30px;animation:mbWave 3s linear infinite;z-index:5;pointer-events:none}@keyframes mbWave{to{background-position:40px 0}}
 .mb-sea.arrived .mb-island{transform:scale(1.05)}
 .mb-dist{display:grid;gap:4px;font-weight:700;font-size:14px}.mb-dist .bar{height:12px;background:var(--surf3);border-radius:999px;overflow:hidden}.mb-dist i{display:block;height:100%;background:linear-gradient(90deg,#7fd1ff,#5cc08a);transition:width 1.4s}
 .mb-ch{font-size:16px;min-height:48px;border-radius:999px;background:var(--surf3);border:2px solid var(--line)}.mb-ch:hover:not(:disabled){background:#e3f3ff;color:#1b2422}
-@media (max-width:600px){.cg-g b,.cg-host b,.cg-un b,.cg-h b{font-size:9.5px;max-width:72px;padding:0 5px}.cg-host .say,.cg-un .say,.cg-warn{font-size:10.5px;max-width:110px}.cg-st{font-size:10px;padding:2px 5px}.cg-g .e,.cg-host .e,.cg-un .e{font-size:28px}.mb-island{width:32%}#mbMons{gap:0}.mb-m{margin:0 -3px;position:relative}.mb-m .e{font-size:26px}.mb-m b{font-size:9px;padding:0 4px;max-width:58px;overflow:hidden;text-overflow:ellipsis}.mb-m .say{position:absolute;bottom:calc(100% + 2px);left:50%;translate:-50% 0;width:max-content;font-size:10.5px;max-width:110px;z-index:2}.mb-sea.deck .mb-m .say{opacity:0}.mb-sea.deck .mb-m.talk{z-index:3}.mb-sea.deck .mb-m.talk .say{opacity:1}#mbMons{bottom:66%}.mb-flag span{font-size:9.5px;padding:1px 5px;line-height:1.2}.mb-island{top:36%}}
+@media (max-width:600px){.cg-g b,.cg-host b,.cg-un b,.cg-h b{font-size:9.5px;max-width:72px;padding:0 5px}.cg-host .say,.cg-un .say,.cg-warn{font-size:10.5px;max-width:110px}.cg-st{font-size:10px;padding:2px 5px}.cg-g .e,.cg-host .e,.cg-un .e{font-size:28px}.mb-island{width:32%}#mbMons{gap:0}.mb-m{margin:0 -3px;position:relative}.mb-m .e{font-size:26px}.mb-m b{font-size:9px;padding:0 4px;max-width:58px;overflow:hidden;text-overflow:ellipsis}.mb-m .say{position:absolute;bottom:calc(100% + 2px);left:50%;translate:-50% 0;width:max-content;font-size:10.5px;max-width:110px;z-index:2}.mb-sea.onDeck .mb-m .say{opacity:0}.mb-sea.onDeck .mb-m.talk{z-index:3}.mb-sea.onDeck .mb-m.talk .say{opacity:1}#mbMons{bottom:66%}.mb-flag span{font-size:9.5px;padding:1px 5px;line-height:1.2}.mb-island{top:36%}}
 @media (prefers-reduced-motion:reduce){.cg-g,.cg-light,.cg-notes,.cg-walker,.cg-host .e,.mb-hull,.mb-m,.mb-waves{animation:none!important}}
 .ccard{border-radius:24px;overflow:hidden;background:var(--surf3);box-shadow:0 10px 30px #0000001a;margin-top:18px}
 .chead{padding:16px 20px;color:#1b2422}
@@ -1870,7 +1870,7 @@ function renderMb(){
   document.querySelectorAll('#v-barco .mb-p').forEach(d=>d.hidden=+d.dataset.p!==M.ph);
   $('mbFlag').textContent=M.dest.trim()||'O que importa';
   const deck=M.ph>=2&&M.last&&M.last!=='away';
-  sea.classList.toggle('deck',!!deck);sea.classList.toggle('away',M.last==='away'&&M.ph>=2);sea.classList.toggle('arrived',M.pos>=100);
+  sea.classList.toggle('onDeck',!!deck);sea.classList.toggle('away',M.last==='away'&&M.ph>=2);sea.classList.toggle('arrived',M.pos>=100);
   $('mbBoat').style.left=(3+M.pos*.62)+'%';
   if(!window._mbTalk){window._mbTalk=setInterval(()=>{const l=document.querySelectorAll('#mbMons .mb-m');if(!l.length)return;_mbI=(_mbI+1)%l.length;l.forEach((m,i)=>m.classList.toggle('talk',i===_mbI))},2200)}
   const ms=$('mbMons'),key=M.mons.map(m=>m.id+m.e+m.n+m.says).join('|');
