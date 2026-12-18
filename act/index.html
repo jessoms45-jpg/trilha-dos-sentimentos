@@ -364,7 +364,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   </section>
   <section id="v-perf" class="view">
     <div><h2 class="sec">Perfeccionismo e ansiedade</h2>
-    <p class="lead">Cartas de TCC e ACT para trabalhar a autocrítica, as regras rígidas e o medo de errar. A cada carta concluída, você dá um passo na direção do que importa, com a sua voz crítica indo junto.</p></div>
+    <p class="lead">Cartas da ACT para trabalhar a autocrítica, as regras rígidas e o medo de errar. A cada carta concluída, você dá um passo na direção do que importa, com a sua voz crítica indo junto.</p></div>
     <div class="pf-grid">
       <div class="pf-stage">
         <svg id="pfMap" viewBox="0 0 400 300" role="img" aria-label="Caminho em direção aos valores">
@@ -974,46 +974,44 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(follows()
 $('lead').onclick=()=>{S.lead=S.lead===false;sync()};
 
 // ---------- sincronização ----------
-// ---------- Perfeccionismo e ansiedade (TCC + ACT) ----------
+// ---------- Perfeccionismo e ansiedade (ACT) ----------
 const PF_DIST={
- tudo:['Tudo ou nada','Ou está perfeito, ou é um fracasso; sem meio-termo.'],
- catas:['Catastrofização','Prever o pior desfecho possível como se fosse provável.'],
- mente:['Leitura mental','Supor o que os outros pensam, sem evidências.'],
- prev:['Previsão do futuro','Tratar uma previsão negativa como certeza.'],
- dev:['“Deveria” / “tenho que”','Regras rígidas sobre como eu e os outros devemos ser.'],
- desq:['Desqualificar o positivo','Acertos e elogios “não contam”.'],
- rot:['Rotulação','Um erro vira identidade: “sou incompetente”.'],
- filt:['Filtro mental','Focar no único detalhe negativo e ignorar o resto.'],
- emoc:['Raciocínio emocional','“Se eu sinto, deve ser verdade.”'],
- pers:['Personalização','Assumir toda a culpa por algo que tem várias causas.'],
- comp:['Comparação social','Medir o próprio valor pelo desempenho dos outros.'],
- dupla:['Duplo padrão','Exigir de si o que nunca exigiria de outra pessoa.'],
+ regra:['Regras','“Tenho que”, “deveria”, “nunca posso”: regras rígidas sobre como eu devo ser.'],
+ julg:['Julgamentos','Rótulos sobre mim ou sobre o que eu fiz: “ridículo”, “mal feito”, “fracasso”.'],
+ razao:['Razões','Motivos que a mente dá para não fazer o que importa: “ainda não estou pronto(a)”.'],
+ pass:['Passado','Ruminação: repassar o erro e o que deveria ter sido diferente.'],
+ fut:['Futuro','Preocupação: a mente prevê o que vai dar errado como se fosse certo.'],
+ eu:['Eu conceitual','Uma história sobre quem eu sou: “sou uma fraude”, “sou incompetente”.'],
+ comp:['Comparação','A mente mede o meu valor pelo desempenho dos outros.'],
+ outros:['Histórias sobre os outros','O que a mente conta sobre o que os outros estão pensando de mim.'],
 };
 const PF_TECH=['Obrigado(a), mente!','Cantar o pensamento na melodia de “Parabéns pra você”','Dizer o pensamento com voz de desenho animado','Repetir a palavra principal bem rápido por 30 segundos','Imaginar o pensamento escrito numa folha no rio','Agradecer e voltar a atenção para o agora'];
 const PF={
  crit:{n:'Crítico interno',e:'🗣️',c:'#c9bbff',items:['Se não estiver impecável, não presta.','Se eu errar, vão perceber que eu não sou tão competente quanto pensam.','Eu deveria dar conta de tudo sem pedir ajuda.','Só posso descansar depois de terminar tudo.','Um erro mostra que eu sou um fracasso.','Preciso revisar mais uma vez para ter certeza.','Se eu não for excelente, não vale a pena tentar.','Os outros fazem isso com facilidade; eu sou lento(a) demais.','Esse elogio não conta; qualquer um faria isso.','Se eu disser não, vão se decepcionar comigo.','Eu tenho que ter certeza absoluta antes de decidir.','Se eu baixar meus padrões, vou virar uma pessoa medíocre.','Meu valor depende do que eu produzo.','Não posso mostrar que estou ansioso(a); preciso parecer no controle.']},
- dist:{n:'Distorções',e:'🔍',c:'#9fd8ff',items:[
-  ['Recebi 15 elogios na avaliação e uma sugestão de melhoria. Passei o fim de semana pensando: “Eu fui mal.”',['filt','desq','tudo']],
-  ['Meu chefe não respondeu ao meu e-mail. Pensei: “Ele deve estar insatisfeito com o meu trabalho.”',['mente','pers']],
-  ['Antes de apresentar: “Vou travar, todos vão perceber que eu não sei nada e isso vai acabar com a minha carreira.”',['prev','catas']],
-  ['“Eu me sinto uma fraude, então devo ser mesmo.”',['emoc','rot']],
-  ['Um colega atrasou um prazo e eu disse que era normal. Quando eu atraso, penso que sou irresponsável.',['dupla','rot']],
-  ['“Tenho que responder todas as mensagens na hora; senão, sou um(a) profissional ruim.”',['dev','tudo']],
-  ['Vi a promoção de um colega nas redes e pensei: “Estou ficando para trás em tudo.”',['comp','tudo','catas']],
-  ['Meu filho tirou nota baixa: “A culpa é minha, eu não acompanhei o suficiente.”',['pers','dev']],
-  ['Terminei o projeto no prazo, mas pensei: “Não fiz mais que a obrigação.”',['desq']],
-  ['Errei um detalhe no relatório: “Sou incompetente.”',['rot','filt']],
-  ['“Se não for o melhor trabalho da equipe, foi um fracasso.”',['tudo','comp']],
+ dist:{n:'Histórias da mente',e:'📖',c:'#9fd8ff',items:[
+  ['Recebi 15 elogios na avaliação e uma sugestão de melhoria. Passei o fim de semana pensando: “Eu fui mal.”',['julg','pass']],
+  ['Meu chefe não respondeu ao meu e-mail. Pensei: “Ele deve estar insatisfeito com o meu trabalho.”',['outros','fut']],
+  ['Antes de apresentar: “Vou travar, todos vão perceber que eu não sei nada e isso vai acabar com a minha carreira.”',['fut','outros']],
+  ['“Eu me sinto uma fraude, então devo ser mesmo.”',['eu']],
+  ['Um colega atrasou um prazo e eu disse que era normal. Quando eu atraso, penso que sou irresponsável.',['julg','eu']],
+  ['“Tenho que responder todas as mensagens na hora; senão, sou um(a) profissional ruim.”',['regra','julg']],
+  ['Vi a promoção de um colega nas redes e pensei: “Estou ficando para trás em tudo.”',['comp','fut']],
+  ['Meu filho tirou nota baixa: “A culpa é minha, eu não acompanhei o suficiente.”',['julg','pass']],
+  ['Terminei o projeto no prazo, mas pensei: “Não fiz mais que a obrigação.”',['julg','regra']],
+  ['Errei um detalhe no relatório: “Sou incompetente.”',['eu','pass']],
+  ['“Se não for o melhor trabalho da equipe, foi um fracasso.”',['regra','comp']],
+  ['Quero voltar a pintar, mas penso: “Só vou começar quando tiver tempo de fazer direito.”',['razao','regra']],
+  ['Adio o relatório porque “preciso estar inspirado(a) para fazer algo bom”.',['razao','fut']],
  ]},
- exp:{n:'Experimento',e:'🧪',c:'#b8f0c8',items:['Enviar um e-mail importante relendo só uma vez.','Entregar uma tarefa no “bom o suficiente” (uns 80%) e observar as consequências.','Definir um tempo máximo para uma tarefa (ex.: 30 minutos) e parar quando o tempo acabar.','Pedir ajuda ou delegar algo que você costuma fazer sozinho(a).','Dizer “não sei, vou verificar” numa conversa de trabalho ou de estudo.','Deixar algo da casa sem arrumar até o dia seguinte.','Mandar uma mensagem com um pequeno erro de digitação e não corrigir.','Fazer uma pausa de 15 minutos no meio de uma tarefa importante, sem trabalhar.','Dizer não a um pedido que você aceitaria só por medo de decepcionar.','Mostrar um rascunho para alguém antes de estar “pronto”.','Fazer algo só por prazer, sem meta e sem medir o desempenho.','Na sessão: escrever um parágrafo em 3 minutos e ler em voz alta sem revisar.']},
+ exp:{n:'Ação comprometida',e:'👣',c:'#b8f0c8',items:['Enviar um e-mail importante relendo só uma vez.','Entregar uma tarefa no “bom o suficiente” (uns 80%) e observar as consequências.','Definir um tempo máximo para uma tarefa (ex.: 30 minutos) e parar quando o tempo acabar.','Pedir ajuda ou delegar algo que você costuma fazer sozinho(a).','Dizer “não sei, vou verificar” numa conversa de trabalho ou de estudo.','Deixar algo da casa sem arrumar até o dia seguinte.','Mandar uma mensagem com um pequeno erro de digitação e não corrigir.','Fazer uma pausa de 15 minutos no meio de uma tarefa importante, sem trabalhar.','Dizer não a um pedido que você aceitaria só por medo de decepcionar.','Mostrar um rascunho para alguém antes de estar “pronto”.','Fazer algo só por prazer, sem meta e sem medir o desempenho.','Na sessão: escrever um parágrafo em 3 minutos e ler em voz alta sem revisar.']},
  val:{n:'Valores e custos',e:'🧭',c:'#a8e6c6',items:['Trabalho ou estudos','Relacionamento amoroso','Família','Amizades','Saúde e corpo','Lazer e descanso','Criatividade e projetos pessoais','Cuidado com a casa','Maternidade ou paternidade','Crescimento pessoal']},
- disp:{n:'Perspectiva e disposição',e:'📏',c:'#ffd39a',items:['Errar numa apresentação importante.','Receber uma crítica do chefe ou de um(a) professor(a).','Entregar algo com um erro.','Não saber responder a uma pergunta numa reunião.','Perder um prazo.','Alguém perceber que estou ansioso(a).','Não ser aprovado(a) numa prova ou seleção.','Decepcionar alguém importante para mim.','Ser visto(a) descansando enquanto ainda há coisas por fazer.']},
- refl:{n:'Reflexão',e:'💬',c:'#ffc2d6',items:['Quando você aprendeu que errar não era permitido? Quem ensinou isso?','O que você teme que aconteça se baixar seus padrões em 10%?','O seu valor como pessoa depende do seu desempenho? De onde vem essa ideia?','Quais são os custos do perfeccionismo hoje: sono, saúde, relações, prazer?','O que o perfeccionismo te dá? Do que ele tenta te proteger?','Você adia tarefas importantes? O que acontece um pouco antes de adiar?','Como você trata os seus erros? E os erros de quem você ama?','Como você comemora as suas conquistas, se comemora?','Onde a ansiedade aparece no seu corpo quando sente que precisa ser perfeito(a)?','O que seria “bom o suficiente” numa área importante da sua vida?','Se a sua voz crítica fosse uma pessoa, quem seria? Como ela fala com você?','O que você faria diferente se não tivesse medo de errar?','Você consegue descansar sem culpa? O que a culpa diz quando você para?','Quem você seria sem as suas conquistas?','Que regras você segue que talvez já não te sirvam?','O que você diria ao seu eu mais jovem sobre errar?']},
+ disp:{n:'Disposição e aceitação',e:'🫶',c:'#ffd39a',items:['Errar numa apresentação importante.','Receber uma crítica do chefe ou de um(a) professor(a).','Entregar algo com um erro.','Não saber responder a uma pergunta numa reunião.','Perder um prazo.','Alguém perceber que estou ansioso(a).','Não ser aprovado(a) numa prova ou seleção.','Decepcionar alguém importante para mim.','Ser visto(a) descansando enquanto ainda há coisas por fazer.']},
+ refl:{n:'Reflexão',e:'💬',c:'#ffc2d6',items:['Quando você aprendeu que errar não era permitido? Quem ensinou isso?','O que você teme que aconteça se baixar seus padrões em 10%?','O seu valor como pessoa depende do seu desempenho? De onde vem essa ideia?','Quais são os custos do perfeccionismo hoje: sono, saúde, relações, prazer?','O que o perfeccionismo te dá? Do que ele tenta te proteger?','Você adia tarefas importantes? O que acontece um pouco antes de adiar?','Como você trata os seus erros? E os erros de quem você ama?','Como você comemora as suas conquistas, se comemora?','Onde a ansiedade aparece no seu corpo quando sente que precisa ser perfeito(a)?','O que seria “bom o suficiente” numa área importante da sua vida?','Se a sua voz crítica fosse uma pessoa, quem seria? Como ela fala com você?','O que você faria diferente se não tivesse medo de errar?','Você consegue descansar sem culpa? O que a culpa diz quando você para?','Quem você seria sem as suas conquistas?','Que regras você segue que talvez já não te sirvam?','O que você diria ao seu eu mais jovem sobre errar?','Pare um minuto: o que você nota agora com os cinco sentidos, enquanto a voz crítica fala?','Você é os seus pensamentos ou quem percebe os pensamentos? O que muda ao notar isso?','Que tipo de pessoa você quer ser diante dos próprios erros?','Quando foi a última vez que você fez algo importante mesmo sem se sentir pronto(a)?']},
 };
 const PFK=Object.keys(PF),PF_STEPS=12;
 const pfNew=()=>({used:{},cur:null,done:0,cname:'',dest:'',d:{},log:[],fx:null});
-const PFD=()=>({mode:'tcc',ev1:'',ev2:'',alt:'',b0:8,b1:5,story:'',f0:8,f1:4,tech:-1,friend:'',kind:'',m:[[],[]],rev:false,ph:0,pred:'',pb:7,anx0:6,when:'',real:'',anx1:4,learn:'',val:'',does:'',cost:5,step:'',s0:8,s1:5,s2:2,worst:'',best:'',likely:'',cope:'',will:5});
-const PF_TXT=['ev1','ev2','alt','story','friend','kind','pred','when','real','learn','val','does','step','worst','best','likely','cope'],PF_NUM=['b0','b1','f0','f1','pb','anx0','anx1','cost','s0','s1','s2','will'];
+const PFD=()=>({mode:'act',serve:'',appr:5,wv:'',feel:'',notice:'',ctrl:'',ctrlc:'',body:'',space:'',ev1:'',ev2:'',alt:'',b0:8,b1:5,story:'',f0:8,f1:4,tech:-1,friend:'',kind:'',m:[[],[]],rev:false,ph:0,pred:'',pb:7,anx0:6,when:'',real:'',anx1:4,learn:'',val:'',does:'',cost:5,step:'',s0:8,s1:5,s2:2,worst:'',best:'',likely:'',cope:'',will:5});
+const PF_TXT=['serve','wv','feel','notice','ctrl','ctrlc','body','space','ev1','ev2','alt','story','friend','kind','pred','when','real','learn','val','does','step','worst','best','likely','cope'],PF_NUM=['appr','b0','b1','f0','f1','pb','anx0','anx1','cost','s0','s1','s2','will'];
 function pfClean(c){
   if(!c||typeof c!=='object')return pfNew();
   const A=v=>Array.isArray(v)?v:[],str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
@@ -1022,7 +1020,7 @@ function pfClean(c){
   const d0=c.d&&typeof c.d==='object'?c.d:{},d=PFD();
   for(const k of PF_TXT)d[k]=str(d0[k],300);
   for(const k of PF_NUM)if(Number.isFinite(+d0[k]))d[k]=Math.max(0,Math.min(10,Math.round(+d0[k])));
-  d.mode=['tcc','act','auto'].includes(d0.mode)?d0.mode:'tcc';d.tech=Number.isInteger(d0.tech)&&PF_TECH[d0.tech]?d0.tech:-1;
+  d.mode=['act','work','auto'].includes(d0.mode)?d0.mode:'act';d.tech=Number.isInteger(d0.tech)&&PF_TECH[d0.tech]?d0.tech:-1;
   d.m=[0,1].map(i=>A(A(d0.m)[i]).filter(k=>PF_DIST[k]));d.rev=!!d0.rev;d.ph=d0.ph===1?1:0;
   return {used,cur,done:Math.max(0,Math.min(999,c.done|0)),cname:str(c.cname,24),dest:str(c.dest,60),d,log:A(c.log).filter(x=>x&&PF[x.t]&&typeof x.s==='string').slice(-30).map(x=>({t:x.t,s:x.s.slice(0,300)})),fx:c.fx&&['thx','toon'].includes(c.fx.k)?{k:c.fx.k,id:str(c.fx.id,12)}:null};
 }
@@ -1038,20 +1036,20 @@ function pfBuild(){
   box.className='pf-card';const T=PF[cu.t],it=T.items[cu.i],d=X.d;
   let h=`<div class="pf-h"><span class="tg" style="background:${T.c}">${T.e} ${T.n}</span><span class="who">${esc(S.players[cu.by].name)} tirou</span></div>`;
   if(cu.t==='crit'){
-    h+=`<p class="q">${esc(pfCN())}: “${esc(it)}”</p><div class="pf-modes" role="tablist">${[['tcc','🧠 Examinar (TCC)'],['act','🍃 Desfusão (ACT)'],['auto','💛 Autocompaixão']].map(([k,l])=>`<button type="button" data-pfmode="${k}" aria-pressed="${d.mode===k}">${l}</button>`).join('')}</div>`;
-    if(d.mode==='tcc')h+=`<div class="pf-two">${pfIn('ev1','Evidências a favor','O que apoia esse pensamento?',1)}${pfIn('ev2','Evidências contra','O que não combina com ele?',1)}</div>${pfIn('alt','Pensamento alternativo, mais equilibrado','Um jeito mais justo de ver…',1)}<div class="pf-two">${pfSl('b0','Quanto acredito antes',d.b0)}${pfSl('b1','E agora',d.b1)}</div>`;
+    h+=`<p class="q">${esc(pfCN())}: “${esc(it)}”</p><div class="pf-modes" role="tablist">${[['act','🍃 Desfusão'],['work','⚖️ Funcionalidade'],['auto','💛 Autocompaixão']].map(([k,l])=>`<button type="button" data-pfmode="${k}" aria-pressed="${d.mode===k}">${l}</button>`).join('')}</div>`;
+    if(d.mode==='work')h+=`<p class="note" style="margin-top:0">Na ACT, a pergunta não é se o pensamento é verdadeiro, e sim se ele funciona: segui-lo te ajuda a viver do jeito que você quer?</p>${pfIn('serve','Quando eu obedeço a esse pensamento, o que eu faço?','Eu reviso tudo, adio, evito, não peço ajuda…',1)}${pfSl('appr','Obedecer a ele me aproxima (10) ou me afasta (0) do que importa?',d.appr,1)}${pfIn('alt','O que eu faria se escolhesse pelos meus valores, levando esse pensamento junto?','Mesmo com esse pensamento aqui, eu…',1)}`;
     else if(d.mode==='act')h+=`<div class="pf-defu"><p>Estou tendo o pensamento de que <b>“${esc(it)}”</b>.</p><p>Percebo que estou tendo o pensamento de que <b>“${esc(it)}”</b>.</p></div><p class="hint">Escolham uma técnica e experimentem agora:</p><div class="pf-chips">${PF_TECH.map((t,i)=>`<button type="button" data-pftech="${i}" aria-pressed="${d.tech===i}">${t}</button>`).join('')}</div>${pfIn('story','Se esse pensamento fosse uma história antiga, que nome ela teria?','A história do…')}<div class="pf-two">${pfSl('f0','O quanto o pensamento me prende (antes)',d.f0)}${pfSl('f1','E depois da técnica',d.f1)}</div><p class="note">Na ACT, a ideia não é discutir com o pensamento nem fazê-lo sumir, e sim ganhar distância para escolher o que fazer.</p>`;
     else h+=`${pfIn('friend','O que eu diria a alguém que eu amo, se essa pessoa pensasse isso?','Eu diria…',1)}${pfIn('kind','Uma frase gentil para eu dizer a mim mesmo(a) agora','Está tudo bem…',1)}<p class="note">Autocompaixão: reconhecer a dor, lembrar que errar é parte de ser humano e se tratar com a gentileza que daria a um amigo.</p>`;
   }else if(cu.t==='dist'){
-    h+=`<p class="q pf-sm">${esc(it[0])}</p><p class="hint">Que distorções cognitivas aparecem aqui? Cada pessoa marca as suas; depois revelem.</p><div class="pf-traps">${Object.entries(PF_DIST).map(([k,[n,ds]])=>`<button type="button" class="pf-trap" data-pftrap="${k}"><span class="mk"></span><b>${n}</b>${ds}</button>`).join('')}</div>${d.rev?`<div class="pf-win">Sugestão: ${it[1].map(k=>PF_DIST[k][0]).join(', ')}. Se vocês viram outras, conversem sobre elas.</div>${pfIn('alt','Como reescrever esse pensamento de forma mais equilibrada?','Uma forma mais justa seria…',1)}`:`<button class="pri" type="button" data-pfact="rev">Revelar sugestões</button>`}`;
+    h+=`<p class="q pf-sm">${esc(it[0])}</p><p class="hint">Que histórias a mente está contando aqui? Cada pessoa marca as suas; depois revelem.</p><div class="pf-traps">${Object.entries(PF_DIST).map(([k,[n,ds]])=>`<button type="button" class="pf-trap" data-pftrap="${k}"><span class="mk"></span><b>${n}</b>${ds}</button>`).join('')}</div>${d.rev?`<div class="pf-win">Sugestão: ${it[1].map(k=>PF_DIST[k][0]).join(', ')}. Se vocês viram outras, conversem sobre elas.</div>${pfIn('story','Dê um nome para essa história: “Ah, lá vem a história do…”','A história do…')}${pfIn('alt','Agora diga o pensamento começando com “Estou tendo o pensamento de que…”','Estou tendo o pensamento de que…',1)}<p class="note">A mente não precisa parar de contar histórias. Ao reconhecer que é uma história, ela perde um pouco da força.</p>`:`<button class="pri" type="button" data-pfact="rev">Revelar sugestões</button>`}`;
   }else if(cu.t==='exp'){
-    h+=`<p class="q">${esc(it)}</p><div class="pf-steps">${['1. Planejar','2. Resultado'].map((t,i)=>`<span class="${d.ph===i?'on':''}">${t}</span>`).join('')}</div>`;
-    if(d.ph===0)h+=`${pfIn('pred','O que eu prevejo que vai acontecer?','Se eu fizer isso, vai…',1)}<div class="pf-two">${pfSl('pb','Quanto acredito nessa previsão',d.pb)}${pfSl('anx0','Ansiedade ao imaginar',d.anx0)}</div>${pfIn('when','Quando e onde vou fazer?','Ex.: quinta, no trabalho')}<button class="pri" type="button" data-pfact="ph1">Já fiz: registrar o resultado</button><p class="note">Pode ficar como tarefa para a semana: na próxima sessão, tirem a carta de novo ou anotem aqui.</p>`;
-    else h+=`<p class="hint">A previsão era: <i>${esc(d.pred)||'(não registrada)'}</i> (crença ${d.pb}/10, ansiedade ${d.anx0}/10)</p>${pfIn('real','O que aconteceu de verdade?','Na prática…',1)}${pfSl('anx1','Ansiedade durante/depois',d.anx1)}${pfIn('learn','O que eu aprendi com isso?','Aprendi que…',1)}`;
+    h+=`<p class="q">${esc(it)}</p><div class="pf-steps">${['1. Comprometer','2. Depois de agir'].map((t,i)=>`<span class="${d.ph===i?'on':''}">${t}</span>`).join('')}</div>`;
+    if(d.ph===0)h+=`${pfIn('wv','A que valor essa ação serve?','Ex.: leveza, conexão, aprender, cuidar de mim…')}${pfIn('feel','O que provavelmente vai aparecer (pensamentos, emoções, sensações)?','A voz crítica vai dizer… vou sentir…',1)}${pfSl('will','O quanto estou disposto(a) a levar esse desconforto comigo',d.will,1)}${pfIn('when','Quando e onde vou fazer?','Ex.: quinta, no trabalho')}<button class="pri" type="button" data-pfact="ph1">Já fiz: registrar</button><p class="note">Pode ficar como tarefa para a semana: na próxima sessão, tirem a carta de novo ou anotem aqui.</p>`;
+    else h+=`<p class="hint">Valor: <i>${esc(d.wv)||'(não registrado)'}</i> · disposição ${d.will}/10</p>${pfIn('real','O que aconteceu?','Na prática…',1)}${pfIn('notice','O que eu notei na mente e no corpo enquanto fazia?','Notei que…',1)}${pfSl('appr','O quanto essa ação me aproximou do que importa',d.appr,1)}${pfIn('learn','O que eu levo disso?','Percebi que…',1)}`;
   }else if(cu.t==='val'){
     h+=`<p class="q">Área: ${esc(it)}</p><p class="note" style="margin-top:0">Muitas vezes o perfeccionismo guarda um valor (cuidado, competência, responsabilidade). A pergunta é: ele está te aproximando ou te afastando desse valor?</p>${pfIn('val','O que realmente importa para mim aqui? (valor)','Ex.: estar presente, aprender, cuidar…')}${pfIn('does','O que o perfeccionismo me faz fazer nesta área?','Ex.: reviso tudo três vezes, evito começar…',1)}${pfSl('cost','Quanto isso me custa hoje',d.cost)}${pfIn('step','Um passo pequeno e “bom o suficiente” em direção ao valor, esta semana','Ex.: entregar o relatório na quinta sem a terceira revisão')}`;
   }else if(cu.t==='disp'){
-    h+=`<p class="q">“${esc(it)}”</p><p class="hint">📏 Perspectiva: que tamanho isso teria?</p>${pfSl('s0','Agora',d.s0)}${pfSl('s1','Daqui a 1 mês',d.s1)}${pfSl('s2','Daqui a 1 ano',d.s2)}<div class="pf-bars">${[['s0','Agora','#ef8a6b'],['s1','1 mês','#f2c14e'],['s2','1 ano','#5cc08a']].map(([k,l,c])=>`<div><i data-pfbar="${k}" style="background:${c}"></i>${l}</div>`).join('')}</div><div class="pf-three">${pfIn('worst','Pior cenário','O pior seria…')}${pfIn('best','Melhor cenário','O melhor seria…')}${pfIn('likely','Mais provável','Provavelmente…')}</div>${pfIn('cope','Se o pior acontecesse, como eu lidaria?','Eu poderia…')}${pfSl('will','🍃 Disposição: o quanto estou disposto(a) a sentir esse desconforto para fazer o que importa',d.will,1)}`;
+    h+=`<p class="q">“${esc(it)}”</p><p class="note" style="margin-top:0">Na ACT, não precisamos nos livrar do desconforto para agir. A proposta é abrir espaço para ele, com curiosidade, a serviço do que importa.</p>${pfIn('ctrl','O que eu costumo fazer para não sentir isso?','Evito, reviso de novo, adio, me preparo demais…',1)}${pfIn('ctrlc','Isso funciona a longo prazo? O que me custa?','No curto prazo alivia, mas…',1)}${pfIn('body','Onde eu sentiria isso no corpo? Descreva como um(a) cientista curioso(a): forma, tamanho, temperatura','Um aperto no peito, do tamanho de…',1)}${pfIn('space','Se eu abrisse espaço para esse desconforto, o que eu faria de importante?','Eu faria…',1)}${pfSl('will','🍃 Disposição: o quanto estou disposto(a) a sentir esse desconforto para fazer o que importa',d.will,1)}`;
   }else h+=`<p class="q">${esc(it)}</p><p class="hint">Sem pressa. Explorem com curiosidade.</p>`;
   h+=`<div class="pf-done"><button class="pri" type="button" data-pfact="ok">✔ Concluir carta</button><button type="button" data-pfact="skip">Trocar de carta</button></div>`;
   box.innerHTML=h;
@@ -1101,11 +1099,11 @@ pfV.addEventListener('click',e=>{
     if(a==='rev')X.d.rev=true;else if(a==='ph1')X.d.ph=1;
     else if(a==='skip'){X.cur=null;X.d=PFD()}
     else if(a==='ok'){const it=PF[cu.t].items[cu.i],d=X.d;let s='';
-      if(cu.t==='crit')s=`“${it}”`+(d.alt?` → alternativa: “${d.alt}”`:'')+(d.story?` · história do ${d.story}`:'')+(d.kind?` · gentileza: “${d.kind}”`:'')+(d.alt?` (crença ${d.b0}→${d.b1})`:d.tech>=0?` (fusão ${d.f0}→${d.f1})`:'');
-      else if(cu.t==='dist')s=`Distorções: ${it[1].map(k=>PF_DIST[k][0]).join(', ')}`+(d.alt?` → “${d.alt}”`:'');
-      else if(cu.t==='exp')s=it+(d.ph?` Ansiedade ${d.anx0}→${d.anx1}.`+(d.learn?` Aprendi: ${d.learn}`:''):d.when?` Planejado: ${d.when}.`:'');
+      if(cu.t==='crit')s=`“${it}”`+(d.mode==='work'?(d.serve?` · quando obedeço: ${d.serve}`:'')+` · aproxima ${d.appr}/10`+(d.alt?` · pelos valores: ${d.alt}`:''):d.mode==='auto'?(d.kind?` · gentileza: “${d.kind}”`:''):(d.story?` · história do ${d.story}`:'')+(d.tech>=0?` (fusão ${d.f0}→${d.f1})`:''));
+      else if(cu.t==='dist')s=`Histórias: ${it[1].map(k=>PF_DIST[k][0]).join(', ')}`+(d.story?` · “a história do ${d.story}”`:'');
+      else if(cu.t==='exp')s=it+(d.wv?` Valor: ${d.wv}.`:'')+(d.ph?` Aproximou ${d.appr}/10.`+(d.learn?` Levo: ${d.learn}`:''):` Disposição ${d.will}/10.`+(d.when?` Quando: ${d.when}.`:''));
       else if(cu.t==='val')s=`${it}: valor “${d.val||'…'}”, custo ${d.cost}/10`+(d.step?`, passo: ${d.step}`:'');
-      else if(cu.t==='disp')s=`“${it}” agora ${d.s0}, 1 mês ${d.s1}, 1 ano ${d.s2}; disposição ${d.will}/10`;
+      else if(cu.t==='disp')s=`“${it}”: disposição ${d.will}/10`+(d.space?` · abrindo espaço, eu faria: ${d.space}`:'');
       else s=it;
       X.log.push({t:cu.t,s:s.slice(0,300)});X.log=X.log.slice(-30);X.done++;X.cur=null;X.d=PFD()}
     sync();return}
