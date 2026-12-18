@@ -223,21 +223,21 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .cl-steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .cl-steps button{border-radius:999px;background:var(--surf3);font-weight:800}.cl-steps button[aria-current=step]{background:#3fa9f5;color:#06233a}.cl-steps button.done{background:#cfe9fb;color:#06233a}
 .cl-win{position:relative;border:16px solid #a8764f;border-radius:14px;box-shadow:inset 0 0 0 3px #6e4a2e,0 14px 0 -4px #8a5f3e,0 18px 30px #0003;overflow:hidden;background:#a8764f}
-.cl-bar{position:absolute;background:#a8764f;box-shadow:0 0 0 2px #6e4a2e;pointer-events:none;z-index:5}.cl-bar.v{left:50%;top:0;bottom:0;width:12px;margin-left:-6px}.cl-bar.h{top:50%;left:0;right:0;height:12px;margin-top:-6px}
+.cl-bar{position:absolute;background:#a8764f;box-shadow:0 0 0 2px #6e4a2e,0 4px 10px #0004;pointer-events:none;z-index:8}.cl-bar.v{left:50%;top:0;bottom:0;width:12px;margin-left:-6px}.cl-bar.h{top:50%;left:0;right:0;height:12px;margin-top:-6px}
 .cl-sky{--dk:0;position:relative;height:clamp(320px,50vw,460px);background:linear-gradient(#5fb6f0,#bfe6ff);overflow:hidden}
 .cl-storm{position:absolute;inset:0;background:linear-gradient(#3f4853,#79838f);opacity:var(--dk);transition:opacity 2s}
 .cl-sun{position:absolute;right:9%;top:9%;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#fff6b0,#ffd23f 60%);box-shadow:0 0 60px 20px #ffe58a99;opacity:calc(1 - var(--dk)*1.25);transition:opacity 2s}
 .cl-rain{position:absolute;inset:0;opacity:0;transition:opacity 2s;background:repeating-linear-gradient(105deg,transparent 0 14px,#ffffff38 14px 15px);background-size:200% 200%;animation:clRain .6s linear infinite}
 .cl-sky.rain .cl-rain{opacity:1}@keyframes clRain{to{background-position:-30px 60px}}
-#clClouds{position:absolute;inset:0;z-index:6}
-.cl-cloud{position:absolute;transition:transform 9s ease-in,opacity 8s ease-in,top 1.5s ease,left 1.5s ease;z-index:6;width:var(--cw,22%);display:flex;justify-content:center}
+#clClouds{position:absolute;inset:0;z-index:3}
+.cl-cloud{position:absolute;transition:transform 9s ease-in,opacity 8s ease-in,top 1.5s ease,left 1.5s ease;z-index:3;width:var(--cw,22%);display:flex;justify-content:center;translate:0 -50%}
 .cl-cloud.in{animation:clIn 1.6s ease-out}@keyframes clIn{from{opacity:0;transform:translateX(-70px)}}
 .cl-cloud.gone{transform:translateX(130vw);opacity:0}
 .cl-c{position:relative;background:#fff;color:#2b3640;border-radius:999px;padding:16px 22px 14px;font-weight:700;font-size:15px;line-height:1.25;max-width:100%;text-align:center;box-shadow:0 8px 18px #0002;animation:clBob 7s ease-in-out infinite alternate}
 .cl-c::before,.cl-c::after{content:"";position:absolute;background:inherit;border-radius:50%;z-index:-1}.cl-c::before{width:56px;height:56px;top:-24px;left:18%}.cl-c::after{width:42px;height:42px;top:-16px;right:20%}
 .cl-cloud.w2 .cl-c{background:#d5dbe2}.cl-cloud.w3 .cl-c{background:#7d8894;color:#fff;font-size:16px;padding:20px 26px 18px}
 @keyframes clBob{to{transform:translateX(14px)}}
-@media (max-width:600px){.cl-sky{height:440px}.cl-c{font-size:13px;padding:12px 14px 10px}.cl-cloud.w3 .cl-c{font-size:13.5px;padding:14px 16px 12px}.cl-c::before{width:40px;height:40px;top:-17px}.cl-c::after{width:30px;height:30px;top:-11px}}
+@media (max-width:600px){.cl-sky{height:500px}.cl-c{font-size:13px;padding:12px 14px 10px}.cl-cloud.w3 .cl-c{font-size:13.5px;padding:14px 16px 12px}.cl-c::before{width:40px;height:40px;top:-17px}.cl-c::after{width:30px;height:30px;top:-11px}}
 .cl-sky.poke .cl-cloud{cursor:pointer}.cl-sky.poke .cl-cloud:not(.gone):hover .cl-c{outline:3px dashed #fff8}
 .cl-cloud.nope{animation:clNope 1.2s cubic-bezier(.3,1.6,.5,1)}@keyframes clNope{30%{transform:translate(90px,-10px)}55%{transform:translate(-14px,0)}75%{transform:translate(6px,0)}}
 .cl-tip{margin:0 auto;max-width:720px;text-align:center;font-size:18px;font-weight:700;min-height:2.6em}.cl-tip.done{color:#2f9e6a}
@@ -621,7 +621,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
       <h2 class="sec">Nuvens no céu</h2>
       <p class="lead">Imagine que você está aqui dentro, olhando pela janela para o céu. Os pensamentos são como nuvens: alguns leves, outros carregados. Dá para tirar uma nuvem do céu só porque a gente não quer que ela esteja ali?</p>
     </div>
-    <ol class="cl-steps"><li><button type="button" data-clph="0">1 · Notar</button></li><li><button type="button" data-clph="1">2 · Tentar tirar</button></li><li><button type="button" data-clph="2">3 · Só observar</button></li></ol>
+    <ol class="cl-steps" id="clSteps"><li><button type="button" data-clph="0">1 · Notar</button></li><li><button type="button" data-clph="1">2 · Tentar tirar</button></li><li><button type="button" data-clph="2">3 · Só observar</button></li></ol>
     <div class="cl-win">
       <div class="cl-sky" id="clSky"><div class="cl-storm"></div><div class="cl-sun"></div><div class="cl-rain"></div><div id="clClouds"></div></div>
       <div class="cl-bar v"></div><div class="cl-bar h"></div>
@@ -636,7 +636,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     <div>
       <h3 style="font-size:22px;margin-bottom:8px">Pensamentos que apareceram</h3>
       <ul class="past cl-past" id="clPast"></ul>
-      <p class="note">Para conversar: o que aconteceu quando você tentou tirar as nuvens? E quando só observou? O céu deixou de existir enquanto estava nublado?</p>
+      <p class="note" id="clTalk">Para conversar: o que aconteceu quando você tentou tirar as nuvens? E quando só observou? O céu deixou de existir enquanto estava nublado?</p>
     </div>
   </section>
 
@@ -1518,8 +1518,10 @@ function clTick(){
 function clLayout(){
   const C=S.cl,sky=$('clSky');if(!sky)return;const n=C.items.length;if(!n)return;
   const wide=sky.clientWidth>=600,cols=Math.min(n,wide?4:2),rows=Math.ceil(n/cols),cw=100/cols;
+  const half=Math.ceil(rows/2),rowY=r=>r<half?(r+.5)/half*50:50+(r-half+.5)/(rows-half)*50;
   C.items.forEach((it,i)=>{const e=clEls[it.id];if(!e)return;const r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols),sh=(cols-inRow)*cw/2;
-    e.style.setProperty('--cw',cw+'%');e.style.left=(sh+c*cw+(r%2&&inRow===cols?-cw*.12:0)+(r%2?0:cw*.04)).toFixed(2)+'%';e.style.top=(((r+.5)/rows)*100-(wide?9:7)+(c%2?3:-2)).toFixed(2)+'%'});
+    const y=rows===1?30:rowY(r);
+    e.style.setProperty('--cw',(cw*.86)+'%');e.style.left=(sh+c*cw+cw*.07).toFixed(2)+'%';e.style.top=(y+(rows>4?0:c%2?2:-2)).toFixed(2)+'%'});
 }
 addEventListener('resize',()=>clLayout());
 function renderCl(){
@@ -1543,7 +1545,8 @@ function renderCl(){
   if(C.ph===0)$('clTip').textContent=n?`${n} pensamento${n>1?'s':''} no céu. Quanto mais pensamentos difíceis, mais o tempo fecha.`:'Escrevam os pensamentos que estão aparecendo. Cada um vira uma nuvem no céu.';
   if(C.ph===1)$('clTip').textContent=!n?'Primeiro, coloquem algumas nuvens no céu.':C.tries===0?'Agora tente tirar as nuvens do céu: toque numa nuvem para empurrá-la para longe.':C.tries<3?'Ela voltou… Tenta de novo?':'Conseguiu tirar alguma? Na vida real também não dá para tirar uma nuvem do céu só porque a gente quer. Com os pensamentos é parecido. O que dá para fazer, então?';
   $('clTip').classList.remove('done');
-  $('clNext').hidden=C.ph===2;$('clNext').textContent=C.ph===0?'Próximo: tentar tirar as nuvens →':'Próximo: só observar →';$('clNext').classList.toggle('pulse',C.ph===1&&C.tries>=3);
+  const ther=me!==1;$('clSteps').hidden=!ther;$('clReset').hidden=!ther;$('clTalk').hidden=C.ph!==2;
+  $('clNext').hidden=C.ph===2||!ther;$('clNext').textContent=C.ph===0?'Próximo: tentar tirar as nuvens →':'Próximo: só observar →';$('clNext').classList.toggle('pulse',C.ph===1&&C.tries>=3);
   $('clPast').innerHTML=C.items.map(it=>`<li class="${clGone.has(it.id)?'gone':''}">${['☁️','🌥️','⛈️'][it.w-1]} ${esc(it.t)} <small>· ${esc(S.players[it.by].name)}</small></li>`).join('')||'<li class="note">Nenhum pensamento ainda.</li>';
   clTick();
   clearInterval(clTimer);if(C.ph===2)clTimer=setInterval(()=>{clTick();if(S.cl.ph===2){const p=$('clPast');S.cl.items.forEach((it,i)=>{const li=p.children[i];if(li)li.classList.toggle('gone',clGone.has(it.id))})}},500);
