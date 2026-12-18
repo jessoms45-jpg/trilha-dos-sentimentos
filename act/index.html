@@ -219,6 +219,32 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .sp-ln{display:inline-block;width:70%;max-width:420px;border-bottom:1.5px solid #9aa5a1;height:1em;vertical-align:bottom}
 .aa-pdfwrap{position:fixed;left:-10000px;top:0;width:760px}.aa-pdfwrap .aa-paper{box-shadow:none;border-radius:0;border-top:0;padding:6px 20px}
 @media print{body,main{background:#fff!important}body *{visibility:hidden!important}#aaPaper,#aaPaper *,#spPaper,#spPaper *{visibility:visible!important}#aaPaper,#spPaper{position:absolute;left:0;top:0;width:100%;box-shadow:none}.aa-sig .clr,.aa-pad .ph{display:none!important}}
+#v-nuvens [hidden]{display:none!important}
+.cl-steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cl-steps button{border-radius:999px;background:var(--surf3);font-weight:800}.cl-steps button[aria-current=step]{background:#3fa9f5;color:#06233a}.cl-steps button.done{background:#cfe9fb;color:#06233a}
+.cl-win{position:relative;border:16px solid #a8764f;border-radius:14px;box-shadow:inset 0 0 0 3px #6e4a2e,0 14px 0 -4px #8a5f3e,0 18px 30px #0003;overflow:hidden;background:#a8764f}
+.cl-bar{position:absolute;background:#a8764f;box-shadow:0 0 0 2px #6e4a2e;pointer-events:none;z-index:5}.cl-bar.v{left:50%;top:0;bottom:0;width:12px;margin-left:-6px}.cl-bar.h{top:50%;left:0;right:0;height:12px;margin-top:-6px}
+.cl-sky{--dk:0;position:relative;height:clamp(320px,50vw,460px);background:linear-gradient(#5fb6f0,#bfe6ff);overflow:hidden}
+.cl-storm{position:absolute;inset:0;background:linear-gradient(#3f4853,#79838f);opacity:var(--dk);transition:opacity 2s}
+.cl-sun{position:absolute;right:9%;top:9%;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#fff6b0,#ffd23f 60%);box-shadow:0 0 60px 20px #ffe58a99;opacity:calc(1 - var(--dk)*1.25);transition:opacity 2s}
+.cl-rain{position:absolute;inset:0;opacity:0;transition:opacity 2s;background:repeating-linear-gradient(105deg,transparent 0 14px,#ffffff38 14px 15px);background-size:200% 200%;animation:clRain .6s linear infinite}
+.cl-sky.rain .cl-rain{opacity:1}@keyframes clRain{to{background-position:-30px 60px}}
+#clClouds{position:absolute;inset:0;z-index:6}
+.cl-cloud{position:absolute;transition:transform 9s ease-in,opacity 8s ease-in,top 1.5s ease,left 1.5s ease;z-index:6;width:var(--cw,22%);display:flex;justify-content:center}
+.cl-cloud.in{animation:clIn 1.6s ease-out}@keyframes clIn{from{opacity:0;transform:translateX(-70px)}}
+.cl-cloud.gone{transform:translateX(130vw);opacity:0}
+.cl-c{position:relative;background:#fff;color:#2b3640;border-radius:999px;padding:16px 22px 14px;font-weight:700;font-size:15px;line-height:1.25;max-width:100%;text-align:center;box-shadow:0 8px 18px #0002;animation:clBob 7s ease-in-out infinite alternate}
+.cl-c::before,.cl-c::after{content:"";position:absolute;background:inherit;border-radius:50%;z-index:-1}.cl-c::before{width:56px;height:56px;top:-24px;left:18%}.cl-c::after{width:42px;height:42px;top:-16px;right:20%}
+.cl-cloud.w2 .cl-c{background:#d5dbe2}.cl-cloud.w3 .cl-c{background:#7d8894;color:#fff;font-size:16px;padding:20px 26px 18px}
+@keyframes clBob{to{transform:translateX(14px)}}
+@media (max-width:600px){.cl-sky{height:440px}.cl-c{font-size:13px;padding:12px 14px 10px}.cl-cloud.w3 .cl-c{font-size:13.5px;padding:14px 16px 12px}.cl-c::before{width:40px;height:40px;top:-17px}.cl-c::after{width:30px;height:30px;top:-11px}}
+.cl-sky.poke .cl-cloud{cursor:pointer}.cl-sky.poke .cl-cloud:not(.gone):hover .cl-c{outline:3px dashed #fff8}
+.cl-cloud.nope{animation:clNope 1.2s cubic-bezier(.3,1.6,.5,1)}@keyframes clNope{30%{transform:translate(90px,-10px)}55%{transform:translate(-14px,0)}75%{transform:translate(6px,0)}}
+.cl-tip{margin:0 auto;max-width:720px;text-align:center;font-size:18px;font-weight:700;min-height:2.6em}.cl-tip.done{color:#2f9e6a}
+#clNext.pulse{animation:clPulse 1.4s ease-in-out infinite}@keyframes clPulse{50%{transform:scale(1.05);box-shadow:0 0 0 6px #f2c14e55}}
+.cl-w button[aria-pressed=true]{background:#3fa9f5;color:#06233a}
+.cl-past li{transition:opacity 1s}.cl-past li.gone{opacity:.5}
+@media (prefers-reduced-motion:reduce){.cl-c,.cl-rain,#clNext.pulse{animation:none}.cl-cloud{transition:opacity 4s}.cl-cloud.gone{transform:none}}
 .ccard{border-radius:24px;overflow:hidden;background:var(--surf3);box-shadow:0 10px 30px #0000001a;margin-top:18px}
 .chead{padding:16px 20px;color:#1b2422}
 .chead h3{font-size:24px}.chead p{margin:2px 0 0;font-size:15px;font-weight:600}
@@ -316,6 +342,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button role="tab" data-v="perf" aria-selected="false">Perfeccionismo</button>
   <button role="tab" data-v="val" aria-selected="false">Valores</button>
   <button role="tab" data-v="folhas" aria-selected="false">Folhas no rio</button>
+  <button role="tab" data-v="nuvens" aria-selected="false">Nuvens no céu</button>
   <button role="tab" data-v="mx" aria-selected="false">Matriz ACT</button>
   <button role="tab" data-v="corpo" aria-selected="false">No corpo</button>
   <button role="tab" data-v="video" aria-selected="false">Vídeos</button>
@@ -589,6 +616,30 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     </div>
   </section>
 
+  <section id="v-nuvens" class="view">
+    <div>
+      <h2 class="sec">Nuvens no céu</h2>
+      <p class="lead">Imagine que você está aqui dentro, olhando pela janela para o céu. Os pensamentos são como nuvens: alguns leves, outros carregados. Dá para tirar uma nuvem do céu só porque a gente não quer que ela esteja ali?</p>
+    </div>
+    <ol class="cl-steps"><li><button type="button" data-clph="0">1 · Notar</button></li><li><button type="button" data-clph="1">2 · Tentar tirar</button></li><li><button type="button" data-clph="2">3 · Só observar</button></li></ol>
+    <div class="cl-win">
+      <div class="cl-sky" id="clSky"><div class="cl-storm"></div><div class="cl-sun"></div><div class="cl-rain"></div><div id="clClouds"></div></div>
+      <div class="cl-bar v"></div><div class="cl-bar h"></div>
+    </div>
+    <p class="cl-tip" id="clTip" aria-live="polite"></p>
+    <div class="row" style="justify-content:center"><button class="pri" id="clNext" type="button"></button><button id="clReset" type="button">↺ Recomeçar com o céu limpo</button></div>
+    <div class="card" style="display:grid;gap:10px">
+      <label for="clTxt"><b>Um pensamento que está aparecendo</b></label>
+      <div class="row"><input id="clTxt" maxlength="120" placeholder="Ex.: eu não vou dar conta" style="flex:1;min-width:220px"><button class="pri" id="clAdd" type="button">Colocar no céu</button></div>
+      <div class="chips cl-w" id="clW"></div>
+    </div>
+    <div>
+      <h3 style="font-size:22px;margin-bottom:8px">Pensamentos que apareceram</h3>
+      <ul class="past cl-past" id="clPast"></ul>
+      <p class="note">Para conversar: o que aconteceu quando você tentou tirar as nuvens? E quando só observou? O céu deixou de existir enquanto estava nublado?</p>
+    </div>
+  </section>
+
   <section id="v-mx" class="view">
     <div>
       <h2 class="sec">Matriz ACT</h2>
@@ -814,7 +865,7 @@ const VIDS=[
 const VT={pres:'Presente',acei:'Aceitação',desf:'Desfusão',self:'Self',val:'Valores',acao:'Ação'};
 
 // ---------- estado ----------
-let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,sp:null,br:{id:'',n:5,r:'4-6'},bar:{k:'',order:[],cur:null,hist:[]}};
+let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,sp:null,cl:null,br:{id:'',n:5,r:'4-6'},bar:{k:'',order:[],cur:null,hist:[]}};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('act-name',''),view='hexa',first=true;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
 const nm=i=>esc(S.players[i]?.name||'');
@@ -1445,6 +1496,69 @@ $('br').addEventListener('click',e=>{const b=e.target.closest('[data-brn],[data-
 $('brGo').onclick=()=>{S.br.id=rid();S.br.open=true;sync()};
 $('brDet').addEventListener('toggle',()=>{const o=$('brDet').open;if(o!==!!S.br.open){S.br.open=o;if(!o)S.br.id='';sync()}});
 $('brStop').onclick=()=>{S.br.id='';sync()};
+// ---------- Nuvens no céu ----------
+const CL_W=[[1,'☁️ Leve'],[2,'🌥️ Pesado'],[3,'⛈️ Muito pesado']];
+const CL_OBS=['Agora, só observe. Você não precisa empurrar nem segurar nenhuma nuvem.','Note cada nuvem: o formato, a cor, o tamanho. Ela está aí, e tudo bem.','Se vier um pensamento novo, ele é só mais uma nuvem chegando.','Repare que você está aqui, olhando pela janela. As nuvens passam por um céu que continua aí.','Sem pressa. Cada nuvem tem o seu tempo.','Quando a mente se distrair, apenas note e volte a olhar para o céu.'];
+function clClean(c){const o={ph:0,items:[],poke:null,obs:'',tries:0};if(!c||typeof c!=='object')return o;
+  const A=v=>Array.isArray(v)?v:[],str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+  o.ph=[0,1,2].includes(c.ph)?c.ph:0;o.items=A(c.items).filter(x=>x&&typeof x.t==='string'&&x.t.trim()).slice(-12).map(x=>({id:str(x.id,12)||rid(),t:x.t.slice(0,120),w:[1,2,3].includes(x.w)?x.w:1,by:x.by===1?1:0}));
+  o.poke=c.poke&&typeof c.poke.id==='string'?{id:str(c.poke.id,12),c:str(c.poke.c,12)}:null;o.obs=str(c.obs,12);o.tries=Math.max(0,Math.min(99,c.tries|0));return o}
+if(!S.cl)S.cl=clClean(null);
+let clW=1,clPokeSeen='',clObsId='',clT0=0,clArr={},clTimer=0,clEls={},clGone=new Set();
+function clLeaveAt(it,i,n){const a=clArr[it.id];return a!==undefined?a+16:10+i*(26/Math.max(1,n))}
+function clTick(){
+  const C=S.cl,sky=$('clSky');if(!sky)return;
+  const inObs=C.ph===2&&clObsId,el=inObs?(performance.now()-clT0)/1000:0,pre=C.items.filter(it=>clArr[it.id]===undefined);
+  let W=0,left=0;
+  C.items.forEach(it=>{const e=clEls[it.id];if(!e)return;const gone=inObs&&el>=clLeaveAt(it,pre.indexOf(it),pre.length);e.classList.toggle('gone',gone);if(gone)clGone.add(it.id);else{W+=it.w;left++}});
+  const dk=Math.min(1,W/12);sky.style.setProperty('--dk',dk.toFixed(3));
+  sky.classList.toggle('rain',dk>.62);
+  if(C.ph===2){const done=C.items.length&&!left;$('clTip').textContent=done?'O céu sempre esteve aí, mesmo quando estava todo coberto. As nuvens passaram sem que ninguém precisasse tirá-las.':C.items.length?CL_OBS[Math.floor(el/8)%CL_OBS.length]:'Escrevam um pensamento: ele vira uma nuvem.';$('clTip').classList.toggle('done',!!done)}
+}
+function clLayout(){
+  const C=S.cl,sky=$('clSky');if(!sky)return;const n=C.items.length;if(!n)return;
+  const wide=sky.clientWidth>=600,cols=Math.min(n,wide?4:2),rows=Math.ceil(n/cols),cw=100/cols;
+  C.items.forEach((it,i)=>{const e=clEls[it.id];if(!e)return;const r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols),sh=(cols-inRow)*cw/2;
+    e.style.setProperty('--cw',cw+'%');e.style.left=(sh+c*cw+(r%2&&inRow===cols?-cw*.12:0)+(r%2?0:cw*.04)).toFixed(2)+'%';e.style.top=(((r+.5)/rows)*100-(wide?9:7)+(c%2?3:-2)).toFixed(2)+'%'});
+}
+addEventListener('resize',()=>clLayout());
+function renderCl(){
+  const C=S.cl,box=$('clClouds');if(!box)return;
+  $('clW').innerHTML=CL_W.map(([w,l])=>`<button type="button" data-clw="${w}" aria-pressed="${clW===w}">${l}</button>`).join('');
+  document.querySelectorAll('[data-clph]').forEach(b=>{const i=+b.dataset.clph;b.setAttribute('aria-current',i===C.ph?'step':'false');b.classList.toggle('done',i<C.ph)});
+  if(C.obs&&C.obs!==clObsId&&C.ph===2){clObsId=C.obs;clT0=performance.now();clArr={};clGone=new Set()}
+  if(C.ph!==2&&clObsId){clObsId='';clArr={};clGone=new Set()}
+  const ids=new Set(C.items.map(x=>x.id));
+  for(const id in clEls)if(!ids.has(id)){clEls[id].remove();delete clEls[id]}
+  C.items.forEach((it,i)=>{let e=clEls[it.id];
+    if(!e){e=document.createElement('div');e.className='cl-cloud in w'+it.w;e.dataset.clid=it.id;
+      const k=[...it.id].reduce((a,c)=>a+c.charCodeAt(0),0);
+      e.innerHTML=`<div class="cl-c" style="animation-duration:${6+k%5}s"><span></span></div>`;e.querySelector('span').textContent=it.t;box.appendChild(e);clEls[it.id]=e;
+      if(clObsId&&C.ph===2)clArr[it.id]=(performance.now()-clT0)/1000;
+      setTimeout(()=>e.classList.remove('in'),1700)}});
+  clLayout();
+  if(C.poke&&C.poke.id!==clPokeSeen){const f=clPokeSeen==='';clPokeSeen=C.poke.id;const e=clEls[C.poke.c];if(e&&!f&&!first){e.classList.remove('nope');void e.offsetWidth;e.classList.add('nope');setTimeout(()=>e.classList.remove('nope'),1300)}}
+  $('clSky').classList.toggle('poke',C.ph===1);
+  const n=C.items.length;
+  if(C.ph===0)$('clTip').textContent=n?`${n} pensamento${n>1?'s':''} no céu. Quanto mais pensamentos difíceis, mais o tempo fecha.`:'Escrevam os pensamentos que estão aparecendo. Cada um vira uma nuvem no céu.';
+  if(C.ph===1)$('clTip').textContent=!n?'Primeiro, coloquem algumas nuvens no céu.':C.tries===0?'Agora tente tirar as nuvens do céu: toque numa nuvem para empurrá-la para longe.':C.tries<3?'Ela voltou… Tenta de novo?':'Conseguiu tirar alguma? Na vida real também não dá para tirar uma nuvem do céu só porque a gente quer. Com os pensamentos é parecido. O que dá para fazer, então?';
+  $('clTip').classList.remove('done');
+  $('clNext').hidden=C.ph===2;$('clNext').textContent=C.ph===0?'Próximo: tentar tirar as nuvens →':'Próximo: só observar →';$('clNext').classList.toggle('pulse',C.ph===1&&C.tries>=3);
+  $('clPast').innerHTML=C.items.map(it=>`<li class="${clGone.has(it.id)?'gone':''}">${['☁️','🌥️','⛈️'][it.w-1]} ${esc(it.t)} <small>· ${esc(S.players[it.by].name)}</small></li>`).join('')||'<li class="note">Nenhum pensamento ainda.</li>';
+  clTick();
+  clearInterval(clTimer);if(C.ph===2)clTimer=setInterval(()=>{clTick();if(S.cl.ph===2){const p=$('clPast');S.cl.items.forEach((it,i)=>{const li=p.children[i];if(li)li.classList.toggle('gone',clGone.has(it.id))})}},500);
+}
+const clV=$('v-nuvens');
+clV.addEventListener('click',e=>{const C=S.cl;let b;
+  if(b=e.target.closest('[data-clw]')){clW=+b.dataset.clw;renderCl();return}
+  if(b=e.target.closest('[data-clph]')){const p=+b.dataset.clph;C.ph=p;C.obs=p===2?rid():'';sync();return}
+  if(b=e.target.closest('.cl-cloud')){if(C.ph!==1)return;C.poke={id:rid(),c:b.dataset.clid};C.tries++;sync();return}
+});
+const clAdd=()=>{const t=$('clTxt').value.trim();if(!t)return;S.cl.items.push({id:rid(),t:t.slice(0,120),w:clW,by:connected?me:0});S.cl.items=S.cl.items.slice(-12);$('clTxt').value='';sync()};
+$('clAdd').onclick=clAdd;$('clTxt').addEventListener('keydown',e=>{if(e.key==='Enter')clAdd()});
+$('clNext').onclick=()=>{const C=S.cl;C.ph=Math.min(2,C.ph+1);C.obs=C.ph===2?rid():'';sync();$('clSky').scrollIntoView({behavior:'smooth',block:'center'})};
+$('clReset').onclick=()=>{if(S.cl.items.length&&!confirm('Recomeçar o exercício com o céu limpo?'))return;S.cl=clClean(null);sync()};
+
 // ---------- Baralho ----------
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const barCats=k=>k==='mix'?PK:[k];
@@ -1484,7 +1598,7 @@ function effects(){
   if(S.anchor&&S.anchor!==seen.anchor){seen.anchor=S.anchor;showAnchor()}
   if(S.bar.cur&&S.bar.cur.id!==seen.bar){seen.bar=S.bar.cur.id;barAnim=S.bar.cur.id}
 }
-function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderSp();renderBr();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
+function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderSp();renderBr();renderCl();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
 function sync(){effects();render();send()}
 
 // ---------- conexão (PeerJS, direta entre navegadores) ----------
@@ -1506,7 +1620,7 @@ function clean(s){
   s.custom=A(s.custom);s.leaves=A(s.leaves);s.mx=A(s.mx);s.marks=A(s.marks);
   if(!s.vals||typeof s.vals!=='object')s.vals={bin:{},aim:{}};s.vals.bin=s.vals.bin||{};s.vals.aim=s.vals.aim||{};
   if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;s.hturn=s.hturn===1?1:0;{const b=s.bar&&typeof s.bar==='object'?s.bar:{};s.bar={k:b.k==='mix'||P[b.k]?b.k:'',order:A(b.order).filter(x=>Array.isArray(x)&&P[x[0]]),cur:b.cur&&typeof b.cur==='object'&&P[b.cur.cat]&&typeof b.cur.text==='string'?b.cur:null,hist:A(b.hist).filter(x=>x&&P[x.cat]&&typeof x.text==='string').slice(-40)}}if(s.spin)s.spin.by=s.spin.by===1?1:0;
-  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);s.sp=spClean(s.sp);s.br=brClean(s.br);
+  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);s.sp=spClean(s.sp);s.cl=clClean(s.cl);s.br=brClean(s.br);
   return s;
 }
 let lastCode='',fresh=false,TERA=store.get('act-tera',false)===true;
