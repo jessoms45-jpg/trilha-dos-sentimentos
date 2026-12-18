@@ -413,7 +413,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 
   <section id="v-exig" class="view">
     <div class="ax-top"><div><h2 class="sec">Bom o suficiente</h2>
-      <p class="lead" style="margin:0">Dentro da gente às vezes mora uma voz que cobra tudo perfeito: o <b id="axNm1">Exigente</b>. Cada carta que vocês trabalham juntas faz ele ficar um pouquinho menor.</p></div>
+      <p class="lead" style="margin:0">Dentro da gente às vezes mora uma voz que cobra tudo perfeito: o <b id="axNm1">Exigente</b>. Cada carta que vocês trabalham faz ele ficar um pouquinho menor.</p></div>
       <div class="cv-turn" id="axTurn" aria-live="polite"></div></div>
     <div class="ax-grid">
       <div class="ax-stage">
@@ -446,7 +446,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <section id="v-conversa" class="view">
     <div class="cv-top">
       <div><h2 class="sec">Pescaria de conversas</h2>
-      <p class="lead" style="margin:0">Cada uma pesca na sua vez. A cor do peixe mostra o tema da pergunta. Pegou o <b>peixe dourado</b>? Então é você quem faz a pergunta!</p></div>
+      <p class="lead" style="margin:0">Cada pessoa pesca na sua vez. A cor do peixe mostra o tema da pergunta. Pegou o <b>peixe dourado</b>? Então é você quem faz a pergunta!</p></div>
       <div class="cv-turn" id="cvTurn" aria-live="polite"></div>
     </div>
     <div class="cv-themes" id="cvThemes" role="group" aria-label="Temas no lago"></div>
@@ -474,14 +474,14 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <section id="v-contrato" class="view">
     <div class="ct-head">
       <h2 class="sec">Nosso combinado</h2>
-      <p class="lead">Vamos descobrir juntas como funciona a terapia, escolher os nossos combinados e, no final, assinar o nosso contrato.</p>
+      <p class="lead">Vamos descobrir como funciona a terapia, escolher os nossos combinados e, no final, assinar o nosso contrato.</p>
     </div>
     <ol class="ct-map" id="ctMap"></ol>
 
     <div class="ct-step" data-st="0">
       <div class="ct-quiz">
         <div class="ct-qcard" id="ctQ"></div>
-        <aside class="ct-qside"><div class="ct-mascot" aria-hidden="true">🦉</div><p><b>Verdade ou mito?</b><br>Cada uma escolhe a sua resposta. Depois a gente revela e conversa sobre ela.</p><div id="ctQdots" class="ct-dots"></div></aside>
+        <aside class="ct-qside"><div class="ct-mascot" aria-hidden="true">🦉</div><p><b>Verdade ou mito?</b><br>Cada pessoa escolhe a sua resposta. Depois a gente revela e conversa sobre ela.</p><div id="ctQdots" class="ct-dots"></div></aside>
       </div>
     </div>
 
@@ -884,7 +884,7 @@ outros:{n:'Os outros e eu',sq:'Os outros',c:'#5cb8ff',cards:[
 'Quem são as pessoas que fazem você se sentir bem do jeito que você é?',
 'Você é a mesma pessoa em casa, na escola e na internet? O que muda?']},
 gentileza:{n:'Gentileza comigo',sq:'Gentileza',c:'#5ed39a',cards:[
-'Se uma amiga estivesse se achando feia, o que você diria para ela?',
+'Se um(a) amigo(a) estivesse se achando feio(a), o que você diria para ele(a)?',
 'Quando você erra, o que você fala para si mesmo(a)? Você falaria isso para um amigo?',
 'Invente uma frase gentil para você lembrar num dia ruim.',
 'Como você se trataria se fosse o seu próprio melhor amigo(a)?',
@@ -987,7 +987,7 @@ const AX_TRAP={
  tenho:['📏','Régua do “tenho que”','“Eu tenho que”, “eu sempre deveria”, sem descanso.'],
  esconde:['🙈','Esconde o positivo','Faz o que deu certo parecer que não conta.'],
  comp:['🪞','Comparação','Mede o próprio valor olhando para os outros.'],
- rotulo:['🏷️','Rótulo','Cola uma etiqueta: “sou burra”, “sou um fracasso”.'],
+ rotulo:['🏷️','Rótulo','Cola uma etiqueta: “sou burro(a)”, “sou um fracasso”.'],
 };
 const AX={
  voz:{n:'Voz Exigente',e:'🗣️',c:'#c9bbff',items:[
@@ -995,14 +995,14 @@ const AX={
   ['Errei na frente da turma. Todo mundo vai lembrar disso para sempre.',['A maioria das pessoas está pensando nas próprias coisas.','Todo mundo erra na frente dos outros às vezes.','Amanhã já vai ter outra novidade.']],
   ['Se não ficar perfeito, nem vale a pena começar.','Feito é melhor do que perfeito.|Posso começar pequeno e melhorar depois.|Rascunho existe para isso!'.split('|')],
   ['Eu deveria ter estudado mais. Eu sempre faço tudo errado.',['Sempre? Teve vezes em que deu certo também.','Da próxima vez posso tentar um jeito diferente.','Estou aprendendo a me organizar, e isso leva tempo.']],
-  ['Minha amiga tirou uma nota maior. Eu sou pior do que ela.',['Cada pessoa tem o seu jeito e o seu tempo.','Ela é boa nisso, e eu sou boa em outras coisas.','Uma nota não diz quem vale mais.']],
+  ['Meu amigo ou minha amiga tirou uma nota maior. Eu sou pior do que ele(a).',['Cada pessoa tem o seu jeito e o seu tempo.','Ele(a) é bom(boa) nisso, e eu sou bom(boa) em outras coisas.','Uma nota não diz quem vale mais.']],
   ['Se eu errar, meus pais vão ficar decepcionados comigo.',['Já perguntei para eles o que eles pensam?','Quem gosta de mim continua gostando quando eu erro.','Os adultos também erram, e tudo bem.']],
-  ['Tirei 9,5. Aquele meio ponto mostra que eu não sou boa o suficiente.',['Eu acertei quase tudo! Posso comemorar.','Olhar só para o erro esconde todo o resto.','Ninguém precisa acertar 100% para ser bom.']],
+  ['Tirei 9,5. Aquele meio ponto mostra que eu não sou bom(boa) o suficiente.',['Eu acertei quase tudo! Posso comemorar.','Olhar só para o erro esconde todo o resto.','Ninguém precisa acertar 100% para ser bom.']],
   ['Tenho que reler mais uma vez, e mais uma, para ter certeza.',['Eu já conferi. Agora posso confiar no que fiz.','Reler mil vezes cansa e não deixa mais certo.','Se tiver um errinho, não é o fim do mundo.']],
   ['Não vou levantar a mão. E se eu falar uma besteira?',['Perguntar é um jeito de aprender.','Se eu tenho essa dúvida, outra pessoa também deve ter.','Errar uma resposta não é falar besteira.']],
   ['Se eu não for a melhor, não adianta nem participar.',['Dá para se divertir sem ganhar.','Participar já me faz aprender.','Ninguém é o melhor em tudo.']],
   ['Não posso descansar enquanto não estiver tudo perfeito.',['Descansar também faz parte de ir bem.','O cérebro aprende melhor quando descansa.','Bom o suficiente já é suficiente.']],
-  ['Eu sou um fracasso.',['Eu tive uma dificuldade. Eu não sou uma dificuldade.','Eu sou muitas coisas além disso.','O que eu diria para uma amiga que pensasse isso?']],
+  ['Eu sou um fracasso.',['Eu tive uma dificuldade. Eu não sou uma dificuldade.','Eu sou muitas coisas além disso.','O que eu diria para um(a) amigo(a) que pensasse isso?']],
   ['Se eu pedir ajuda, vão achar que eu não sei fazer nada.',['Pedir ajuda é coisa de quem é esperto.','Todo mundo precisa de ajuda às vezes.','Quem me ajuda geralmente fica feliz em ajudar.']],
  ]},
  det:{n:'Detetive',e:'🔍',c:'#9fd8ff',items:[
@@ -1030,10 +1030,10 @@ const AX={
   'Escreva uma palavra com um erro de propósito e deixe assim, sem consertar.',
  ]},
  lupa:{n:'Tamanho do problema',e:'📏',c:'#ffd39a',items:[
-  'Tirei uma nota mais baixa do que eu esperava.','Errei uma palavra lendo em voz alta na sala.','Esqueci de fazer uma lição de casa.','O meu desenho não ficou do jeito que eu imaginei.','Perdi um jogo no campeonato da escola.','Alguém riu de uma resposta minha.','A minha letra ficou feia no caderno.','Não fui escolhida para apresentar o trabalho.','Fiquei nervosa e esqueci o que ia falar.',
+  'Tirei uma nota mais baixa do que eu esperava.','Errei uma palavra lendo em voz alta na sala.','Esqueci de fazer uma lição de casa.','O meu desenho não ficou do jeito que eu imaginei.','Perdi um jogo no campeonato da escola.','Alguém riu de uma resposta minha.','A minha letra ficou feia no caderno.','Não fui escolhido(a) para apresentar o trabalho.','Fiquei nervoso(a) e esqueci o que ia falar.',
  ]},
  conv:{n:'Conversa',e:'💬',c:'#ffc2d6',items:[
-  'O que é ansiedade para você? Onde ela aparece no seu corpo?','O que acontece no seu corpo antes de uma prova ou de uma apresentação?','Quem te cobra mais: você mesma ou as outras pessoas?','O que você sente quando erra alguma coisa?','Tem alguma coisa que você evita fazer por medo de não ficar bom?','Você já deixou uma tarefa para depois porque tinha medo de não fazer perfeito?','O que é “bom o suficiente” para você?','Quando você faz algo bem, você comemora ou já pensa no próximo desafio?','Como os adultos da sua casa reagem quando você erra? E como você gostaria que reagissem?','Se a sua cobrança fosse um personagem, como ela seria?','O que você faz quando uma preocupação não vai embora?','Quando você descansa, você consegue relaxar ou fica pensando no que falta fazer?','Conta uma coisa que você aprendeu errando.','Você conhece alguém (ou um personagem) que errou muito antes de conseguir?','O que você diria para uma amiga que está se cobrando demais?',
+  'O que é ansiedade para você? Onde ela aparece no seu corpo?','O que acontece no seu corpo antes de uma prova ou de uma apresentação?','Quem te cobra mais: você mesmo(a) ou as outras pessoas?','O que você sente quando erra alguma coisa?','Tem alguma coisa que você evita fazer por medo de não ficar bom?','Você já deixou uma tarefa para depois porque tinha medo de não fazer perfeito?','O que é “bom o suficiente” para você?','Quando você faz algo bem, você comemora ou já pensa no próximo desafio?','Como os adultos da sua casa reagem quando você erra? E como você gostaria que reagissem?','Se a sua cobrança fosse um personagem, como ela seria?','O que você faz quando uma preocupação não vai embora?','Quando você descansa, você consegue relaxar ou fica pensando no que falta fazer?','Conta uma coisa que você aprendeu errando.','Você conhece alguém (ou um personagem) que errou muito antes de conseguir?','O que você diria para um(a) amigo(a) que está se cobrando demais?',
  ]},
 };
 const AXK=Object.keys(AX),AX_MAX=12;
@@ -1060,12 +1060,12 @@ function axBuild(){
   box.className='ax-card';const T=AX[cu.t],it=T.items[cu.i],d=X.d;
   let h=`<span class="tg" style="background:${T.c}">${T.e} ${T.n}</span><span class="who">${esc(S.players[cu.by].name)} tirou</span>`;
   if(cu.t==='voz'){h+=`<p class="q">${esc(axMN())} diz: “${esc(it[0])}”</p><p class="hint">💛 E o que a <b>Voz Amiga</b> responderia? Escolham uma ideia ou escrevam do jeito de vocês:</p><div class="ax-chips">${it[1].map((t,i)=>`<button type="button" data-axpick="${i}">${esc(t)}</button>`).join('')}</div><textarea data-axf="txt" rows="2" maxlength="200" placeholder="A Voz Amiga diz…"></textarea>`}
-  else if(cu.t==='det'){h+=`<p class="q" style="font-size:clamp(19px,2.6vw,24px)">${esc(it[0])}</p><p class="hint">🔍 Quais armadilhas do pensamento vocês encontram aqui? Cada uma marca as suas. Pode ter mais de uma!</p><div class="ax-traps">${Object.entries(AX_TRAP).map(([k,[e,n,ds]])=>`<button type="button" class="ax-trap" data-axtrap="${k}"><span class="mk"></span><b>${e} ${n}</b>${ds}</button>`).join('')}</div>${d.rev?`<div class="ax-win">Pistas encontradas: ${it[1].map(k=>AX_TRAP[k][0]+' '+AX_TRAP[k][1]).join(', ')}. Se vocês viram outras, conversem sobre elas também!</div><p class="hint" style="margin-top:12px">Agora, como essa pessoa poderia pensar de um jeito mais gentil?</p><textarea data-axf="txt" rows="2" maxlength="200" placeholder="Ela poderia pensar…"></textarea>`:`<button class="pri" type="button" data-axact="rev">Revelar as pistas</button>`}`}
+  else if(cu.t==='det'){h+=`<p class="q" style="font-size:clamp(19px,2.6vw,24px)">${esc(it[0])}</p><p class="hint">🔍 Quais armadilhas do pensamento vocês encontram aqui? Cada pessoa marca as suas. Pode ter mais de uma!</p><div class="ax-traps">${Object.entries(AX_TRAP).map(([k,[e,n,ds]])=>`<button type="button" class="ax-trap" data-axtrap="${k}"><span class="mk"></span><b>${e} ${n}</b>${ds}</button>`).join('')}</div>${d.rev?`<div class="ax-win">Pistas encontradas: ${it[1].map(k=>AX_TRAP[k][0]+' '+AX_TRAP[k][1]).join(', ')}. Se vocês viram outras, conversem sobre elas também!</div><p class="hint" style="margin-top:12px">Agora, como essa pessoa poderia pensar de um jeito mais gentil?</p><textarea data-axf="txt" rows="2" maxlength="200" placeholder="Ela poderia pensar…"></textarea>`:`<button class="pri" type="button" data-axact="rev">Revelar as pistas</button>`}`}
   else if(cu.t==='exp'){h+=`<p class="q">${esc(it)}</p><div class="ax-steps">${['1. Antes','2. Fazendo','3. Depois'].map((t,i)=>`<span class="${d.ph===i?'on':''}">${t}</span>`).join('')}</div>`;
     if(d.ph===0)h+=`<p class="hint">🔮 O que você acha que vai acontecer?</p><input type="text" data-axf="pred" maxlength="200" placeholder="Eu acho que…">${axSl('b','😰 Ansiedade agora',d.b)}<button class="pri" type="button" data-axact="ph1">Vamos fazer!</button>`;
     else if(d.ph===1)h+=`<p class="hint" style="font-size:20px">⏳ Hora de fazer! Sem consertar, sem caprichar demais.</p><button class="pri" type="button" data-axact="ph2">Fizemos!</button>`;
     else h+=`${axSl('a','😌 Ansiedade agora',d.a)}<p class="hint">Antes: <b>${d.b}</b> → Depois: <b data-axo2="a">${d.a}</b></p><p class="hint">Você tinha pensado: <i>${esc(d.pred)||'(não escreveu)'}</i></p><p class="hint">🧪 E o que aconteceu de verdade?</p><input type="text" data-axf="real" maxlength="200" placeholder="Na verdade…">`}
-  else if(cu.t==='lupa'){h+=`<p class="q">“${esc(it)}”</p><p class="hint">📏 Que tamanho esse problema tem?</p>${axSl('s0','Agora',d.s0)}${axSl('s1','Daqui a 1 semana',d.s1)}${axSl('s2','Daqui a 1 ano',d.s2)}<div class="ax-bars">${[['s0','Agora','#ff6b5a'],['s1','1 semana','#ffc23d'],['s2','1 ano','#36b37e']].map(([k,l,c])=>`<div><i data-axbar="${k}" style="background:${c}"></i>${l}</div>`).join('')}</div><p class="hint">💛 O que você diria para uma amiga que passou por isso?</p><input type="text" data-axf="friend" maxlength="200" placeholder="Eu diria…">`}
+  else if(cu.t==='lupa'){h+=`<p class="q">“${esc(it)}”</p><p class="hint">📏 Que tamanho esse problema tem?</p>${axSl('s0','Agora',d.s0)}${axSl('s1','Daqui a 1 semana',d.s1)}${axSl('s2','Daqui a 1 ano',d.s2)}<div class="ax-bars">${[['s0','Agora','#ff6b5a'],['s1','1 semana','#ffc23d'],['s2','1 ano','#36b37e']].map(([k,l,c])=>`<div><i data-axbar="${k}" style="background:${c}"></i>${l}</div>`).join('')}</div><p class="hint">💛 O que você diria para um(a) amigo(a) que passou por isso?</p><input type="text" data-axf="friend" maxlength="200" placeholder="Eu diria…">`}
   else h+=`<p class="q">${esc(it)}</p><p class="hint">Conversem com calma. Se quiser, a psicóloga também responde!</p>`;
   const lim=X.done>=AX_MAX;
   h+=`<div class="ax-done"><button class="pri" type="button" data-axact="ok">✔ Carta feita! Passar a vez</button><button type="button" data-axact="skip">Trocar de carta</button></div>`;
@@ -1103,7 +1103,7 @@ axV.addEventListener('click',e=>{
       if(cu.t==='voz')s=`${axMN()}: “${it[0]}” → Voz Amiga: “${d.txt||'…'}”`;
       else if(cu.t==='det')s=`Armadilhas: ${it[1].map(k=>AX_TRAP[k][1]).join(', ')}${d.txt?' → “'+d.txt+'”':''}`;
       else if(cu.t==='exp')s=`${it} Ansiedade: ${d.b} → ${d.a}${d.real?'. De verdade: '+d.real:''}`;
-      else if(cu.t==='lupa')s=`“${it}”: agora ${d.s0}, 1 semana ${d.s1}, 1 ano ${d.s2}${d.friend?'. Para uma amiga: '+d.friend:''}`;
+      else if(cu.t==='lupa')s=`“${it}”: agora ${d.s0}, 1 semana ${d.s1}, 1 ano ${d.s2}${d.friend?'. Para um(a) amigo(a): '+d.friend:''}`;
       else s=it;
       X.log.push({t:cu.t,s:s.slice(0,240)});X.log=X.log.slice(-30);X.done++;X.turn=1-cu.by;X.cur=null;X.d=AXD()}
     sync();return}
@@ -1160,7 +1160,7 @@ function renderCv(){
   if(!cu||cvAnim){card.hidden=true;card._id=''}
   else if(card._id!==cu.id+cu.both){card._id=cu.id+cu.both;card.hidden=false;
     const g=cu.th==='gold',T=g?{n:'Peixe dourado',e:'⭐',c:'#ffd23d'}:CV_TH[cu.th],other=S.players[1-cu.by].name,can=!connected||cu.by===me||true;
-    card.innerHTML=`<span class="tg" style="background:${T.c}">${T.e} ${T.n}</span><span class="who">${esc(S.players[cu.by].name)} pescou</span><p class="q">${g?`Agora é você quem pergunta! Faça uma pergunta para ${esc(other)} responder.`:esc(cu.text)}</p>${cu.both?`<div class="both">🔁 Vale para as duas: depois, ${esc(other)} responde também!</div>`:''}<div class="btns"><button class="pri" type="button" data-cvact="ok">Respondi! Passar a vez</button>${g?'':`<button type="button" data-cvact="both">${cu.both?'Só uma responde':'🔁 Vale para as duas'}</button><button type="button" data-cvact="skip">Prefiro pular</button>`}</div>`}
+    card.innerHTML=`<span class="tg" style="background:${T.c}">${T.e} ${T.n}</span><span class="who">${esc(S.players[cu.by].name)} pescou</span><p class="q">${g?`Agora é você quem pergunta! Faça uma pergunta para ${esc(other)} responder.`:esc(cu.text)}</p>${cu.both?`<div class="both">🔁 Depois, ${esc(other)} responde também!</div>`:''}<div class="btns"><button class="pri" type="button" data-cvact="ok">Respondi! Passar a vez</button>${g?'':`<button type="button" data-cvact="both">${cu.both?'Só uma pessoa responde':'🔁 A outra pessoa responde também'}</button><button type="button" data-cvact="skip">Prefiro pular</button>`}</div>`}
   $('cvBuckets').innerHTML=[1,0].map(p=>{const b=C.bk[p];return `<div class="bucket"><span class="nm" style="color:var(--p${p})">🪣 ${esc(S.players[p].name)}</span><span class="fs">${b.slice(-14).map(k=>k==='gold'?'⭐':CV_TH[k].e).join('')}</span><span class="ct">${b.length}</span></div>`}).join('');
   if(view==='conversa'&&!cvRAF)cvRAF=requestAnimationFrame(cvLoop);
 }
@@ -1202,7 +1202,7 @@ const CT_Q=[
  ['Aqui eu posso falar de qualquer assunto, até dos que parecem bobos.','v','Qualquer assunto vale: escola, amigos, jogos, família, sonhos, medos… Nada é bobo aqui.'],
  ['Na terapia tem resposta certa e resposta errada.','m','Aqui não tem prova nem nota. O que importa é o que você pensa e sente de verdade.'],
  ['Brincar e jogar também fazem parte da terapia.','v','Brincando a gente também conversa, descobre coisas e aprende sobre os sentimentos.'],
- ['A psicóloga vai contar tudo o que eu falo para os meus pais.','m','Às vezes eu converso com os seus responsáveis sobre como as coisas estão indo, mas sem contar os detalhes do que você me disse. E a gente combina juntas o que pode ser contado.'],
+ ['A psicóloga vai contar tudo o que eu falo para os meus pais.','m','Às vezes eu converso com os seus responsáveis sobre como as coisas estão indo, mas sem contar os detalhes do que você me disse. E a gente combina o que pode ser contado.'],
  ['Tudo o que eu falo aqui fica em segredo, não importa o quê.','m','Quase sempre! O que você conta fica entre nós. A única exceção é se você ou outra pessoa estiver correndo perigo: aí eu preciso avisar um adulto que possa ajudar. E eu te conto antes.'],
  ['Se eu não quiser falar sobre alguma coisa, eu posso dizer.','v','Pode sim! Você pode dizer “agora não”. A gente respeita o seu tempo.'],
  ['A psicóloga vai me dar bronca se eu fizer algo errado.','m','Aqui não é lugar de bronca. É um lugar para entender o que aconteceu, sem julgamento.'],
@@ -1222,7 +1222,7 @@ const CT_STK=[
  {id:'lugar',e:'🎧',c:'#dfe9ff',b:'Cantinho da sessão',t:'Fico num lugar calmo e reservado, de preferência com fone, para ninguém ouvir a nossa conversa.'},
  {id:'tela',e:'📵',c:'#f2e2ff',b:'Só a sessão na tela',t:'Durante a sessão, deixo os outros aplicativos e as notificações de lado.'},
  {id:'falta',e:'📞',c:'#ffeccc',b:'Se não der para vir',t:'Se eu não puder vir, eu ou meus responsáveis avisamos antes.'},
- {id:'chat',e:'😤',c:'#ffe0dc',b:'Se algo me incomodar',t:'Se alguma coisa na terapia me deixar chateada(o) ou desconfortável, eu posso contar. A gente conversa e ajusta.'},
+ {id:'chat',e:'😤',c:'#ffe0dc',b:'Se algo me incomodar',t:'Se alguma coisa na terapia me deixar chateado(a) ou desconfortável, eu posso contar. A gente conversa e ajusta.'},
  {id:'brin',e:'🎲',c:'#d4f5e2',b:'Brincar faz parte',t:'Jogos, desenhos e brincadeiras também são jeitos de conversar sobre o que sentimos.'},
  {id:'fim',e:'👋',c:'#fff1b8',b:'Fim com calma',t:'A psicóloga avisa quando a sessão estiver acabando, para a gente fechar com calma.'},
 ];
@@ -1504,7 +1504,7 @@ const EMO=[
 {k:'desconfianca',n:'Desconfiança',bi:84,bo:76,rbi:74,rbo:70,eye:'narrow',gx:5,mo:'smirk',pista:'Olhos apertados olhando de lado e uma sobrancelha mais baixa que a outra.'},
 {k:'orgulho',n:'Orgulho',bi:72,bo:72,eye:'happy',mo:'proud',tilt:6,pista:'Cabeça erguida, sorriso fechado e olhar satisfeito.'}];
 const EK=Object.fromEntries(EMO.map(e=>[e.k,e]));
-const EQ=['O que no rosto te deu a pista: os olhos, a boca ou as sobrancelhas?','O que será que aconteceu para essa pessoa se sentir assim?','Você já se sentiu assim? Quando foi?','Como essa emoção aparece no corpo?','Se essa pessoa fosse sua amiga, o que você diria ou faria?','Essa emoção é agradável ou desagradável? Ela pode ser útil para alguma coisa?','Façam essa mesma cara! Quem imitou melhor?','Que outra emoção poderia ser parecida com essa?','O que poderia fazer essa pessoa se sentir diferente?'];
+const EQ=['O que no rosto te deu a pista: os olhos, a boca ou as sobrancelhas?','O que será que aconteceu para essa pessoa se sentir assim?','Você já se sentiu assim? Quando foi?','Como essa emoção aparece no corpo?','Se essa pessoa fosse seu amigo ou sua amiga, o que você diria ou faria?','Essa emoção é agradável ou desagradável? Ela pode ser útil para alguma coisa?','Façam essa mesma cara! Quem imitou melhor?','Que outra emoção poderia ser parecida com essa?','O que poderia fazer essa pessoa se sentir diferente?'];
 const SK=['#f6d3b8','#e8b38f','#c68a5f','#9a6440','#6b4329'],HC=['#2b1d14','#5a3825','#a8652f','#d9a55a','#141414','#7a2f20'],SHC=['#3fa9f5','#ff6b5a','#36b37e','#9b7bff','#ffc23d'];
 function person(e,L){
   const E=EK[e]||EK.calma,sk=SK[L.sk%5],hc=HC[L.hc%6],sh=SHC[L.sh%5],st=L.st%4,D='#3b2a20',M='#7a2230';
@@ -1600,7 +1600,7 @@ const VIDS=[
 {id:'dm-final',t:'Riley conta como se sente',o:'Divertida Mente (Pixar, 2015)',tg:['emo'],q:'Divertida Mente Riley volta para casa e conta aos pais dublado',s:'Riley volta para casa e, chorando, conta aos pais que sente falta da vida antiga. Os pais acolhem e contam que também sentem saudade.',p:['Por que foi difícil para a Riley contar o que sentia?','Como os pais reagiram? Você esperava isso?','Para quem você contaria um sentimento difícil?','O que ajuda você a falar sobre o que sente?']},
 {id:'dm2-self',t:'O senso de si da Riley',o:'Divertida Mente 2 (Pixar, 2024)',tg:['self'],w:'Fala de ansiedade',q:'Divertida Mente 2 senso de si Riley cena dublado',s:'As emoções guardam as crenças que formam quem a Riley é, como “eu sou uma boa pessoa”. Ao longo do filme essas crenças mudam e se misturam.',p:['O que é o “senso de si” da Riley?','Que frases sobre você estariam no seu senso de si?','Alguma ideia que você tinha sobre você já mudou com o tempo?','Uma pessoa pode ter partes boas e partes difíceis ao mesmo tempo?']},
 {id:'enc-luisa',t:'Luisa: “Sob Pressão”',o:'Encanto (Disney, 2021)',tg:['self','emo'],q:'Encanto Sob Pressão Luisa dublado',s:'Luisa é a irmã superforte que carrega tudo para todos. Na música, ela conta que por dentro sente uma pressão enorme e medo de não ser útil.',p:['Como a Luisa parece por fora? E como ela se sente por dentro?','Por que ela acha que precisa aguentar tudo sozinha?','Você já sentiu que precisava ser perfeita em alguma coisa?','O que a Luisa poderia fazer quando o peso fica grande demais?','Se você fosse da família Madrigal, qual seria o seu dom?']},
-{id:'enc-isabela',t:'Isabela: “O que mais posso fazer?”',o:'Encanto (Disney, 2021)',tg:['self'],q:'Encanto O que mais posso fazer Isabela dublado',s:'Isabela sempre tentou ser perfeita e fazer só flores bonitas. Quando se solta, descobre que pode criar plantas diferentes e se sente livre sendo ela mesma.',p:['O que mudou na Isabela durante a música?','Por que ela tentava ser perfeita o tempo todo?','Tem algo em você que você esconde para agradar os outros?','Como você se sente quando pode ser você mesma de verdade?']},
+{id:'enc-isabela',t:'Isabela: “O que mais posso fazer?”',o:'Encanto (Disney, 2021)',tg:['self'],q:'Encanto O que mais posso fazer Isabela dublado',s:'Isabela sempre tentou ser perfeita e fazer só flores bonitas. Quando se solta, descobre que pode criar plantas diferentes e se sente livre sendo ela mesma.',p:['O que mudou na Isabela durante a música?','Por que ela tentava ser perfeita o tempo todo?','Tem algo em você que você esconde para agradar os outros?','Como você se sente quando pode ser você mesmo(a) de verdade?']},
 {id:'enc-mirabel',t:'Mirabel: “Esperando um milagre”',o:'Encanto (Disney, 2021)',tg:['self','emo'],q:'Encanto Esperando um milagre Mirabel dublado',s:'Mirabel é a única da família sem um dom mágico. Na música, ela fala da vontade de ser especial e de se sentir parte da família.',p:['Como a Mirabel se sente sendo a única sem dom?','Você já se sentiu diferente ou de fora em algum grupo?','A Mirabel tem qualidades mesmo sem dom mágico? Quais?','O que faz uma pessoa ser especial?']},
 {id:'red',t:'Mei e o panda vermelho',o:'Red: Crescer é uma Fera (Pixar, 2022)',tg:['emo','self'],q:'Red Crescer é uma Fera Mei decide ficar com o panda cena final dublado',s:'Mei, de 13 anos, vira um panda vermelho gigante quando sente emoções fortes. No final, ela decide ficar com o panda e aprende a conviver com essa parte de si.',p:['O que faz a Mei virar panda?','Por que ela decidiu não se livrar do panda?','Se você tivesse um “panda” que aparece com emoções fortes, como ele seria?','Tem alguma parte de você que você gostaria de aceitar mais?','A Mei se sentia dividida entre agradar a mãe e ser ela mesma. Isso já aconteceu com você?']},
 {id:'luca',t:'“Silenzio, Bruno!”',o:'Luca (Pixar, 2021)',tg:['emo','self'],q:'Luca Silenzio Bruno cena dublado',s:'Luca tem medo de descer uma ladeira numa bicicleta improvisada. Alberto ensina: quando a vozinha de dentro disser que você não consegue, é só mandar “Silenzio, Bruno!”.',p:['O que a vozinha “Bruno” fala para o Luca?','Você também tem uma vozinha que às vezes diz que você não vai conseguir? O que ela fala?','Que nome você daria para a sua vozinha?','O que você poderia responder para ela?','Qual frase de coragem você quer lembrar?']},

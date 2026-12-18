@@ -81,6 +81,48 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 #barHist{margin-top:26px}
 #barHist ol{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}
 #barHist li{background:var(--surf2);border-radius:12px;padding:8px 12px}
+#v-perf{gap:18px}#v-perf [hidden]{display:none!important}
+.pf-grid{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:22px;align-items:start}
+@media (max-width:820px){.pf-grid{grid-template-columns:1fr}}
+.pf-stage{background:var(--surf2);border-radius:24px;padding:14px;display:grid;gap:8px}
+#pfMap{width:100%;height:auto;display:block;border-radius:18px}
+#pfDots circle.on{fill:#5cc08a}
+.pf-say{margin:0;font-size:15px;background:var(--surf3);border-radius:14px;padding:8px 12px}
+.pf-msg{margin:0;font-weight:700;font-size:15px}
+.pf-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pf-three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:640px){.pf-two,.pf-three{grid-template-columns:1fr}}
+.pf-f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;margin:6px 0}
+.pf-piles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media (max-width:900px){.pf-piles{grid-template-columns:repeat(3,1fr)}}
+.pf-pile{border-radius:14px;min-height:104px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#1b2422;font-size:13px;line-height:1.15;text-align:center;box-shadow:3px 3px 0 #1b242233,6px 6px 0 #fff,8px 8px 0 #1b242233;margin:0 8px 8px 0}
+.pf-pile .e{font-size:26px}.pf-pile small{font-weight:600;opacity:.75}
+.pf-pile:not(:disabled):hover{transform:translate(-2px,-3px)}
+.pf-card{margin-top:8px;background:var(--surf3);border-radius:22px;box-shadow:0 10px 30px #0000001a;padding:18px 20px;min-height:180px}
+.pf-card.empty{display:grid;place-items:center;text-align:center;color:var(--soft);font-weight:700;border:2px dashed var(--line);box-shadow:none;background:transparent}
+.pf-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pf-card .tg{border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px;color:#1b2422}
+.pf-card .who{font-size:13px;font-weight:700;color:var(--soft)}
+.pf-card .q{font-size:clamp(20px,2.6vw,25px);font-weight:800;line-height:1.25;margin:10px 0 12px;min-height:0;padding:0;display:block;border-radius:0}
+.pf-sl.wide{grid-template-columns:minmax(90px,1fr) 40px}.pf-sl.wide span{grid-column:1/-1}.pf-card .q.pf-sm{font-size:clamp(17px,2.2vw,21px)}
+.pf-card .hint{font-weight:700;margin:8px 0 4px}
+.pf-modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.pf-modes button{border-radius:999px;font-size:14px}.pf-modes button[aria-pressed=true]{background:#1b2422;color:#fff}
+.pf-defu{background:#eef8f1;color:#1b2422;border-radius:14px;padding:6px 14px}.pf-defu p{margin:6px 0}
+.pf-chips{display:flex;flex-wrap:wrap;gap:6px}.pf-chips button{font-size:14px;border-radius:12px;text-align:left}.pf-chips button[aria-pressed=true]{background:#f2c14e;color:#2a2000}
+.pf-traps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:8px 0}
+.pf-trap{position:relative;text-align:left;font-weight:500;font-size:13px;display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surf2)}
+.pf-trap b{font-size:15px}.pf-trap .mk{position:absolute;top:6px;right:8px;display:flex;gap:4px}.pf-trap .mk i{width:12px;height:12px;border-radius:50%;display:block}
+.pf-trap[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.pf-trap.hit{background:#d8f3e3;color:#1b2422;box-shadow:0 0 0 2px #5cc08a}
+.pf-win{background:#d8f3e3;color:#1b2422;border-radius:14px;padding:10px 14px;font-weight:700;margin:8px 0}
+.pf-sl{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,1.2fr) 40px;gap:10px;align-items:center;margin:6px 0;font-size:14px;font-weight:700}
+.pf-sl input{padding:0;border:0;background:none;accent-color:#e26d9a}
+.pf-sl output{font-size:20px;font-weight:800;text-align:center;border-radius:10px;background:var(--surf2)}
+.pf-bars{display:flex;gap:16px;align-items:flex-end;height:120px;margin:8px 0;padding:0 6px;border-bottom:2px solid var(--ink)}
+.pf-bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;font-weight:700}
+.pf-bars i{display:block;width:60%;border-radius:8px 8px 0 0;transition:height .4s}
+.pf-steps{display:flex;gap:6px;margin:4px 0 8px}.pf-steps span{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--surf2)}.pf-steps span.on{background:#f2c14e;color:#2a2000}
+.pf-done{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#pfLog h3{font-size:19px}#pfLog ol{margin:6px 0 0;padding-left:22px;display:grid;gap:4px;font-size:15px}#pfLog li{background:var(--surf2);border-radius:10px;padding:6px 10px}
 .ccard{border-radius:24px;overflow:hidden;background:var(--surf3);box-shadow:0 10px 30px #0000001a;margin-top:18px}
 .chead{padding:16px 20px;color:#1b2422}
 .chead h3{font-size:24px}.chead p{margin:2px 0 0;font-size:15px;font-weight:600}
@@ -175,6 +217,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 <nav class="tabs" role="tablist">
   <button role="tab" data-v="hexa" aria-selected="true">Hexaflex</button>
   <button role="tab" data-v="bar" aria-selected="false">Baralho</button>
+  <button role="tab" data-v="perf" aria-selected="false">Perfeccionismo</button>
   <button role="tab" data-v="val" aria-selected="false">Valores</button>
   <button role="tab" data-v="folhas" aria-selected="false">Folhas no rio</button>
   <button role="tab" data-v="mx" aria-selected="false">Matriz ACT</button>
@@ -220,6 +263,31 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
       <div id="barCard" class="drawn" aria-live="polite"></div>
     </div>
     <div id="barHist"></div>
+  </section>
+  <section id="v-perf" class="view">
+    <div><h2 class="sec">Perfeccionismo e ansiedade</h2>
+    <p class="lead">Cartas de TCC e ACT para trabalhar a autocrítica, as regras rígidas e o medo de errar. A cada carta concluída, você dá um passo na direção do que importa, com a sua voz crítica indo junto.</p></div>
+    <div class="pf-grid">
+      <div class="pf-stage">
+        <svg id="pfMap" viewBox="0 0 400 300" role="img" aria-label="Caminho em direção aos valores">
+          <rect width="400" height="300" rx="22" fill="#e9f3ee"/>
+          <path d="M0 230 Q60 200 110 215 T220 190 T400 200 V300 H0Z" fill="#cfe6d8"/>
+          <path d="M240 120 L300 40 L360 120Z" fill="#b9d3c4"/><path d="M290 120 L340 60 L395 120Z" fill="#a9c8b6"/>
+          <path id="pfPath" d="M34 270 C120 270 70 200 150 196 S260 220 250 150 S330 110 330 62" fill="none" stroke="#c9b98f" stroke-width="16" stroke-linecap="round"/>
+          <path d="M34 270 C120 270 70 200 150 196 S260 220 250 150 S330 110 330 62" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/>
+          <g id="pfDots" fill="#c9b98f"></g>
+          <g transform="translate(330 62)"><path d="M0 0 V-46" stroke="#1b2422" stroke-width="3"/><path d="M0 -46 L44 -36 L0 -26Z" fill="#e26d9a" stroke="#1b2422" stroke-width="2"/></g>
+          <text id="pfFlagTxt" x="330" y="10" text-anchor="middle" font-size="12" font-weight="800" fill="#1b2422" font-family="Manrope,sans-serif"></text>
+          <g id="pfCrit" style="transition:transform 1.2s"><path d="M-10 0 q-6 -14 6 -18 q4 -10 14 -4 q12 -2 10 10 q8 8 -2 14 z" fill="#8f7bd8" stroke="#1b2422" stroke-width="2"/><circle cx="2" cy="-8" r="2" fill="#1b2422"/><circle cx="9" cy="-8" r="2" fill="#1b2422"/><path d="M1 -1 q4 -3 8 0" fill="none" stroke="#1b2422" stroke-width="1.6"/></g>
+          <g id="pfMe" style="transition:transform 1.2s"><circle cy="-30" r="8" fill="#f2c14e" stroke="#1b2422" stroke-width="2.5"/><path d="M0 -22 V-6 M0 -6 l-7 10 M0 -6 l7 10 M-9 -17 l9 4 l9 -4" fill="none" stroke="#1b2422" stroke-width="3" stroke-linecap="round"/></g>
+        </svg>
+        <p class="pf-say">💭 <b class="pf-cn">Crítico</b>: <span id="pfSay"></span></p>
+        <p id="pfMsg" class="pf-msg"></p>
+        <div class="pf-two"><label class="pf-f"><span>Nome para a voz crítica</span><input id="pfName" maxlength="24" placeholder="Crítico"></label><label class="pf-f"><span>Em direção a… (valor)</span><input id="pfDest" maxlength="60" placeholder="Ex.: viver com mais leveza"></label></div>
+      </div>
+      <div><div class="pf-piles" id="pfPiles"></div><div class="pf-card" id="pfCard"></div></div>
+    </div>
+    <div id="pfLog"></div>
   </section>
   <section id="v-val" class="view">
     <div>
@@ -479,7 +547,7 @@ const VIDS=[
 const VT={pres:'Presente',acei:'Aceitação',desf:'Desfusão',self:'Self',val:'Valores',acao:'Ação'};
 
 // ---------- estado ----------
-let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,bar:{k:'',order:[],cur:null,hist:[]}};
+let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,bar:{k:'',order:[],cur:null,hist:[]}};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('act-name',''),view='hexa',first=true;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
 const nm=i=>esc(S.players[i]?.name||'');
@@ -639,6 +707,131 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(follows()
 $('lead').onclick=()=>{S.lead=S.lead===false;sync()};
 
 // ---------- sincronização ----------
+// ---------- Perfeccionismo e ansiedade (TCC + ACT) ----------
+const PF_DIST={
+ tudo:['Tudo ou nada','Ou está perfeito, ou é um fracasso; sem meio-termo.'],
+ catas:['Catastrofização','Prever o pior desfecho possível como se fosse provável.'],
+ mente:['Leitura mental','Supor o que os outros pensam, sem evidências.'],
+ prev:['Previsão do futuro','Tratar uma previsão negativa como certeza.'],
+ dev:['“Deveria” / “tenho que”','Regras rígidas sobre como eu e os outros devemos ser.'],
+ desq:['Desqualificar o positivo','Acertos e elogios “não contam”.'],
+ rot:['Rotulação','Um erro vira identidade: “sou incompetente”.'],
+ filt:['Filtro mental','Focar no único detalhe negativo e ignorar o resto.'],
+ emoc:['Raciocínio emocional','“Se eu sinto, deve ser verdade.”'],
+ pers:['Personalização','Assumir toda a culpa por algo que tem várias causas.'],
+ comp:['Comparação social','Medir o próprio valor pelo desempenho dos outros.'],
+ dupla:['Duplo padrão','Exigir de si o que nunca exigiria de outra pessoa.'],
+};
+const PF_TECH=['Obrigado(a), mente!','Cantar o pensamento na melodia de “Parabéns pra você”','Dizer o pensamento com voz de desenho animado','Repetir a palavra principal bem rápido por 30 segundos','Imaginar o pensamento escrito numa folha no rio','Agradecer e voltar a atenção para o agora'];
+const PF={
+ crit:{n:'Crítico interno',e:'🗣️',c:'#c9bbff',items:['Se não estiver impecável, não presta.','Se eu errar, vão perceber que eu não sou tão competente quanto pensam.','Eu deveria dar conta de tudo sem pedir ajuda.','Só posso descansar depois de terminar tudo.','Um erro mostra que eu sou um fracasso.','Preciso revisar mais uma vez para ter certeza.','Se eu não for excelente, não vale a pena tentar.','Os outros fazem isso com facilidade; eu sou lento(a) demais.','Esse elogio não conta; qualquer um faria isso.','Se eu disser não, vão se decepcionar comigo.','Eu tenho que ter certeza absoluta antes de decidir.','Se eu baixar meus padrões, vou virar uma pessoa medíocre.','Meu valor depende do que eu produzo.','Não posso mostrar que estou ansioso(a); preciso parecer no controle.']},
+ dist:{n:'Distorções',e:'🔍',c:'#9fd8ff',items:[
+  ['Recebi 15 elogios na avaliação e uma sugestão de melhoria. Passei o fim de semana pensando: “Eu fui mal.”',['filt','desq','tudo']],
+  ['Meu chefe não respondeu ao meu e-mail. Pensei: “Ele deve estar insatisfeito com o meu trabalho.”',['mente','pers']],
+  ['Antes de apresentar: “Vou travar, todos vão perceber que eu não sei nada e isso vai acabar com a minha carreira.”',['prev','catas']],
+  ['“Eu me sinto uma fraude, então devo ser mesmo.”',['emoc','rot']],
+  ['Um colega atrasou um prazo e eu disse que era normal. Quando eu atraso, penso que sou irresponsável.',['dupla','rot']],
+  ['“Tenho que responder todas as mensagens na hora; senão, sou um(a) profissional ruim.”',['dev','tudo']],
+  ['Vi a promoção de um colega nas redes e pensei: “Estou ficando para trás em tudo.”',['comp','tudo','catas']],
+  ['Meu filho tirou nota baixa: “A culpa é minha, eu não acompanhei o suficiente.”',['pers','dev']],
+  ['Terminei o projeto no prazo, mas pensei: “Não fiz mais que a obrigação.”',['desq']],
+  ['Errei um detalhe no relatório: “Sou incompetente.”',['rot','filt']],
+  ['“Se não for o melhor trabalho da equipe, foi um fracasso.”',['tudo','comp']],
+ ]},
+ exp:{n:'Experimento',e:'🧪',c:'#b8f0c8',items:['Enviar um e-mail importante relendo só uma vez.','Entregar uma tarefa no “bom o suficiente” (uns 80%) e observar as consequências.','Definir um tempo máximo para uma tarefa (ex.: 30 minutos) e parar quando o tempo acabar.','Pedir ajuda ou delegar algo que você costuma fazer sozinho(a).','Dizer “não sei, vou verificar” numa conversa de trabalho ou de estudo.','Deixar algo da casa sem arrumar até o dia seguinte.','Mandar uma mensagem com um pequeno erro de digitação e não corrigir.','Fazer uma pausa de 15 minutos no meio de uma tarefa importante, sem trabalhar.','Dizer não a um pedido que você aceitaria só por medo de decepcionar.','Mostrar um rascunho para alguém antes de estar “pronto”.','Fazer algo só por prazer, sem meta e sem medir o desempenho.','Na sessão: escrever um parágrafo em 3 minutos e ler em voz alta sem revisar.']},
+ val:{n:'Valores e custos',e:'🧭',c:'#a8e6c6',items:['Trabalho ou estudos','Relacionamento amoroso','Família','Amizades','Saúde e corpo','Lazer e descanso','Criatividade e projetos pessoais','Cuidado com a casa','Maternidade ou paternidade','Crescimento pessoal']},
+ disp:{n:'Perspectiva e disposição',e:'📏',c:'#ffd39a',items:['Errar numa apresentação importante.','Receber uma crítica do chefe ou de um(a) professor(a).','Entregar algo com um erro.','Não saber responder a uma pergunta numa reunião.','Perder um prazo.','Alguém perceber que estou ansioso(a).','Não ser aprovado(a) numa prova ou seleção.','Decepcionar alguém importante para mim.','Ser visto(a) descansando enquanto ainda há coisas por fazer.']},
+ refl:{n:'Reflexão',e:'💬',c:'#ffc2d6',items:['Quando você aprendeu que errar não era permitido? Quem ensinou isso?','O que você teme que aconteça se baixar seus padrões em 10%?','O seu valor como pessoa depende do seu desempenho? De onde vem essa ideia?','Quais são os custos do perfeccionismo hoje: sono, saúde, relações, prazer?','O que o perfeccionismo te dá? Do que ele tenta te proteger?','Você adia tarefas importantes? O que acontece um pouco antes de adiar?','Como você trata os seus erros? E os erros de quem você ama?','Como você comemora as suas conquistas, se comemora?','Onde a ansiedade aparece no seu corpo quando sente que precisa ser perfeito(a)?','O que seria “bom o suficiente” numa área importante da sua vida?','Se a sua voz crítica fosse uma pessoa, quem seria? Como ela fala com você?','O que você faria diferente se não tivesse medo de errar?','Você consegue descansar sem culpa? O que a culpa diz quando você para?','Quem você seria sem as suas conquistas?','Que regras você segue que talvez já não te sirvam?','O que você diria ao seu eu mais jovem sobre errar?']},
+};
+const PFK=Object.keys(PF),PF_STEPS=12;
+const pfNew=()=>({used:{},cur:null,done:0,cname:'',dest:'',d:{},log:[]});
+const PFD=()=>({mode:'tcc',ev1:'',ev2:'',alt:'',b0:8,b1:5,story:'',f0:8,f1:4,tech:-1,friend:'',kind:'',m:[[],[]],rev:false,ph:0,pred:'',pb:7,anx0:6,when:'',real:'',anx1:4,learn:'',val:'',does:'',cost:5,step:'',s0:8,s1:5,s2:2,worst:'',best:'',likely:'',cope:'',will:5});
+const PF_TXT=['ev1','ev2','alt','story','friend','kind','pred','when','real','learn','val','does','step','worst','best','likely','cope'],PF_NUM=['b0','b1','f0','f1','pb','anx0','anx1','cost','s0','s1','s2','will'];
+function pfClean(c){
+  if(!c||typeof c!=='object')return pfNew();
+  const A=v=>Array.isArray(v)?v:[],str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+  const used={};for(const k of PFK)used[k]=A(c.used?.[k]).filter(Number.isInteger);
+  let cur=null;if(c.cur&&PF[c.cur.t]&&Number.isInteger(c.cur.i)&&PF[c.cur.t].items[c.cur.i]!=null)cur={t:c.cur.t,i:c.cur.i,id:str(c.cur.id,12),by:c.cur.by===1?1:0};
+  const d0=c.d&&typeof c.d==='object'?c.d:{},d=PFD();
+  for(const k of PF_TXT)d[k]=str(d0[k],300);
+  for(const k of PF_NUM)if(Number.isFinite(+d0[k]))d[k]=Math.max(0,Math.min(10,Math.round(+d0[k])));
+  d.mode=['tcc','act','auto'].includes(d0.mode)?d0.mode:'tcc';d.tech=Number.isInteger(d0.tech)&&PF_TECH[d0.tech]?d0.tech:-1;
+  d.m=[0,1].map(i=>A(A(d0.m)[i]).filter(k=>PF_DIST[k]));d.rev=!!d0.rev;d.ph=d0.ph===1?1:0;
+  return {used,cur,done:Math.max(0,Math.min(999,c.done|0)),cname:str(c.cname,24),dest:str(c.dest,60),d,log:A(c.log).filter(x=>x&&PF[x.t]&&typeof x.s==='string').slice(-30).map(x=>({t:x.t,s:x.s.slice(0,300)}))};
+}
+if(!S.pf)S.pf=pfNew();
+const pfCN=()=>S.pf.cname.trim()||'Crítico';
+const pfSet=(el,v)=>{if(el&&document.activeElement!==el&&el.value!==v)el.value=v};
+const pfSl=(k,l,v,w)=>`<label class="pf-sl${w?' wide':''}"><span>${l}</span><input type="range" min="0" max="10" data-pff="${k}" value="${v}"><output data-pfo="${k}">${v}</output></label>`;
+const pfIn=(k,l,ph,area)=>`<label class="pf-f"><span>${l}</span>${area?`<textarea data-pff="${k}" rows="2" maxlength="300" placeholder="${ph}"></textarea>`:`<input data-pff="${k}" maxlength="300" placeholder="${ph}">`}</label>`;
+let pfKey='',pfBuilt=false;
+function pfBuild(){
+  const X=S.pf,cu=X.cur,box=$('pfCard');
+  if(!cu){box.className='pf-card empty';box.innerHTML='<p>Escolha um monte e tire uma carta. Qualquer um dos dois pode tirar.</p>';return}
+  box.className='pf-card';const T=PF[cu.t],it=T.items[cu.i],d=X.d;
+  let h=`<div class="pf-h"><span class="tg" style="background:${T.c}">${T.e} ${T.n}</span><span class="who">${esc(S.players[cu.by].name)} tirou</span></div>`;
+  if(cu.t==='crit'){
+    h+=`<p class="q">${esc(pfCN())}: “${esc(it)}”</p><div class="pf-modes" role="tablist">${[['tcc','🧠 Examinar (TCC)'],['act','🍃 Desfusão (ACT)'],['auto','💛 Autocompaixão']].map(([k,l])=>`<button type="button" data-pfmode="${k}" aria-pressed="${d.mode===k}">${l}</button>`).join('')}</div>`;
+    if(d.mode==='tcc')h+=`<div class="pf-two">${pfIn('ev1','Evidências a favor','O que apoia esse pensamento?',1)}${pfIn('ev2','Evidências contra','O que não combina com ele?',1)}</div>${pfIn('alt','Pensamento alternativo, mais equilibrado','Um jeito mais justo de ver…',1)}<div class="pf-two">${pfSl('b0','Quanto acredito antes',d.b0)}${pfSl('b1','E agora',d.b1)}</div>`;
+    else if(d.mode==='act')h+=`<div class="pf-defu"><p>Estou tendo o pensamento de que <b>“${esc(it)}”</b>.</p><p>Percebo que estou tendo o pensamento de que <b>“${esc(it)}”</b>.</p></div><p class="hint">Escolham uma técnica e experimentem agora:</p><div class="pf-chips">${PF_TECH.map((t,i)=>`<button type="button" data-pftech="${i}" aria-pressed="${d.tech===i}">${t}</button>`).join('')}</div>${pfIn('story','Se esse pensamento fosse uma história antiga, que nome ela teria?','A história do…')}<div class="pf-two">${pfSl('f0','O quanto o pensamento me prende (antes)',d.f0)}${pfSl('f1','E depois da técnica',d.f1)}</div><p class="note">Na ACT, a ideia não é discutir com o pensamento nem fazê-lo sumir, e sim ganhar distância para escolher o que fazer.</p>`;
+    else h+=`${pfIn('friend','O que eu diria a alguém que eu amo, se essa pessoa pensasse isso?','Eu diria…',1)}${pfIn('kind','Uma frase gentil para eu dizer a mim mesmo(a) agora','Está tudo bem…',1)}<p class="note">Autocompaixão: reconhecer a dor, lembrar que errar é parte de ser humano e se tratar com a gentileza que daria a um amigo.</p>`;
+  }else if(cu.t==='dist'){
+    h+=`<p class="q pf-sm">${esc(it[0])}</p><p class="hint">Que distorções cognitivas aparecem aqui? Cada pessoa marca as suas; depois revelem.</p><div class="pf-traps">${Object.entries(PF_DIST).map(([k,[n,ds]])=>`<button type="button" class="pf-trap" data-pftrap="${k}"><span class="mk"></span><b>${n}</b>${ds}</button>`).join('')}</div>${d.rev?`<div class="pf-win">Sugestão: ${it[1].map(k=>PF_DIST[k][0]).join(', ')}. Se vocês viram outras, conversem sobre elas.</div>${pfIn('alt','Como reescrever esse pensamento de forma mais equilibrada?','Uma forma mais justa seria…',1)}`:`<button class="pri" type="button" data-pfact="rev">Revelar sugestões</button>`}`;
+  }else if(cu.t==='exp'){
+    h+=`<p class="q">${esc(it)}</p><div class="pf-steps">${['1. Planejar','2. Resultado'].map((t,i)=>`<span class="${d.ph===i?'on':''}">${t}</span>`).join('')}</div>`;
+    if(d.ph===0)h+=`${pfIn('pred','O que eu prevejo que vai acontecer?','Se eu fizer isso, vai…',1)}<div class="pf-two">${pfSl('pb','Quanto acredito nessa previsão',d.pb)}${pfSl('anx0','Ansiedade ao imaginar',d.anx0)}</div>${pfIn('when','Quando e onde vou fazer?','Ex.: quinta, no trabalho')}<button class="pri" type="button" data-pfact="ph1">Já fiz: registrar o resultado</button><p class="note">Pode ficar como tarefa para a semana: na próxima sessão, tirem a carta de novo ou anotem aqui.</p>`;
+    else h+=`<p class="hint">A previsão era: <i>${esc(d.pred)||'(não registrada)'}</i> (crença ${d.pb}/10, ansiedade ${d.anx0}/10)</p>${pfIn('real','O que aconteceu de verdade?','Na prática…',1)}${pfSl('anx1','Ansiedade durante/depois',d.anx1)}${pfIn('learn','O que eu aprendi com isso?','Aprendi que…',1)}`;
+  }else if(cu.t==='val'){
+    h+=`<p class="q">Área: ${esc(it)}</p><p class="note" style="margin-top:0">Muitas vezes o perfeccionismo guarda um valor (cuidado, competência, responsabilidade). A pergunta é: ele está te aproximando ou te afastando desse valor?</p>${pfIn('val','O que realmente importa para mim aqui? (valor)','Ex.: estar presente, aprender, cuidar…')}${pfIn('does','O que o perfeccionismo me faz fazer nesta área?','Ex.: reviso tudo três vezes, evito começar…',1)}${pfSl('cost','Quanto isso me custa hoje',d.cost)}${pfIn('step','Um passo pequeno e “bom o suficiente” em direção ao valor, esta semana','Ex.: entregar o relatório na quinta sem a terceira revisão')}`;
+  }else if(cu.t==='disp'){
+    h+=`<p class="q">“${esc(it)}”</p><p class="hint">📏 Perspectiva: que tamanho isso teria?</p>${pfSl('s0','Agora',d.s0)}${pfSl('s1','Daqui a 1 mês',d.s1)}${pfSl('s2','Daqui a 1 ano',d.s2)}<div class="pf-bars">${[['s0','Agora','#ef8a6b'],['s1','1 mês','#f2c14e'],['s2','1 ano','#5cc08a']].map(([k,l,c])=>`<div><i data-pfbar="${k}" style="background:${c}"></i>${l}</div>`).join('')}</div><div class="pf-three">${pfIn('worst','Pior cenário','O pior seria…')}${pfIn('best','Melhor cenário','O melhor seria…')}${pfIn('likely','Mais provável','Provavelmente…')}</div>${pfIn('cope','Se o pior acontecesse, como eu lidaria?','Eu poderia…')}${pfSl('will','🍃 Disposição: o quanto estou disposto(a) a sentir esse desconforto para fazer o que importa',d.will,1)}`;
+  }else h+=`<p class="q">${esc(it)}</p><p class="hint">Sem pressa. Explorem com curiosidade.</p>`;
+  h+=`<div class="pf-done"><button class="pri" type="button" data-pfact="ok">✔ Concluir carta</button><button type="button" data-pfact="skip">Trocar de carta</button></div>`;
+  box.innerHTML=h;
+}
+function renderPf(){
+  const X=S.pf,cu=X.cur,cn=pfCN();
+  if(!pfBuilt){pfBuilt=true;const pth=$('pfPath'),L=pth.getTotalLength();$('pfDots').innerHTML=Array.from({length:PF_STEPS+1},(_,i)=>{const p=pth.getPointAtLength(L*i/PF_STEPS);return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" data-pfdot="${i}"/>`}).join('')}
+  document.querySelectorAll('.pf-cn').forEach(e=>e.textContent=cn);pfSet($('pfName'),X.cname);pfSet($('pfDest'),X.dest);
+  $('pfFlagTxt').textContent=X.dest.trim()||'O que importa';
+  const pth=$('pfPath'),L=pth.getTotalLength(),k=Math.min(X.done,PF_STEPS),p=pth.getPointAtLength(L*k/PF_STEPS),q=pth.getPointAtLength(Math.max(0,L*k/PF_STEPS-34));
+  $('pfMe').setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);$('pfCrit').setAttribute('transform',`translate(${(q.x-14).toFixed(1)} ${(q.y+4).toFixed(1)})`);
+  document.querySelectorAll('[data-pfdot]').forEach(c=>c.classList.toggle('on',+c.dataset.pfdot<=k));
+  $('pfSay').textContent=cu&&cu.t==='crit'?'“'+PF.crit.items[cu.i]+'”':['E se não estiver bom o suficiente?','Confere de novo.','Você podia ter feito melhor.','Ainda não dá para descansar.'][X.done%4];
+  $('pfMsg').textContent=X.done>=PF_STEPS?`Chegamos! A voz “${cn}” veio junto o caminho todo, e mesmo assim deu para andar.`:X.done?`${X.done} passo${X.done>1?'s':''}. A voz “${cn}” continua falando, e você continua andando.`:`Você não precisa calar a voz “${cn}” para seguir na direção do que importa.`;
+  $('pfPiles').innerHTML=PFK.map(k=>{const T=PF[k],left=T.items.length-(X.used[k]||[]).length;return `<button type="button" class="pf-pile" data-pfpile="${k}" style="background:${T.c}"${cu?' disabled':''}><span class="e">${T.e}</span><b>${T.n}</b><small>${left||T.items.length} cartas</small></button>`}).join('');
+  const key=cu?cu.id+'|'+X.d.rev+'|'+X.d.ph+'|'+X.d.mode:'none';
+  if(key!==pfKey){pfKey=key;pfBuild()}
+  const d=X.d,box=$('pfCard');
+  box.querySelectorAll('[data-pff]').forEach(el=>pfSet(el,String(d[el.dataset.pff]??'')));
+  box.querySelectorAll('[data-pfo]').forEach(el=>el.textContent=d[el.dataset.pfo]);
+  box.querySelectorAll('[data-pfbar]').forEach(el=>el.style.height=(8+d[el.dataset.pfbar]*9)+'%');
+  box.querySelectorAll('[data-pftech]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.pftech===d.tech));
+  if(cu&&cu.t==='dist'){const it=PF.dist.items[cu.i],my=connected?me:0;box.querySelectorAll('[data-pftrap]').forEach(el=>{const k=el.dataset.pftrap;el.querySelector('.mk').innerHTML=[1,0].filter(p=>d.m[p].includes(k)&&(d.rev||!connected||p===me)).map(p=>`<i style="background:var(--p${p})" title="${esc(S.players[p].name)}"></i>`).join('');el.classList.toggle('hit',d.rev&&it[1].includes(k));el.setAttribute('aria-pressed',d.m[my].includes(k))})}
+  $('pfLog').innerHTML=X.log.length?`<h3>Registro da sessão</h3><ol>${X.log.map(x=>`<li>${PF[x.t].e} ${esc(x.s)}</li>`).join('')}</ol>`:'';
+}
+const pfV=$('v-perf');
+pfV.addEventListener('click',e=>{
+  const X=S.pf;let b;
+  if(b=e.target.closest('[data-pfpile]')){if(X.cur)return;const k=b.dataset.pfpile,n=PF[k].items.length;let used=X.used[k]||[];let free=[...Array(n).keys()].filter(i=>!used.includes(i));if(!free.length){used=[];free=[...Array(n).keys()]}const i=pick(free);X.used[k]=used.concat(i);X.cur={t:k,i,id:rid(),by:connected?me:0};X.d=PFD();sync();return}
+  if(b=e.target.closest('[data-pfmode]')){X.d.mode=b.dataset.pfmode;sync();return}
+  if(b=e.target.closest('[data-pftech]')){const i=+b.dataset.pftech;X.d.tech=X.d.tech===i?-1:i;sync();return}
+  if(b=e.target.closest('[data-pftrap]')){const k=b.dataset.pftrap,p=connected?me:0,m=X.d.m[p];X.d.m[p]=m.includes(k)?m.filter(x=>x!==k):m.concat(k);sync();return}
+  if(b=e.target.closest('[data-pfact]')){const a=b.dataset.pfact,cu=X.cur;if(!cu)return;
+    if(a==='rev')X.d.rev=true;else if(a==='ph1')X.d.ph=1;
+    else if(a==='skip'){X.cur=null;X.d=PFD()}
+    else if(a==='ok'){const it=PF[cu.t].items[cu.i],d=X.d;let s='';
+      if(cu.t==='crit')s=`“${it}”`+(d.alt?` → alternativa: “${d.alt}”`:'')+(d.story?` · história do ${d.story}`:'')+(d.kind?` · gentileza: “${d.kind}”`:'')+(d.alt?` (crença ${d.b0}→${d.b1})`:d.tech>=0?` (fusão ${d.f0}→${d.f1})`:'');
+      else if(cu.t==='dist')s=`Distorções: ${it[1].map(k=>PF_DIST[k][0]).join(', ')}`+(d.alt?` → “${d.alt}”`:'');
+      else if(cu.t==='exp')s=it+(d.ph?` Ansiedade ${d.anx0}→${d.anx1}.`+(d.learn?` Aprendi: ${d.learn}`:''):d.when?` Planejado: ${d.when}.`:'');
+      else if(cu.t==='val')s=`${it}: valor “${d.val||'…'}”, custo ${d.cost}/10`+(d.step?`, passo: ${d.step}`:'');
+      else if(cu.t==='disp')s=`“${it}” agora ${d.s0}, 1 mês ${d.s1}, 1 ano ${d.s2}; disposição ${d.will}/10`;
+      else s=it;
+      X.log.push({t:cu.t,s:s.slice(0,300)});X.log=X.log.slice(-30);X.done++;X.cur=null;X.d=PFD()}
+    sync();return}
+});
+pfV.addEventListener('input',e=>{const el=e.target,k=el.dataset.pff;if(k){S.pf.d[k]=el.type==='range'?+el.value:el.value.slice(0,300);sync()}else if(el.id==='pfName'){S.pf.cname=el.value.slice(0,24);sync()}else if(el.id==='pfDest'){S.pf.dest=el.value.slice(0,60);sync()}});
+
 // ---------- Baralho ----------
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const barCats=k=>k==='mix'?PK:[k];
@@ -678,7 +871,7 @@ function effects(){
   if(S.anchor&&S.anchor!==seen.anchor){seen.anchor=S.anchor;showAnchor()}
   if(S.bar.cur&&S.bar.cur.id!==seen.bar){seen.bar=S.bar.cur.id;barAnim=S.bar.cur.id}
 }
-function render(){selTabs();renderHexa();renderBar();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
+function render(){selTabs();renderHexa();renderBar();renderPf();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
 function sync(){effects();render();send()}
 
 // ---------- conexão (PeerJS, direta entre navegadores) ----------
@@ -700,6 +893,7 @@ function clean(s){
   s.custom=A(s.custom);s.leaves=A(s.leaves);s.mx=A(s.mx);s.marks=A(s.marks);
   if(!s.vals||typeof s.vals!=='object')s.vals={bin:{},aim:{}};s.vals.bin=s.vals.bin||{};s.vals.aim=s.vals.aim||{};
   if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;s.hturn=s.hturn===1?1:0;{const b=s.bar&&typeof s.bar==='object'?s.bar:{};s.bar={k:b.k==='mix'||P[b.k]?b.k:'',order:A(b.order).filter(x=>Array.isArray(x)&&P[x[0]]),cur:b.cur&&typeof b.cur==='object'&&P[b.cur.cat]&&typeof b.cur.text==='string'?b.cur:null,hist:A(b.hist).filter(x=>x&&P[x.cat]&&typeof x.text==='string').slice(-40)}}if(s.spin)s.spin.by=s.spin.by===1?1:0;
+  s.pf=pfClean(s.pf);
   return s;
 }
 let lastCode='',fresh=false,TERA=store.get('act-tera',false)===true;
