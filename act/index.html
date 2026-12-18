@@ -245,6 +245,62 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .cl-w button[aria-pressed=true]{background:#3fa9f5;color:#06233a}
 .cl-past li{transition:opacity 1s}.cl-past li.gone{opacity:.5}
 @media (prefers-reduced-motion:reduce){.cl-c,.cl-rain,#clNext.pulse{animation:none}.cl-cloud{transition:opacity 4s}.cl-cloud.gone{transform:none}}
+#v-conv [hidden],#v-barco [hidden]{display:none!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:640px){.two{grid-template-columns:1fr}}
+.cg-emo{display:flex;flex-wrap:wrap;gap:4px}.cg-emo button{font-size:22px;min-height:42px;width:44px;padding:0;background:var(--surf3)}.cg-emo button[aria-pressed=true]{background:#3fa9f5;box-shadow:inset 0 0 0 2px #1b2422}
+.cg-q{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}.cg-sum{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}
+.cg-room{position:relative;height:clamp(330px,46vw,420px);border-radius:22px;overflow:hidden;border:3px solid #1b2422;background:#f6e3c6}
+.cg-wall{position:absolute;inset:0 18% 28% 0;background:linear-gradient(#ffd9b0,#f6c99a);transition:filter 2s}
+.cg-light{position:absolute;top:8%;width:16px;height:24px;border-radius:50% 50% 45% 45%;background:#ffe066;box-shadow:0 0 18px 6px #ffe06699;animation:cgBlink 1.6s ease-in-out infinite alternate}
+.cg-light:nth-child(2n){background:#ff8fb1;box-shadow:0 0 18px 6px #ff8fb199;animation-delay:.5s}.cg-light:nth-child(3n){background:#7fd1ff;box-shadow:0 0 18px 6px #7fd1ff99;animation-delay:.9s}
+@keyframes cgBlink{to{opacity:.45}}
+.cg-notes{position:absolute;left:46%;top:30%;font-size:30px;animation:cgNote 3s ease-in-out infinite}.cg-notes.n2{left:16%;top:40%;animation-delay:1.4s}@keyframes cgNote{0%{opacity:0;transform:translateY(20px)}40%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.cg-floor{position:absolute;left:0;right:18%;bottom:0;height:28%;background:repeating-linear-gradient(90deg,#c48a5a 0 60px,#b97f50 60px 62px)}
+.cg-porch{position:absolute;right:0;top:0;bottom:0;width:18%;background:linear-gradient(#2e3a5a,#4b5876);border-left:6px solid #7a5230}
+.cg-door{position:absolute;right:18%;bottom:28%;width:62px;height:46%;margin-right:-34px;background:#8a5a34;border:3px solid #1b2422;border-radius:6px 6px 0 0;z-index:3;transform-origin:left center;transition:transform .6s}
+.cg-door i{position:absolute;right:8px;top:50%;width:8px;height:8px;border-radius:50%;background:#ffd23f}
+.cg-door .toc{position:absolute;right:-6px;top:-30px;font-weight:800;font-size:14px;color:#fff;background:#1b2422;border-radius:8px;padding:2px 6px;opacity:0;white-space:nowrap}
+.cg-room.ph1 .cg-door,.cg-room.ph2 .cg-door{animation:cgKnock 2.4s ease-in-out infinite}.cg-room.ph1 .cg-door .toc,.cg-room.ph2 .cg-door .toc{animation:cgToc 2.4s ease-in-out infinite}
+@keyframes cgKnock{0%,70%,100%{transform:none}75%,85%{transform:translateX(3px)}80%,90%{transform:translateX(-3px)}}@keyframes cgToc{0%,65%{opacity:0}75%,95%{opacity:1}100%{opacity:0}}
+.cg-room.ph3 .cg-door,.cg-room.ph4 .cg-door{transform:perspective(300px) rotateY(-55deg)}
+.cg-g,.cg-host,.cg-un{position:absolute;display:flex;flex-direction:column;align-items:center;z-index:4;transition:left 1.4s ease,bottom 1.4s ease,opacity 1.6s,filter 1.6s}
+.cg-g .e,.cg-host .e,.cg-un .e{font-size:clamp(34px,6vw,48px);line-height:1}
+.cg-g b,.cg-host b,.cg-un b{font-size:12px;background:#fff;border:2px solid #1b2422;border-radius:999px;padding:1px 8px;margin-top:2px;max-width:120px;text-align:center;line-height:1.2}
+.cg-g{animation:cgDance 1.1s ease-in-out infinite alternate}@keyframes cgDance{to{transform:translateY(-8px) rotate(3deg)}}
+.cg-g.left{opacity:0;filter:grayscale(1);left:-12%!important}
+.cg-host{left:48%;bottom:8%}.cg-host b{background:#f2c14e}
+.cg-room.ph2 .cg-host{left:calc(82% - 70px);bottom:28%}
+.cg-un{right:3%;bottom:30%;opacity:0}.cg-un b{background:#d6d0f5}
+.cg-un .say{font-style:normal;font-size:12px;font-weight:700;background:#fff;border:2px solid #1b2422;border-radius:12px;padding:3px 8px;margin-bottom:4px;max-width:140px;text-align:center}
+.cg-room.ph1 .cg-un,.cg-room.ph2 .cg-un{opacity:1}
+.cg-room.ph3 .cg-un,.cg-room.ph4 .cg-un{opacity:1;right:auto;left:62%;bottom:34%}
+.cg-room.ph0 .cg-un .say,.cg-room.ph3 .cg-un .say:empty{display:none}
+.cg-room.dim .cg-wall{filter:grayscale(.85) brightness(.8)}.cg-room.dim .cg-light,.cg-room.dim .cg-notes{opacity:0!important;animation:none}
+.cg-room.ph2 .cg-notes{opacity:.3}
+.cg-timer{position:absolute;left:10px;top:10px;font-weight:800;font-size:13px;background:#1b2422cc;color:#fff;border-radius:999px;padding:3px 10px;z-index:5}.cg-timer:empty{display:none}
+.mb-sea{position:relative;height:clamp(320px,44vw,420px);border-radius:22px;overflow:hidden;border:3px solid #1b2422;background:linear-gradient(#9fd6f5 0 52%,#3d8fc8 52%,#1f5f94)}
+.mb-sun{position:absolute;left:12%;top:8%;width:60px;height:60px;border-radius:50%;background:#ffd23f;box-shadow:0 0 40px 12px #ffe58a88}
+.mb-island{position:absolute;right:2%;top:30%;width:26%;transition:transform 1.5s,opacity 1.5s}.mb-island svg{width:100%;display:block}
+.mb-sea.away .mb-island{transform:scale(.8) translateX(8%);opacity:.8}
+.mb-flag{text-align:center;margin-bottom:-6px}.mb-flag span{display:inline-block;background:#fff;border:2px solid #1b2422;border-radius:10px;padding:2px 8px;font-weight:800;font-size:13px;max-width:100%}
+.mb-boat{position:absolute;bottom:18%;width:clamp(150px,24vw,220px);transition:left 1.6s ease-in-out;z-index:3;translate:0 0}
+.mb-hull{width:100%;display:block;animation:mbBob 2.6s ease-in-out infinite;transition:transform .8s}@keyframes mbBob{50%{transform:translateY(5px) rotate(-1.5deg)}}
+.mb-sea.away .mb-hull{transform:scaleX(-1)}.mb-sea.away .mb-hull{animation:none}
+.mb-boat.rock .mb-hull{animation:mbRock .45s ease-in-out 4}@keyframes mbRock{25%{transform:rotate(9deg)}75%{transform:rotate(-9deg)}}
+.mb-boat.bump{animation:mbSplash 1.6s}@keyframes mbSplash{20%{translate:0 -6px}}
+#mbMons{position:absolute;left:0;right:0;bottom:62%;display:flex;justify-content:center;flex-wrap:wrap-reverse;gap:0 2px;z-index:4;pointer-events:none}
+.mb-m{display:flex;flex-direction:column;align-items:center;transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .8s;transform:translateY(46px) scale(.35);opacity:.65;margin:0 -6px}
+.mb-m .e{font-size:clamp(30px,5vw,44px);line-height:1}.mb-m b{font-size:11px;background:#fff;border:2px solid #1b2422;border-radius:999px;padding:0 6px;white-space:nowrap}
+.mb-m .say{font-style:normal;font-size:11.5px;font-weight:800;background:#fff;border:2px solid #e2453c;color:#b3261e;border-radius:10px;padding:2px 6px;margin-bottom:2px;max-width:120px;text-align:center;opacity:0;transition:opacity .4s}
+.mb-m b{opacity:0}
+.mb-sea.deck .mb-m{transform:none;opacity:1;animation:mbShout .5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*.13s)}.mb-sea.deck .mb-m .say,.mb-sea.deck .mb-m b{opacity:1}
+@keyframes mbShout{to{transform:translateY(-4px) scale(1.04)}}
+.mb-waves{position:absolute;left:0;right:0;bottom:0;height:24%;background:repeating-radial-gradient(circle at 20px -6px,transparent 0 16px,#ffffff33 17px 19px,transparent 20px 40px);background-size:40px 30px;animation:mbWave 3s linear infinite;z-index:5;pointer-events:none}@keyframes mbWave{to{background-position:40px 0}}
+.mb-sea.arrived .mb-island{transform:scale(1.05)}
+.mb-dist{display:grid;gap:4px;font-weight:700;font-size:14px}.mb-dist .bar{height:12px;background:var(--surf3);border-radius:999px;overflow:hidden}.mb-dist i{display:block;height:100%;background:linear-gradient(90deg,#7fd1ff,#5cc08a);transition:width 1.4s}
+.mb-ch{font-size:16px;min-height:48px;border-radius:999px;background:var(--surf3);border:2px solid var(--line)}.mb-ch:hover:not(:disabled){background:#e3f3ff;color:#1b2422}
+@media (max-width:600px){.cg-g b,.cg-host b,.cg-un b{font-size:10.5px;max-width:80px}.cg-un .say{font-size:10.5px;max-width:90px}.mb-island{width:32%}#mbMons{gap:0}.mb-m{margin:0 -3px;position:relative}.mb-m .e{font-size:26px}.mb-m b{font-size:9px;padding:0 4px;max-width:58px;overflow:hidden;text-overflow:ellipsis}.mb-m .say{position:absolute;bottom:calc(100% + 2px);left:50%;translate:-50% 0;width:max-content;font-size:10.5px;max-width:110px;z-index:2}.mb-sea.deck .mb-m .say{opacity:0}.mb-sea.deck .mb-m.talk{z-index:3}.mb-sea.deck .mb-m.talk .say{opacity:1}#mbMons{bottom:66%}.mb-flag span{font-size:9.5px;padding:1px 5px;line-height:1.2}.mb-island{top:36%}}
+@media (prefers-reduced-motion:reduce){.cg-g,.cg-light,.cg-notes,.cg-door,.cg-door .toc,.mb-hull,.mb-m,.mb-waves{animation:none!important}}
 .ccard{border-radius:24px;overflow:hidden;background:var(--surf3);box-shadow:0 10px 30px #0000001a;margin-top:18px}
 .chead{padding:16px 20px;color:#1b2422}
 .chead h3{font-size:24px}.chead p{margin:2px 0 0;font-size:15px;font-weight:600}
@@ -343,6 +399,8 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button role="tab" data-v="val" aria-selected="false">Valores</button>
   <button role="tab" data-v="folhas" aria-selected="false">Folhas no rio</button>
   <button role="tab" data-v="nuvens" aria-selected="false">Nuvens no céu</button>
+  <button role="tab" data-v="conv" aria-selected="false">Convidados indesejados</button>
+  <button role="tab" data-v="barco" aria-selected="false">Monstros no barco</button>
   <button role="tab" data-v="mx" aria-selected="false">Matriz ACT</button>
   <button role="tab" data-v="corpo" aria-selected="false">No corpo</button>
   <button role="tab" data-v="video" aria-selected="false">Vídeos</button>
@@ -640,6 +698,95 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     </div>
   </section>
 
+  <section id="v-conv" class="view">
+    <div>
+      <h2 class="sec">Convidados indesejados</h2>
+      <p class="lead">Imagine que você vai dar uma festa na sua casa, com as pessoas e as coisas que mais importam para você. No meio da festa, alguém que você não convidou bate à porta…</p>
+    </div>
+    <ol class="cl-steps" id="cgSteps"><li><button type="button" data-cgph="0">1 · A festa</button></li><li><button type="button" data-cgph="1">2 · Alguém bate</button></li><li><button type="button" data-cgph="2">3 · Segurar a porta</button></li><li><button type="button" data-cgph="3">4 · Deixar entrar</button></li><li><button type="button" data-cgph="4">5 · Conversar</button></li></ol>
+    <div class="cg-room ph0" id="cgRoom">
+      <div class="cg-wall"><span class="cg-light" style="left:8%"></span><span class="cg-light" style="left:24%"></span><span class="cg-light" style="left:40%"></span><span class="cg-light" style="left:56%"></span><span class="cg-light" style="left:70%"></span><span class="cg-notes">🎵</span><span class="cg-notes n2">🎶</span></div>
+      <div class="cg-floor"></div>
+      <div class="cg-porch"></div>
+      <div class="cg-door" id="cgDoor"><i></i><span class="toc">toc toc!</span></div>
+      <div id="cgGuests"></div>
+      <div class="cg-host"><span class="e">🧍</span><b>Você</b></div>
+      <div class="cg-un"><i class="say" id="cgUnSay"></i><span class="e" id="cgUnE"></span><b id="cgUnN"></b></div>
+      <div class="cg-timer" id="cgTimer"></div>
+    </div>
+    <p class="cl-tip" id="cgTip" aria-live="polite"></p>
+    <div class="row" style="justify-content:center"><button class="pri" id="cgNext" type="button"></button><button id="cgReset" type="button">↺ Recomeçar</button></div>
+    <div class="card cg-p" data-p="0">
+      <label for="cgValTxt"><b>Quem ou o que está na sua festa? (o que importa para você)</b></label>
+      <div class="row" style="margin-top:8px"><input id="cgValTxt" maxlength="40" placeholder="Ex.: minha filha" style="flex:1;min-width:200px"><button class="pri" id="cgValAdd" type="button">Convidar</button></div>
+      <div class="aa-owns" id="cgVals"></div><div class="sp-exs" id="cgValEx"></div>
+    </div>
+    <div class="card cg-p" data-p="1" hidden>
+      <b>Quem é o convidado indesejado?</b><div class="sp-exs" id="cgUnEx"></div>
+      <div class="two" style="margin-top:8px"><label class="aa-f"><span>Nome</span><input data-cgf="n" maxlength="30" placeholder="Ex.: Ansiedade"></label><label class="aa-f"><span>O que ele diz?</span><input data-cgf="says" maxlength="120" placeholder="Ex.: você não vai dar conta"></label></div>
+      <p class="note" style="margin:8px 0 4px">Rosto:</p><div class="cg-emo" id="cgEmo"></div>
+      <label class="aa-f"><span>Como ele é? O que você sente no corpo quando ele chega?</span><textarea data-cgf="feel" rows="2" maxlength="200" placeholder="Um aperto no peito, coração acelerado…"></textarea></label>
+      <p class="note">Para conversar: quando esse convidado costuma aparecer? O que você tem vontade de fazer quando ele chega?</p>
+    </div>
+    <div class="card cg-p" data-p="2" hidden>
+      <b>O que eu perco enquanto fico vigiando a porta?</b>
+      <div class="row" style="margin-top:8px"><input id="cgMissTxt" maxlength="80" placeholder="Ex.: brincar com meus filhos" style="flex:1;min-width:200px"><button class="pri" id="cgMissAdd" type="button">Anotar</button></div>
+      <ul class="past" id="cgMiss" style="margin-top:8px"></ul><div class="sp-exs" id="cgMissEx"></div>
+      <p class="note">Para conversar: na sua vida, o que seria “segurar a porta”? (evitar lugares, distrair-se o tempo todo, controlar tudo…) Isso fez <span class="cg-nm"></span> ir embora?</p>
+    </div>
+    <div class="card cg-p" data-p="3" hidden>
+      <label class="pf-sl wide"><span>O quanto estou disposto(a) a deixar <b class="cg-nm"></b> estar na festa, mesmo sem gostar</span><input type="range" min="0" max="10" data-cgf="will"><output id="cgWillO"></output></label>
+      <label class="aa-f"><span>O que eu faria na festa, mesmo com esse convidado aqui?</span><textarea data-cgf="act" rows="2" maxlength="200" placeholder="Eu iria conversar com…"></textarea></label>
+      <p class="note">Aceitar não é gostar nem concordar. É parar de gastar a festa inteira na porta.</p>
+    </div>
+    <div class="card cg-p" data-p="4" hidden>
+      <h3>O que construímos</h3><ul class="cg-sum" id="cgSum"></ul>
+      <h3 style="margin-top:14px">Para conversar</h3>
+      <ul class="cg-q"><li>Quem são os seus convidados indesejados mais frequentes?</li><li>Quanto tempo da sua vida você já passou “segurando a porta”?</li><li>O que mudou na festa quando o convidado entrou?</li><li>Dá para ele estar aqui e você fazer o que importa?</li><li>O que você quer fazer nesta semana, mesmo que ele apareça?</li></ul>
+    </div>
+  </section>
+
+  <section id="v-barco" class="view">
+    <div>
+      <h2 class="sec">Monstros no barco</h2>
+      <p class="lead">Imagine que você está no leme de um barco, navegando em direção a um lugar que importa muito para você. No porão, viajam alguns monstros. Eles são assustadores e fazem muito barulho…</p>
+    </div>
+    <ol class="cl-steps" id="mbSteps"><li><button type="button" data-mbph="0">1 · Destino</button></li><li><button type="button" data-mbph="1">2 · Os monstros</button></li><li><button type="button" data-mbph="2">3 · Navegar</button></li><li><button type="button" data-mbph="3">4 · Conversar</button></li></ol>
+    <div class="mb-sea" id="mbSea">
+      <div class="mb-sun"></div>
+      <div class="mb-island"><div class="mb-flag"><span id="mbFlag"></span></div><svg viewBox="0 0 200 70" aria-hidden="true"><ellipse cx="100" cy="62" rx="96" ry="22" fill="#e9cf8f"/><path d="M70 50 Q74 20 86 8" stroke="#7a5230" stroke-width="5" fill="none"/><path d="M86 8 q-22 -4 -34 8 M86 8 q18 -10 34 0 M86 8 q-10 10 -22 22 M86 8 q14 6 22 22" stroke="#3f9e5a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M110 48 q30 -30 60 0" fill="#5cc08a"/></svg></div>
+      <div class="mb-boat" id="mbBoat">
+        <div id="mbMons"></div>
+        <svg class="mb-hull" viewBox="0 0 160 110" aria-hidden="true"><path d="M80 6 V72" stroke="#5a3b22" stroke-width="5"/><path d="M84 10 L136 62 H84Z" fill="#fffaf0" stroke="#1b2422" stroke-width="2.5"/><path d="M76 16 L34 62 H76Z" fill="#ffd9a8" stroke="#1b2422" stroke-width="2.5"/><path d="M8 70 H152 L134 100 H26Z" fill="#b5683d" stroke="#1b2422" stroke-width="3"/><path d="M14 80 H146" stroke="#8a4a2a" stroke-width="3"/><circle cx="54" cy="88" r="5" fill="#3a2a1a"/><circle cx="80" cy="88" r="5" fill="#3a2a1a"/><circle cx="106" cy="88" r="5" fill="#3a2a1a"/><text x="140" y="34" font-size="22">🧑‍✈️</text></svg>
+      </div>
+      <div class="mb-waves"></div>
+    </div>
+    <div class="mb-dist"><span id="mbDistL"></span><div class="bar"><i id="mbDist"></i></div></div>
+    <p class="cl-tip" id="mbTip" aria-live="polite"></p>
+    <div class="row mb-p" data-p="2" hidden style="justify-content:center" id="mbChoices"></div>
+    <p class="note mb-p" data-p="2" hidden id="mbLog" style="text-align:center"></p>
+    <div class="row" style="justify-content:center"><button class="pri" id="mbNext" type="button"></button><button id="mbReset" type="button">↺ Recomeçar</button></div>
+    <div class="card mb-p" data-p="0">
+      <label for="mbDestTxt"><b>Para onde o seu barco está indo? (um valor, algo que importa)</b></label>
+      <input id="mbDestTxt" maxlength="60" placeholder="Ex.: ser presente com a minha família" style="margin-top:8px;width:100%">
+      <div class="sp-exs" id="mbDestEx"></div>
+    </div>
+    <div class="card mb-p" data-p="1" hidden>
+      <b>Quem viaja no porão?</b> <span class="note">(pensamentos, emoções, lembranças, sensações)</span>
+      <div class="sp-exs" id="mbMonEx"></div>
+      <div class="two" style="margin-top:8px"><label class="aa-f"><span>Nome do monstro</span><input id="mbMonN" maxlength="30" placeholder="Ex.: Medo de errar"></label><label class="aa-f"><span>O que ele grita?</span><input id="mbMonS" maxlength="80" placeholder="Ex.: Você vai fracassar!"></label></div>
+      <div class="row" style="margin-top:8px"><div class="cg-emo" id="mbEmo"></div><button class="pri" id="mbMonAdd" type="button">Colocar no porão</button></div>
+      <ul class="past" id="mbMonList" style="margin-top:10px"></ul>
+    </div>
+    <div class="card mb-p" data-p="2" hidden>
+      <p class="note" style="margin:0">Para conversar a cada escolha: o que aconteceu com os monstros? E com o barco? Algum monstro conseguiu de fato pegar o leme?</p>
+    </div>
+    <div class="card mb-p" data-p="3" hidden>
+      <h3>Para conversar</h3>
+      <ul class="cg-q"><li>Que monstros aparecem quando você vai em direção ao que importa?</li><li>Que acordos você já fez com eles para que ficassem quietos? Para onde esses acordos levaram o seu barco?</li><li>Brigar com eles funcionou? Quem ficou no leme enquanto você brigava?</li><li>O que os monstros conseguem fazer de verdade, além de assustar?</li><li>Que pequeno trecho você quer navegar nesta semana, levando os monstros junto?</li></ul>
+    </div>
+  </section>
+
   <section id="v-mx" class="view">
     <div>
       <h2 class="sec">Matriz ACT</h2>
@@ -865,7 +1012,7 @@ const VIDS=[
 const VT={pres:'Presente',acei:'Aceitação',desf:'Desfusão',self:'Self',val:'Valores',acao:'Ação'};
 
 // ---------- estado ----------
-let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,sp:null,cl:null,br:{id:'',n:5,r:'4-6'},bar:{k:'',order:[],cur:null,hist:[]}};
+let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,sp:null,cl:null,cg:null,mb:null,br:{id:'',n:5,r:'4-6'},bar:{k:'',order:[],cur:null,hist:[]}};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('act-name',''),view='hexa',first=true;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
 const nm=i=>esc(S.players[i]?.name||'');
@@ -1562,6 +1709,137 @@ $('clAdd').onclick=clAdd;$('clTxt').addEventListener('keydown',e=>{if(e.key==='E
 $('clNext').onclick=()=>{const C=S.cl;C.ph=Math.min(2,C.ph+1);C.obs=C.ph===2?rid():'';sync();$('clSky').scrollIntoView({behavior:'smooth',block:'center'})};
 $('clReset').onclick=()=>{if(S.cl.items.length&&!confirm('Recomeçar o exercício com o céu limpo?'))return;S.cl=clClean(null);sync()};
 
+// ---------- Convidados indesejados ----------
+const CG_VAL=['Família','Amigos','Trabalho que eu gosto','Saúde','Lazer','Aprender coisas novas','Meu relacionamento','Criatividade'];
+const CG_UN=[['😰','Ansiedade'],['😔','Tristeza'],['😠','Raiva'],['🫣','Vergonha'],['😨','Medo'],['🗣️','Autocrítica'],['😩','Cansaço']];
+const CG_EMO=['😰','😔','😠','🫣','😨','🗣️','😩','🥴','😒','👺'];
+const CG_MISS=['Conversar com quem eu amo','Dançar e me divertir','Estar presente','Descansar','Fazer o que eu tinha planejado','Conhecer pessoas novas'];
+const CG_FACES=['😄','🥳','😊','🤗','😎','🙂','😁','🤩'];
+const CG_TIP=['Esta é a sua festa. Quem e o que você quer que esteja aqui? Escrevam abaixo: cada um vira um convidado.','Toc, toc… Chegou alguém que você não convidou. Quem é? Como é? O que diz?','Você decide não deixar entrar e fica segurando a porta. Enquanto isso, o que está acontecendo com a sua festa?','E se você deixasse entrar? Você não precisa gostar nem concordar. O convidado fica num canto, e você volta para a festa.','Vamos conversar sobre o que apareceu.'];
+const cgNew=()=>({ph:0,val:[],un:{n:'',e:'😰',feel:'',says:''},miss:[],will:5,act:''});
+function cgClean(c){const d=cgNew();if(!c||typeof c!=='object')return d;const A=v=>Array.isArray(v)?v:[],str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+  return {ph:[0,1,2,3,4].includes(c.ph)?c.ph:0,val:A(c.val).filter(x=>typeof x==='string'&&x.trim()).slice(0,8).map(x=>x.slice(0,40)),
+    un:{n:str(c.un?.n,30),e:CG_EMO.includes(c.un?.e)?c.un.e:'😰',feel:str(c.un?.feel,200),says:str(c.un?.says,120)},
+    miss:A(c.miss).filter(x=>typeof x==='string'&&x.trim()).slice(0,8).map(x=>x.slice(0,80)),will:Number.isFinite(+c.will)?Math.max(0,Math.min(10,Math.round(+c.will))):5,act:str(c.act,200)}}
+if(!S.cg)S.cg=cgNew();
+let cgBuilt=false,cgT0=0,cgPh=-1,cgTimer=0;
+const cgName=()=>S.cg.un.n.trim()||'Convidado indesejado';
+function cgBuild(){cgBuilt=true;
+  $('cgValEx').innerHTML=CG_VAL.map(t=>`<button type="button" class="sp-ex" data-cgval="${esc(t)}">${esc(t)}</button>`).join('');
+  $('cgUnEx').innerHTML=CG_UN.map(([e,n])=>`<button type="button" class="sp-ex" data-cgun="${n}" data-e="${e}">${e} ${n}</button>`).join('');
+  $('cgEmo').innerHTML=CG_EMO.map(e=>`<button type="button" data-cge="${e}">${e}</button>`).join('');
+  $('cgMissEx').innerHTML=CG_MISS.map(t=>`<button type="button" class="sp-ex" data-cgmiss="${esc(t)}">${esc(t)}</button>`).join('');
+}
+function cgTick(){const C=S.cg;if(C.ph!==2)return;const el=(performance.now()-cgT0)/1000,n=C.val.length;
+  document.querySelectorAll('#cgGuests .cg-g').forEach((g,i)=>g.classList.toggle('left',el>4+i*(18/Math.max(1,n))));
+  const allGone=el>4+18;$('cgRoom').classList.toggle('dim',el>3);
+  $('cgTimer').textContent=`⏱️ Tempo segurando a porta: ${Math.floor(el/60)}:${String(Math.floor(el%60)).padStart(2,'0')}`;
+  $('cgTip').textContent=allGone&&n?'A porta ficou fechada… mas a festa acabou para você. O convidado indesejado continua lá fora, batendo.':CG_TIP[2]}
+function renderCg(){
+  if(!cgBuilt)cgBuild();
+  const C=S.cg,ther=me!==1,room=$('cgRoom');
+  if(C.ph!==cgPh){cgPh=C.ph;cgT0=performance.now()}
+  document.querySelectorAll('[data-cgph]').forEach(b=>{const i=+b.dataset.cgph;b.setAttribute('aria-current',i===C.ph?'step':'false');b.classList.toggle('done',i<C.ph)});
+  $('cgSteps').hidden=!ther;$('cgNext').hidden=!ther||C.ph===4;$('cgReset').hidden=!ther;
+  $('cgNext').textContent=['Próximo: alguém bate à porta →','Próximo →','Próximo →','Próximo: conversar →',''][C.ph];
+  document.querySelectorAll('#v-conv .cg-p').forEach(d=>d.hidden=+d.dataset.p!==C.ph);
+  room.className='cg-room ph'+C.ph;
+  const gs=$('cgGuests'),key=C.val.join('|');
+  if(gs._k!==key){gs._k=key;gs.innerHTML=C.val.map((v,i)=>`<div class="cg-g" style="left:${6+(i%4)*15+(i>3?7:0)}%;bottom:${i>3?6:20}%;animation-delay:${(i*.37).toFixed(2)}s"><span class="e">${CG_FACES[i%CG_FACES.length]}</span><b>${esc(v)}</b></div>`).join('')}
+  if(C.ph!==2)document.querySelectorAll('#cgGuests .cg-g').forEach(g=>g.classList.remove('left'));
+  if(C.ph!==2)room.classList.remove('dim');
+  $('cgUnE').textContent=C.un.e;$('cgUnN').textContent=cgName();$('cgUnSay').textContent=C.ph===3||C.ph===4?(C.un.says||'…'):(C.un.says||'Me deixa entrar!');
+  $('cgTimer').textContent='';
+  $('cgVals').innerHTML=C.val.map((v,i)=>`<span class="aa-own">${esc(v)} <button type="button" data-cgdel="${i}" aria-label="Remover">✕</button></span>`).join('');
+  document.querySelectorAll('[data-cgval]').forEach(b=>b.setAttribute('aria-pressed',C.val.includes(b.dataset.cgval)));
+  document.querySelectorAll('[data-cgun]').forEach(b=>b.setAttribute('aria-pressed',C.un.n===b.dataset.cgun));
+  document.querySelectorAll('[data-cge]').forEach(b=>b.setAttribute('aria-pressed',C.un.e===b.dataset.cge));
+  document.querySelectorAll('[data-cgmiss]').forEach(b=>b.setAttribute('aria-pressed',C.miss.includes(b.dataset.cgmiss)));
+  $('cgMiss').innerHTML=C.miss.map((v,i)=>`<li>${esc(v)} <button type="button" data-cgmdel="${i}" aria-label="Remover">✕</button></li>`).join('');
+  document.querySelectorAll('#v-conv [data-cgf]').forEach(el=>{const k=el.dataset.cgf,v=k in C.un?C.un[k]:C[k];aaSet(el,String(v))});
+  $('cgWillO').textContent=C.will;
+  document.querySelectorAll('.cg-nm').forEach(e=>e.textContent=cgName());
+  $('cgSum').innerHTML=`<li><b>Na minha festa:</b> ${C.val.map(esc).join(', ')||'…'}</li><li><b>O convidado indesejado:</b> ${C.un.e} ${esc(cgName())}${C.un.feel?` · ${esc(C.un.feel)}`:''}${C.un.says?` · diz: “${esc(C.un.says)}”`:''}</li>${C.miss.length?`<li><b>O que eu perco vigiando a porta:</b> ${C.miss.map(esc).join(', ')}</li>`:''}<li><b>Disposição para deixar entrar:</b> ${C.will}/10</li>${C.act?`<li><b>O que eu faria na festa, mesmo com o convidado aqui:</b> ${esc(C.act)}</li>`:''}`;
+  $('cgTip').textContent=C.ph===0&&C.val.length?`${C.val.length} convidado${C.val.length>1?'s':''} na sua festa. Quem mais?`:CG_TIP[C.ph];
+  clearInterval(cgTimer);if(C.ph===2){cgTick();cgTimer=setInterval(cgTick,500)}
+}
+const cgV=$('v-conv');
+cgV.addEventListener('click',e=>{const C=S.cg;let b;
+  if(b=e.target.closest('[data-cgph]')){C.ph=+b.dataset.cgph;sync();return}
+  if(b=e.target.closest('[data-cgval]')){const v=b.dataset.cgval;C.val=C.val.includes(v)?C.val.filter(x=>x!==v):C.val.concat(v).slice(0,8);sync();return}
+  if(b=e.target.closest('[data-cgdel]')){C.val.splice(+b.dataset.cgdel,1);sync();return}
+  if(b=e.target.closest('[data-cgun]')){C.un.n=b.dataset.cgun;C.un.e=b.dataset.e;sync();return}
+  if(b=e.target.closest('[data-cge]')){C.un.e=b.dataset.cge;sync();return}
+  if(b=e.target.closest('[data-cgmiss]')){const v=b.dataset.cgmiss;C.miss=C.miss.includes(v)?C.miss.filter(x=>x!==v):C.miss.concat(v).slice(0,8);sync();return}
+  if(b=e.target.closest('[data-cgmdel]')){C.miss.splice(+b.dataset.cgmdel,1);sync();return}
+});
+cgV.addEventListener('input',e=>{const el=e.target,k=el.dataset.cgf;if(!k)return;const C=S.cg;if(k in C.un)C.un[k]=el.value.slice(0,k==='n'?30:200);else if(k==='will')C.will=+el.value;else C[k]=el.value.slice(0,200);sync()});
+const cgAddVal=()=>{const t=$('cgValTxt').value.trim();if(!t)return;if(!S.cg.val.includes(t))S.cg.val=S.cg.val.concat(t.slice(0,40)).slice(0,8);$('cgValTxt').value='';sync()};
+$('cgValAdd').onclick=cgAddVal;$('cgValTxt').addEventListener('keydown',e=>{if(e.key==='Enter')cgAddVal()});
+const cgAddMiss=()=>{const t=$('cgMissTxt').value.trim();if(!t)return;S.cg.miss=S.cg.miss.concat(t.slice(0,80)).slice(0,8);$('cgMissTxt').value='';sync()};
+$('cgMissAdd').onclick=cgAddMiss;$('cgMissTxt').addEventListener('keydown',e=>{if(e.key==='Enter')cgAddMiss()});
+$('cgNext').onclick=()=>{S.cg.ph=Math.min(4,S.cg.ph+1);sync();$('cgRoom').scrollIntoView({behavior:'smooth',block:'center'})};
+$('cgReset').onclick=()=>{if(!confirm('Recomeçar o exercício do zero?'))return;S.cg=cgNew();sync()};
+
+// ---------- Monstros no barco ----------
+const MB_DEST=['Ser presente com a minha família','Cuidar da minha saúde','Crescer no trabalho','Ter amizades próximas','Viver com mais leveza','Fazer o que eu gosto'];
+const MB_MON=[['👹','Medo de errar','Você vai fracassar!'],['👻','Ansiedade','Volta, é perigoso!'],['🐙','Autocrítica','Você não é capaz.'],['👺','Vergonha','Todo mundo vai rir de você.'],['🐲','Lembrança difícil','Lembra da última vez?'],['👾','Preocupação','E se der tudo errado?']];
+const MB_EMO=['👹','👻','🐙','👺','🐲','👾','🦑','🧟'];
+const MB_TIP=['Você é capitã(o) de um barco. Para onde você quer navegar? Que lugar importa de verdade para você?','No porão do barco viajam alguns monstros: pensamentos, emoções, lembranças. Quem são eles? O que eles dizem?','Agora é com você no leme. O que você faz?','Vamos conversar sobre a viagem.'];
+const MB_ACT={to:['🧭 Seguir para o destino','Os monstros sobem ao convés, gritam e ameaçam… Mas repare: algum deles consegue tirar o leme da sua mão?'],away:['🤝 Fazer o que os monstros mandam','Os monstros voltam para o porão e ficam quietos… e o barco se afasta do que importa.'],fight:['⚔️ Brigar com os monstros','Enquanto você briga, ninguém está no leme. O barco fica parado, rodando, e os monstros continuam a bordo.']};
+const mbNew=()=>({ph:0,dest:'',mons:[],pos:0,last:'',act:null,log:[]});
+function mbClean(c){const d=mbNew();if(!c||typeof c!=='object')return d;const A=v=>Array.isArray(v)?v:[],str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+  return {ph:[0,1,2,3].includes(c.ph)?c.ph:0,dest:str(c.dest,60),mons:A(c.mons).filter(m=>m&&typeof m.n==='string'&&m.n.trim()).slice(0,6).map(m=>({id:str(m.id,12)||rid(),n:m.n.slice(0,30),e:MB_EMO.includes(m.e)?m.e:'👹',says:str(m.says,80)})),
+    pos:Number.isFinite(+c.pos)?Math.max(0,Math.min(100,Math.round(+c.pos))):0,last:['to','away','fight'].includes(c.last)?c.last:'',act:c.act&&MB_ACT[c.act.k]?{k:c.act.k,id:str(c.act.id,12)}:null,log:A(c.log).filter(k=>MB_ACT[k]).slice(-30)}}
+if(!S.mb)S.mb=mbNew();
+let _mbI=-1,mbBuilt=false,mbSeen='',mbNewE='👹';
+function mbBuild(){mbBuilt=true;
+  $('mbDestEx').innerHTML=MB_DEST.map(t=>`<button type="button" class="sp-ex" data-mbdest="${esc(t)}">${esc(t)}</button>`).join('');
+  $('mbMonEx').innerHTML=MB_MON.map(([e,n,s])=>`<button type="button" class="sp-ex" data-mbmon="${esc(n)}" data-e="${e}" data-s="${esc(s)}">${e} ${esc(n)}</button>`).join('');
+  $('mbEmo').innerHTML=MB_EMO.map(e=>`<button type="button" data-mbe="${e}">${e}</button>`).join('');
+  $('mbChoices').innerHTML=Object.entries(MB_ACT).map(([k,[l]])=>`<button type="button" class="mb-ch" data-mbact="${k}">${l}</button>`).join('');
+}
+function renderMb(){
+  if(!mbBuilt)mbBuild();
+  const M=S.mb,ther=me!==1,sea=$('mbSea');
+  document.querySelectorAll('[data-mbph]').forEach(b=>{const i=+b.dataset.mbph;b.setAttribute('aria-current',i===M.ph?'step':'false');b.classList.toggle('done',i<M.ph)});
+  $('mbSteps').hidden=!ther;$('mbNext').hidden=!ther||M.ph===3;$('mbReset').hidden=!ther;
+  $('mbNext').textContent=['Próximo: quem está no porão →','Próximo: navegar →','Próximo: conversar →',''][M.ph];
+  document.querySelectorAll('#v-barco .mb-p').forEach(d=>d.hidden=+d.dataset.p!==M.ph);
+  $('mbFlag').textContent=M.dest.trim()||'O que importa';
+  const deck=M.ph>=2&&M.last&&M.last!=='away';
+  sea.classList.toggle('deck',!!deck);sea.classList.toggle('away',M.last==='away'&&M.ph>=2);sea.classList.toggle('arrived',M.pos>=100);
+  $('mbBoat').style.left=(3+M.pos*.62)+'%';
+  if(!window._mbTalk){window._mbTalk=setInterval(()=>{const l=document.querySelectorAll('#mbMons .mb-m');if(!l.length)return;_mbI=(_mbI+1)%l.length;l.forEach((m,i)=>m.classList.toggle('talk',i===_mbI))},2200)}
+  const ms=$('mbMons'),key=M.mons.map(m=>m.id+m.e+m.n+m.says).join('|');
+  if(ms._k!==key){ms._k=key;ms.innerHTML=M.mons.map((m,i)=>`<div class="mb-m" style="--i:${i}"><i class="say">${esc(m.says||'Grrr!')}</i><span class="e">${m.e}</span><b>${esc(m.n)}</b></div>`).join('')}
+  $('mbDist').style.width=M.pos+'%';$('mbDistL').textContent=M.pos>=100?`Você chegou: ${M.dest.trim()||'o que importa'} 🏝️`:`Caminho até “${M.dest.trim()||'o que importa'}”: ${M.pos}%`;
+  if(M.act&&M.act.id!==mbSeen){const f=mbSeen==='';mbSeen=M.act.id;if(!f){const b=$('mbBoat');b.classList.remove('rock','bump');void b.offsetWidth;b.classList.add(M.act.k==='fight'?'rock':'bump');setTimeout(()=>b.classList.remove('rock','bump'),1800)}}
+  $('mbTip').textContent=M.ph===2&&M.last?(M.pos>=100?`Você chegou, com os monstros a bordo. Eles gritaram o caminho todo… e mesmo assim o leme ficou com você.`:MB_ACT[M.last][1]):M.ph===2&&!M.mons.length?'Primeiro, coloquem alguns monstros no porão.':MB_TIP[M.ph];
+  $('mbMonList').innerHTML=M.mons.map((m,i)=>`<li>${m.e} <b>${esc(m.n)}</b>${m.says?` · “${esc(m.says)}”`:''} <button type="button" data-mbdel="${i}" aria-label="Remover">✕</button></li>`).join('')||'<li class="note">O porão está vazio.</li>';
+  document.querySelectorAll('[data-mbe]').forEach(b=>b.setAttribute('aria-pressed',mbNewE===b.dataset.mbe));
+  document.querySelectorAll('[data-mbdest]').forEach(b=>b.setAttribute('aria-pressed',M.dest===b.dataset.mbdest));
+  document.querySelectorAll('[data-mbmon]').forEach(b=>b.setAttribute('aria-pressed',M.mons.some(m=>m.n===b.dataset.mbmon)));
+  aaSet($('mbDestTxt'),M.dest);
+  const cnt=k=>M.log.filter(x=>x===k).length;
+  $('mbLog').innerHTML=M.log.length?`<b>Na viagem:</b> seguiu para o destino ${cnt('to')}×, fez o que os monstros mandaram ${cnt('away')}×, brigou com eles ${cnt('fight')}×.`:'';
+  $('mbChoices').querySelectorAll('button').forEach(b=>b.disabled=!M.mons.length||M.pos>=100&&b.dataset.mbact==='to');
+}
+const mbV=$('v-barco');
+mbV.addEventListener('click',e=>{const M=S.mb;let b;
+  if(b=e.target.closest('[data-mbph]')){M.ph=+b.dataset.mbph;sync();return}
+  if(b=e.target.closest('[data-mbdest]')){M.dest=b.dataset.mbdest;sync();return}
+  if(b=e.target.closest('[data-mbmon]')){const n=b.dataset.mbmon;if(M.mons.some(m=>m.n===n))M.mons=M.mons.filter(m=>m.n!==n);else if(M.mons.length<6)M.mons.push({id:rid(),n,e:b.dataset.e,says:b.dataset.s});sync();return}
+  if(b=e.target.closest('[data-mbe]')){mbNewE=b.dataset.mbe;renderMb();return}
+  if(b=e.target.closest('[data-mbdel]')){M.mons.splice(+b.dataset.mbdel,1);sync();return}
+  if(b=e.target.closest('[data-mbact]')){const k=b.dataset.mbact;M.pos=Math.max(0,Math.min(100,M.pos+(k==='to'?14:k==='away'?-14:0)));M.last=k;M.act={k,id:rid()};M.log=M.log.concat(k).slice(-30);sync();return}
+});
+$('mbDestTxt').addEventListener('input',e=>{S.mb.dest=e.target.value.slice(0,60);sync()});
+const mbAdd=()=>{const n=$('mbMonN').value.trim();if(!n||S.mb.mons.length>=6)return;S.mb.mons.push({id:rid(),n:n.slice(0,30),e:mbNewE,says:$('mbMonS').value.trim().slice(0,80)});$('mbMonN').value='';$('mbMonS').value='';sync()};
+$('mbMonAdd').onclick=mbAdd;$('mbMonS').addEventListener('keydown',e=>{if(e.key==='Enter')mbAdd()});
+$('mbNext').onclick=()=>{S.mb.ph=Math.min(3,S.mb.ph+1);sync();$('mbSea').scrollIntoView({behavior:'smooth',block:'center'})};
+$('mbReset').onclick=()=>{if(!confirm('Recomeçar a viagem do zero?'))return;S.mb=mbNew();sync()};
+
 // ---------- Baralho ----------
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const barCats=k=>k==='mix'?PK:[k];
@@ -1601,7 +1879,7 @@ function effects(){
   if(S.anchor&&S.anchor!==seen.anchor){seen.anchor=S.anchor;showAnchor()}
   if(S.bar.cur&&S.bar.cur.id!==seen.bar){seen.bar=S.bar.cur.id;barAnim=S.bar.cur.id}
 }
-function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderSp();renderBr();renderCl();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
+function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderSp();renderBr();renderCl();renderCg();renderMb();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
 function sync(){effects();render();send()}
 
 // ---------- conexão (PeerJS, direta entre navegadores) ----------
@@ -1623,7 +1901,7 @@ function clean(s){
   s.custom=A(s.custom);s.leaves=A(s.leaves);s.mx=A(s.mx);s.marks=A(s.marks);
   if(!s.vals||typeof s.vals!=='object')s.vals={bin:{},aim:{}};s.vals.bin=s.vals.bin||{};s.vals.aim=s.vals.aim||{};
   if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;s.hturn=s.hturn===1?1:0;{const b=s.bar&&typeof s.bar==='object'?s.bar:{};s.bar={k:b.k==='mix'||P[b.k]?b.k:'',order:A(b.order).filter(x=>Array.isArray(x)&&P[x[0]]),cur:b.cur&&typeof b.cur==='object'&&P[b.cur.cat]&&typeof b.cur.text==='string'?b.cur:null,hist:A(b.hist).filter(x=>x&&P[x.cat]&&typeof x.text==='string').slice(-40)}}if(s.spin)s.spin.by=s.spin.by===1?1:0;
-  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);s.sp=spClean(s.sp);s.cl=clClean(s.cl);s.br=brClean(s.br);
+  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);s.sp=spClean(s.sp);s.cl=clClean(s.cl);s.cg=cgClean(s.cg);s.mb=mbClean(s.mb);s.br=brClean(s.br);
   return s;
 }
 let lastCode='',fresh=false,TERA=store.get('act-tera',false)===true;
