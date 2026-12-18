@@ -123,6 +123,46 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .pf-steps{display:flex;gap:6px;margin:4px 0 8px}.pf-steps span{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--surf2)}.pf-steps span.on{background:#f2c14e;color:#2a2000}
 .pf-done{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 #pfLog h3{font-size:19px}#pfLog ol{margin:6px 0 0;padding-left:22px;display:grid;gap:4px;font-size:15px}#pfLog li{background:var(--surf2);border-radius:10px;padding:6px 10px}
+#v-alta{gap:18px}#v-alta [hidden]{display:none!important}
+.aa-map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:relative}
+.aa-map::before{content:"";position:absolute;left:10%;right:10%;top:28px;border-top:3px dashed var(--line)}
+.aa-map button{position:relative;width:100%;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px;color:var(--ink)}
+.aa-map .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:var(--surf2);border:4px solid var(--surf);box-shadow:0 0 0 2px var(--line)}
+.aa-map [aria-current=step] .ic{background:#f2c14e;box-shadow:0 0 0 3px #1b2422}.aa-map .done .ic{background:#cfeedd;box-shadow:0 0 0 2px #5cc08a}
+.aa-map .lb{font-size:13px;font-weight:700;text-align:center;line-height:1.15}
+@media (max-width:600px){.aa-map .ic{width:44px;height:44px;font-size:20px}.aa-map::before{top:22px}.aa-map .lb{font-size:11px}}
+.aa-step{display:none}.aa-step.on{display:block}
+#v-alta .card h3{font-size:20px}
+.aa-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:720px){.aa-two{grid-template-columns:1fr}}
+.aa-f{display:flex;flex-direction:column;gap:6px;font-weight:800;margin-top:4px}
+.aa-sl{display:grid;grid-template-columns:minmax(0,9em) 1fr 40px;gap:10px;align-items:center;margin:10px 0;font-weight:700}
+.aa-sl input{padding:0;border:0;background:none;accent-color:#5cc08a}.aa-sl output{font-size:20px;font-weight:800;text-align:center;background:var(--surf3);border-radius:10px}
+.aa-tip{margin:0 0 10px;font-weight:700}
+.aa-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.aa-tool{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--surf3);border:2px solid var(--line);border-radius:16px;padding:12px;font-weight:500}
+.aa-tool .e{font-size:26px}.aa-tool b{font-size:16px}.aa-tool .t{font-size:13px;color:var(--soft);line-height:1.35}
+.aa-tool[aria-pressed=true]{border-color:#1b2422;background:#eaf6ef;color:#1b2422;box-shadow:inset 0 0 0 1px #1b2422}.aa-tool[aria-pressed=true] .t{color:#3c4a46}
+.aa-owns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.aa-own{background:var(--surf3);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700;display:inline-flex;gap:6px;align-items:center}.aa-own button{min-height:22px;width:22px;padding:0;border-radius:50%;font-size:11px}
+.aa-vals-pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.aa-vals-pick button{border-radius:999px;font-size:14px;background:var(--surf3)}.aa-vals-pick button[aria-pressed=true]{background:#5cc08a;color:#10251b}
+.aa-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.aa-chip{display:inline-flex;gap:6px;align-items:center;background:var(--surf3);border:2px solid var(--line);border-radius:14px;font-weight:600;font-size:15px}.aa-chip[aria-pressed=true]{background:#fde7c7;color:#2a2000;border-color:#1b2422}
+.aa-nav{justify-content:space-between}
+.aa-paper{max-width:860px;margin:0 auto;background:#fff;color:#1b2422;border-radius:14px;padding:clamp(18px,4vw,44px);box-shadow:0 12px 30px #0002;border-top:10px solid #5cc08a}
+.aa-paper .note{color:#5c6763}
+.aa-cover{text-align:center;padding-bottom:6px;border-bottom:2px solid #e8e1d4}.aa-cover h2{font-size:clamp(26px,4vw,36px);margin:6px 0 10px}.aa-cover p{font-size:17px;max-width:600px;margin:6px auto}.aa-logo{font-size:40px;color:#5cc08a;line-height:1}.aa-meta{color:#5c6763}
+.aa-blk{padding:8px 0}.aa-blk h3{font-size:21px;margin:12px 0 8px}.aa-blk p{margin:6px 0;font-size:16px}
+.aa-list{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}.aa-list li{display:flex;gap:10px;align-items:flex-start;background:#f6f3ee;border-radius:10px;padding:8px 12px;font-size:15.5px}.aa-list .e{flex:none;width:26px;text-align:center;font-size:19px}
+.aa-wb{display:grid;grid-template-columns:13em 1fr 48px;gap:10px;align-items:center;margin:6px 0;font-size:15px}.aa-wb div{height:14px;background:#eee;border-radius:999px;overflow:hidden}.aa-wb i{display:block;height:100%}
+@media (max-width:560px){.aa-wb{grid-template-columns:1fr 48px}.aa-wb div{grid-column:1/-1;order:3}}
+.aa-vals span{display:inline-block;background:#cfeedd;border-radius:999px;padding:3px 12px;margin:0 6px 6px 0;font-weight:700}
+.aa-msg{background:#f6f3ee;border-left:4px solid #5cc08a;border-radius:8px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.aa-sigs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}@media (max-width:640px){.aa-sigs{grid-template-columns:1fr}}
+.aa-sig{display:flex;flex-direction:column;gap:6px}.aa-sig .nm{border-top:2px solid #1b2422;text-align:center;font-weight:800;padding-top:4px}.aa-sig .clr{align-self:flex-end;min-height:34px;font-size:13px;background:#eee;color:#1b2422}
+.aa-pad{position:relative;height:140px;border:2px solid #1b2422;border-radius:12px;overflow:hidden;background:#fff}
+.aa-pad canvas,.aa-pad img{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.aa-pad .ph{position:absolute;inset:0;display:grid;place-items:center;color:#1b242266;font-weight:700;pointer-events:none;text-align:center;padding:8px}
+.aa-dsigs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px}.aa-dsl{height:80px;display:flex;align-items:flex-end;justify-content:center}.aa-dsl img{max-height:80px;max-width:100%}.aa-dsig .nm{border-top:2px solid #1b2422;text-align:center;font-weight:800;padding-top:4px}
+.aa-pdfwrap{position:fixed;left:-10000px;top:0;width:760px}.aa-pdfwrap .aa-paper{box-shadow:none;border-radius:0;border-top:0;padding:6px 20px}
+@media print{body,main{background:#fff!important}body *{visibility:hidden!important}#aaPaper,#aaPaper *{visibility:visible!important}#aaPaper{position:absolute;left:0;top:0;width:100%;box-shadow:none}.aa-sig .clr,.aa-pad .ph{display:none!important}}
 .ccard{border-radius:24px;overflow:hidden;background:var(--surf3);box-shadow:0 10px 30px #0000001a;margin-top:18px}
 .chead{padding:16px 20px;color:#1b2422}
 .chead h3{font-size:24px}.chead p{margin:2px 0 0;font-size:15px;font-weight:600}
@@ -223,6 +263,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button role="tab" data-v="mx" aria-selected="false">Matriz ACT</button>
   <button role="tab" data-v="corpo" aria-selected="false">No corpo</button>
   <button role="tab" data-v="video" aria-selected="false">Vídeos</button>
+  <button role="tab" data-v="alta" aria-selected="false">Alta</button>
   <button role="tab" data-v="cartas" aria-selected="false">Cartas</button>
 </nav>
 <section id="lockBox" class="lockbox" aria-live="polite"><div class="lockin">
@@ -288,6 +329,55 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
       <div><div class="pf-piles" id="pfPiles"></div><div class="pf-card" id="pfCard"></div></div>
     </div>
     <div id="pfLog"></div>
+  </section>
+  <section id="v-alta" class="view">
+    <div><h2 class="sec">Alta terapêutica</h2>
+    <p class="lead">Um encerramento construído a dois: olhar para o percurso, reunir o repertório aprendido, reafirmar valores e compromissos e montar um plano de prevenção de recaída. No final, vocês assinam o documento e podem baixar em PDF.</p></div>
+    <ol class="aa-map" id="aaMap"></ol>
+    <div class="aa-step" data-st="0">
+      <div class="aa-two">
+        <div class="card"><h3>Bem-estar geral</h3>
+          <label class="aa-sl"><span>Quando cheguei</span><input type="range" min="0" max="10" data-aaf="w0"><output data-aao="w0"></output></label>
+          <label class="aa-sl"><span>Hoje</span><input type="range" min="0" max="10" data-aaf="w1"><output data-aao="w1"></output></label></div>
+        <div class="card"><label class="aa-f"><span>O que me trouxe à terapia</span><textarea data-aaf="motivo" rows="3" maxlength="200" placeholder="Quando cheguei, eu…"></textarea></label></div>
+      </div>
+      <div class="aa-two" style="margin-top:14px">
+        <div class="card"><label class="aa-f"><span>O que mudou</span><textarea data-aaf="mudou" rows="3" maxlength="200" placeholder="Hoje eu percebo que…"></textarea></label></div>
+        <div class="card"><label class="aa-f"><span>Do que eu me orgulho neste percurso</span><textarea data-aaf="orgulho" rows="3" maxlength="200" placeholder="Me orgulho de…"></textarea></label></div>
+      </div>
+    </div>
+    <div class="aa-step" data-st="1">
+      <p class="aa-tip">Selecione as ferramentas que fazem parte do seu repertório e que você quer levar.</p>
+      <div class="aa-tools" id="aaTools"></div>
+      <div class="card" style="margin-top:14px"><h3>Outra ferramenta minha</h3><div class="row" style="margin-top:8px"><input id="aaNewTxt" maxlength="120" placeholder="Ex.: Caminhar 20 minutos quando a ansiedade aumenta" style="flex:1;min-width:220px"><button class="pri" id="aaNewAdd" type="button">Adicionar</button></div><div class="aa-owns" id="aaOwn"></div></div>
+    </div>
+    <div class="aa-step" data-st="2">
+      <div class="card"><h3>Meus valores principais <small class="note" id="aaValN"></small></h3><p class="note">Escolha até 5 valores que querem guiar as suas escolhas daqui para frente.</p><div class="aa-vals-pick" id="aaVals"></div></div>
+      <div class="card" style="margin-top:14px"><h3>Ações comprometidas para os próximos meses</h3>
+        <input data-aaf="a0" maxlength="200" placeholder="1. Ex.: Manter a caminhada três vezes por semana" style="margin-top:8px"><input data-aaf="a1" maxlength="200" placeholder="2." style="margin-top:8px"><input data-aaf="a2" maxlength="200" placeholder="3." style="margin-top:8px"></div>
+    </div>
+    <div class="aa-step" data-st="3">
+      <div class="card"><h3>Sinais de alerta</h3><p class="note">O que costuma aparecer quando as dificuldades começam a voltar?</p><div class="aa-chips" id="aaWarn"></div></div>
+      <div class="aa-two" style="margin-top:14px">
+        <div class="card"><label class="aa-f"><span>Situações de maior risco</span><textarea data-aaf="risco" rows="3" maxlength="500" placeholder="Ex.: fim de semestre, avaliações de desempenho, mudanças…"></textarea></label></div>
+        <div class="card"><label class="aa-f"><span>O que eu faço quando os sinais aparecem</span><div class="aa-owns" id="aaMyTools"></div><textarea data-aaf="faz" rows="3" maxlength="200" placeholder="Primeiro… depois…" style="margin-top:8px"></textarea></label></div>
+      </div>
+      <div class="aa-two" style="margin-top:14px">
+        <div class="card"><h3>Rede de apoio</h3><input data-aaf="p0" maxlength="80" placeholder="Pessoa ou serviço 1" style="margin-top:8px"><input data-aaf="p1" maxlength="80" placeholder="2" style="margin-top:6px"><input data-aaf="p2" maxlength="80" placeholder="3" style="margin-top:6px"></div>
+        <div class="card"><label class="aa-f"><span>Quando buscar ajuda</span><textarea data-aaf="help" rows="3" maxlength="500"></textarea></label><label class="aa-f"><span>Sessão de acompanhamento</span><input data-aaf="follow" maxlength="200" placeholder="Ex.: em 3 meses (março)"></label></div>
+      </div>
+      <div class="aa-two" style="margin-top:14px">
+        <div class="card"><label class="aa-f"><span>💌 Palavras da psicoterapeuta</span><textarea data-aaf="msgT" rows="3" maxlength="500"></textarea></label></div>
+        <div class="card"><label class="aa-f"><span>💌 Palavras do(a) paciente</span><textarea data-aaf="msgP" rows="3" maxlength="500"></textarea></label></div>
+      </div>
+    </div>
+    <div class="aa-step" data-st="4">
+      <div class="aa-paper" id="aaPaper"><div id="aaDoc"></div>
+        <div class="aa-sigs"><div class="aa-sig" data-asp="1"></div><div class="aa-sig" data-asp="0"></div></div></div>
+      <div class="row aa-noprint" style="justify-content:center;margin-top:14px"><button class="pri" id="aaPdf" type="button">📄 Baixar PDF</button><button id="aaPrint" type="button">🖨️ Imprimir</button></div>
+      <p class="note aa-noprint" style="text-align:center">O PDF é gerado neste aparelho. Nada fica salvo no site: baixe antes de fechar a página.</p>
+    </div>
+    <div class="row aa-nav aa-noprint"><button id="aaPrev" type="button">← Voltar</button><button class="pri" id="aaNext" type="button">Próximo →</button></div>
   </section>
   <section id="v-val" class="view">
     <div>
@@ -547,7 +637,7 @@ const VIDS=[
 const VT={pres:'Presente',acei:'Aceitação',desf:'Desfusão',self:'Self',val:'Valores',acao:'Ação'};
 
 // ---------- estado ----------
-let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,bar:{k:'',order:[],cur:null,hist:[]}};
+let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,bar:{k:'',order:[],cur:null,hist:[]}};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('act-name',''),view='hexa',first=true;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
 const nm=i=>esc(S.players[i]?.name||'');
@@ -832,6 +922,136 @@ pfV.addEventListener('click',e=>{
 });
 pfV.addEventListener('input',e=>{const el=e.target,k=el.dataset.pff;if(k){S.pf.d[k]=el.type==='range'?+el.value:el.value.slice(0,300);sync()}else if(el.id==='pfName'){S.pf.cname=el.value.slice(0,24);sync()}else if(el.id==='pfDest'){S.pf.dest=el.value.slice(0,60);sync()}});
 
+// ---------- Alta terapêutica (adultos) ----------
+const AA_TOOLS=[
+ ['ancora','⚓','Ancorar','Notar o que sinto, pressionar os pés no chão e voltar ao ambiente.'],
+ ['pres','🌿','Atenção ao presente','Voltar ao aqui e agora com curiosidade, sem julgar.'],
+ ['desf','🍃','Desfusão','“Estou tendo o pensamento de que…”: ver pensamentos como pensamentos.'],
+ ['folhas','🍂','Folhas no rio','Deixar os pensamentos passarem, sem segurar nem empurrar.'],
+ ['acei','🫶','Abrir espaço','Permitir emoções e sensações difíceis em vez de lutar contra elas.'],
+ ['obs','👁️','Eu observador','Lembrar que sou maior do que qualquer pensamento ou emoção.'],
+ ['val','🧭','Valores como bússola','Escolher pelo que importa, não pelo que alivia na hora.'],
+ ['acao','👣','Pequenos passos','Ações concretas e possíveis na direção dos valores.'],
+ ['matriz','✳️','Matriz ACT','Distinguir movimentos de aproximação e de afastamento.'],
+ ['reestr','🧠','Reestruturação cognitiva','Examinar evidências e buscar pensamentos mais equilibrados.'],
+ ['dist','🔍','Identificar distorções','Reconhecer tudo ou nada, catastrofização, leitura mental…'],
+ ['exper','🧪','Experimentos comportamentais','Testar previsões na prática, em vez de evitar.'],
+ ['autoc','💛','Autocompaixão','Tratar a mim com a gentileza que ofereço a quem amo.'],
+ ['bom','⭐','Bom o suficiente','Padrões flexíveis: feito com cuidado, sem exigir perfeição.'],
+ ['limites','✋','Limites e assertividade','Dizer não e pedir o que preciso com clareza e respeito.'],
+ ['cuidado','🌙','Rotina de autocuidado','Sono, alimentação, movimento, pausas e lazer.'],
+ ['apoio','🤝','Rede de apoio','Buscar pessoas de confiança em vez de me isolar.'],
+];
+const AA_WARN=[['sono','😴','Sono alterado'],['evita','🙈','Voltar a evitar situações'],['rumina','🌀','Ruminação ou preocupação constante'],['irrit','😠','Irritabilidade'],['isola','🚪','Isolamento'],['critico','🗣️','Autocrítica muito intensa'],['procr','⏳','Procrastinação por medo de errar'],['corpo','💓','Sintomas físicos de ansiedade'],['interesse','🌫️','Perda de interesse ou prazer'],['excesso','💼','Trabalhar em excesso, sem pausas'],['escape','📱','Aumento de álcool, telas ou outros escapes'],['controle','🔒','Necessidade de controlar tudo']];
+const AA_STEPS=[['🗺️','Percurso'],['🧰','Repertório'],['🧭','Valores e compromissos'],['🚦','Prevenção de recaída'],['📜','Documento']];
+const AA_F=['motivo','mudou','orgulho','a0','a1','a2','risco','faz','p0','p1','p2','help','follow','msgT','msgP'];
+const AA_HELP='Se os sinais de alerta durarem mais de duas semanas, se intensificarem ou começarem a prejudicar o trabalho, o sono ou as relações, entro em contato para uma sessão de acompanhamento.';
+const aaNew=()=>({step:0,w0:3,w1:7,f:Object.assign(Object.fromEntries(AA_F.map(k=>[k,''])),{help:AA_HELP}),tools:[],own:[],vals:[],warn:[],sig:[null,null],date:new Date().toLocaleDateString('pt-BR')});
+function aaClean(c){
+  const d=aaNew();if(!c||typeof c!=='object')return d;
+  const A=v=>Array.isArray(v)?v:[],str=(v,n)=>typeof v==='string'?v.slice(0,n):'',num=(v,x)=>Number.isFinite(+v)?Math.max(0,Math.min(10,Math.round(+v))):x;
+  const T=new Set(AA_TOOLS.map(x=>x[0])),W=new Set(AA_WARN.map(x=>x[0]));
+  const okSig=u=>typeof u==='string'&&u.length<400000&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u)?u:null;
+  const f={};for(const k of AA_F)f[k]=str(c.f?.[k],['help','msgT','msgP','risco'].includes(k)?500:200);
+  return {step:Math.max(0,Math.min(4,c.step|0)),w0:num(c.w0,3),w1:num(c.w1,7),f,tools:A(c.tools).filter(x=>T.has(x)),own:A(c.own).filter(x=>x&&typeof x.t==='string').slice(0,12).map(x=>({id:str(x.id,12),t:x.t.slice(0,120)})),vals:A(c.vals).filter(x=>VALS.includes(x)).slice(0,5),warn:A(c.warn).filter(x=>W.has(x)),sig:[0,1].map(i=>okSig(A(c.sig)[i])),date:str(c.date,12)||d.date};
+}
+if(!S.aa)S.aa=aaNew();
+let aaBuilt=false;
+const aaMine=p=>!connected||p===me;
+const aaSet=(el,v)=>{if(el&&document.activeElement!==el&&el.value!==v)el.value=v};
+function aaBuild(){
+  aaBuilt=true;
+  $('aaMap').innerHTML=AA_STEPS.map(([e,l],i)=>`<li><button type="button" data-aago="${i}"><span class="ic">${e}</span><span class="lb">${l}</span></button></li>`).join('');
+  $('aaTools').innerHTML=AA_TOOLS.map(([id,e,n,ds])=>`<button type="button" class="aa-tool" data-aatool="${id}"><span class="e">${e}</span><b>${n}</b><span class="t">${ds}</span></button>`).join('');
+  $('aaVals').innerHTML=VALS.map(v=>`<button type="button" data-aaval="${esc(v)}">${esc(v)}</button>`).join('');
+  $('aaWarn').innerHTML=AA_WARN.map(([id,e,t])=>`<button type="button" class="aa-chip" data-aawarn="${id}"><span>${e}</span>${t}</button>`).join('');
+  [1,0].forEach(p=>{const box=document.querySelector(`.aa-sig[data-asp="${p}"]`);
+    box.innerHTML=`<div class="aa-pad"><canvas width="600" height="200"></canvas><img alt="" hidden><span class="ph"></span></div><div class="nm"></div><button type="button" class="clr">Apagar</button>`;
+    const cv=box.querySelector('canvas'),x=cv.getContext('2d');let dn=false,lp=null;
+    const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+    cv.addEventListener('pointerdown',e=>{if(!aaMine(p))return;dn=true;lp=pt(e);cv.setPointerCapture(e.pointerId);Object.assign(x,{lineWidth:4,lineCap:'round',lineJoin:'round',strokeStyle:'#1b2422',fillStyle:'#1b2422'});x.beginPath();x.arc(lp[0],lp[1],2,0,7);x.fill();box.querySelector('.ph').hidden=true;e.preventDefault()});
+    cv.addEventListener('pointermove',e=>{if(!dn)return;const q=pt(e);x.beginPath();x.moveTo(lp[0],lp[1]);x.lineTo(q[0],q[1]);x.stroke();lp=q;e.preventDefault()});
+    const up=()=>{if(!dn)return;dn=false;S.aa.sig[p]=cv.toDataURL('image/png');cv._has=S.aa.sig[p];sync()};
+    cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    box.querySelector('.clr').onclick=()=>{if(!aaMine(p))return;x.clearRect(0,0,cv.width,cv.height);S.aa.sig[p]=null;sync()};
+    box._cv=cv;box._x=x});
+}
+function aaDocHTML(forPdf){
+  const A=S.aa,f=A.f,pn=esc(S.players[1].name),tn=esc(S.players[0].name);
+  const li=a=>`<ul class="aa-list">${a.map(([e,t])=>`<li><span class="e">${e}</span><span>${t}</span></li>`).join('')}</ul>`;
+  const tools=AA_TOOLS.filter(t=>A.tools.includes(t[0])).map(t=>[t[1],`<b>${t[2]}:</b> ${t[3]}`]).concat(A.own.map(o=>['✦',esc(o.t)]));
+  const acts=[f.a0,f.a1,f.a2].filter(Boolean).map(a=>['👣',esc(a)]);
+  const warn=AA_WARN.filter(w=>A.warn.includes(w[0])).map(w=>w[1]+' '+w[2]);
+  const ppl=[f.p0,f.p1,f.p2].filter(Boolean).map(esc);
+  const blk=(h,c)=>`<div class="aa-blk"><h3>${h}</h3>${c}</div>`;
+  const bar=(l,v,c)=>`<div class="aa-wb"><span>${l}</span><div><i style="width:${v*10}%;background:${c}"></i></div><b>${v}/10</b></div>`;
+  const sig=p=>{const s=A.sig[p];return `<div class="aa-dsig"><div class="aa-dsl">${s?`<img src="${s}" alt="Assinatura">`:''}</div><div class="nm">${esc(S.players[p].name)}</div></div>`};
+  return `<div class="aa-blk aa-cover"><div class="aa-logo">✳</div><h2>Plano de alta terapêutica</h2><p>Este documento registra o percurso de <b>${pn}</b> na psicoterapia, o repertório construído e os compromissos para seguir cuidando de si.</p><p class="aa-meta">Psicoterapeuta: <b>${tn}</b> · ${esc(A.date)}</p></div>`+
+   blk('🗺️ Percurso',`${bar('Bem-estar quando cheguei',A.w0,'#ef8a6b')}${bar('Bem-estar hoje',A.w1,'#5cc08a')}${li([['🚪','<b>O que me trouxe à terapia:</b> '+(esc(f.motivo)||'…')],['🌱','<b>O que mudou:</b> '+(esc(f.mudou)||'…')],['🏆','<b>Do que me orgulho:</b> '+(esc(f.orgulho)||'…')]])}`)+
+   blk('🧰 Repertório que levo comigo',tools.length?li(tools):'<p class="note">Selecionem na etapa 2.</p>')+
+   blk('🧭 Valores e compromissos',`${A.vals.length?`<p class="aa-vals">${A.vals.map(v=>`<span>${esc(v)}</span>`).join('')}</p>`:''}${acts.length?li(acts):''}`)+
+   blk('🚦 Plano de prevenção de recaída',`${warn.length?`<p><b>Sinais de alerta:</b> ${warn.join(' · ')}</p>`:''}${f.risco?`<p><b>Situações de maior risco:</b> ${esc(f.risco)}</p>`:''}${f.faz?`<p><b>O que eu faço:</b> ${esc(f.faz)}</p>`:''}${ppl.length?`<p><b>Rede de apoio:</b> ${ppl.join(', ')}</p>`:''}<p><b>Quando buscar ajuda:</b> ${esc(f.help)}</p>${f.follow?`<p><b>Sessão de acompanhamento:</b> ${esc(f.follow)}</p>`:''}`)+
+   ((f.msgT||f.msgP)?blk('💌 Palavras finais',`${f.msgT?`<div class="aa-msg"><b>De ${tn}:</b><br>${esc(f.msgT)}</div>`:''}${f.msgP?`<div class="aa-msg"><b>De ${pn}:</b><br>${esc(f.msgP)}</div>`:''}`):'')+
+   (forPdf?`<div class="aa-blk"><div class="aa-dsigs">${sig(1)}${sig(0)}</div></div>`:'');
+}
+function renderAa(){
+  if(!aaBuilt)aaBuild();
+  const A=S.aa,f=A.f;
+  document.querySelectorAll('#aaMap [data-aago]').forEach(b=>{const i=+b.dataset.aago;b.removeAttribute('aria-current');if(i===A.step)b.setAttribute('aria-current','step');b.classList.toggle('done',i<A.step)});
+  document.querySelectorAll('#v-alta .aa-step').forEach(d=>d.classList.toggle('on',+d.dataset.st===A.step));
+  $('aaPrev').hidden=A.step===0;$('aaNext').hidden=A.step===4;$('aaNext').textContent=['Próximo: repertório →','Próximo: valores e compromissos →','Próximo: prevenção de recaída →','Ver o documento →',''][A.step];
+  document.querySelectorAll('#v-alta [data-aaf]').forEach(el=>aaSet(el,String(el.type==='range'?A[el.dataset.aaf]:f[el.dataset.aaf]??'')));
+  document.querySelectorAll('#v-alta [data-aao]').forEach(el=>el.textContent=A[el.dataset.aao]);
+  document.querySelectorAll('[data-aatool]').forEach(b=>b.setAttribute('aria-pressed',A.tools.includes(b.dataset.aatool)));
+  document.querySelectorAll('[data-aaval]').forEach(b=>{const on=A.vals.includes(b.dataset.aaval);b.setAttribute('aria-pressed',on);b.disabled=!on&&A.vals.length>=5});
+  document.querySelectorAll('[data-aawarn]').forEach(b=>b.setAttribute('aria-pressed',A.warn.includes(b.dataset.aawarn)));
+  $('aaOwn').innerHTML=A.own.map(o=>`<span class="aa-own">✦ ${esc(o.t)} <button type="button" data-aadel="${esc(o.id)}" aria-label="Remover">✕</button></span>`).join('');
+  $('aaValN').textContent=`${A.vals.length} de 5`;
+  $('aaMyTools').innerHTML=AA_TOOLS.filter(t=>A.tools.includes(t[0])).map(t=>`<span class="aa-own">${t[1]} ${t[2]}</span>`).join('')+A.own.map(o=>`<span class="aa-own">✦ ${esc(o.t)}</span>`).join('')||'<span class="note">(selecione na etapa 2)</span>';
+  if(A.step===4)$('aaDoc').innerHTML=aaDocHTML(false);
+  [0,1].forEach(p=>{const box=document.querySelector(`.aa-sig[data-asp="${p}"]`),mine=aaMine(p),sg=A.sig[p],cv=box._cv,img=box.querySelector('img');
+    box.querySelector('.nm').textContent=S.players[p].name;box.querySelector('.clr').hidden=!mine;
+    if(mine){cv.hidden=false;img.hidden=true;if(!sg){box._x.clearRect(0,0,cv.width,cv.height);cv._has=null}else if(cv._has!==sg){const im=new Image();im.onload=()=>{box._x.clearRect(0,0,cv.width,cv.height);box._x.drawImage(im,0,0)};im.src=sg;cv._has=sg}}
+    else{cv.hidden=true;img.hidden=!sg;if(sg&&img.src!==sg)img.src=sg}
+    box.querySelector('.ph').hidden=!!sg;box.querySelector('.ph').textContent=mine?'Assine aqui':'Aguardando a assinatura de '+S.players[p].name});
+}
+const aaV=$('v-alta');
+aaV.addEventListener('click',e=>{
+  const A=S.aa,t=e.target;let b;
+  const tg=(arr,id)=>arr.includes(id)?arr.filter(x=>x!==id):arr.concat(id);
+  if(b=t.closest('[data-aago]')){A.step=+b.dataset.aago;sync();return}
+  if(b=t.closest('[data-aatool]')){A.tools=tg(A.tools,b.dataset.aatool);sync();return}
+  if(b=t.closest('[data-aaval]')){const v=b.dataset.aaval;if(!A.vals.includes(v)&&A.vals.length>=5)return;A.vals=tg(A.vals,v);sync();return}
+  if(b=t.closest('[data-aawarn]')){A.warn=tg(A.warn,b.dataset.aawarn);sync();return}
+  if(b=t.closest('[data-aadel]')){A.own=A.own.filter(o=>o.id!==b.dataset.aadel);sync();return}
+});
+aaV.addEventListener('input',e=>{const el=e.target,k=el.dataset.aaf;if(!k)return;if(el.type==='range')S.aa[k]=+el.value;else S.aa.f[k]=el.value.slice(0,['help','msgT','msgP','risco'].includes(k)?500:200);sync()});
+const aaAdd=()=>{const t=$('aaNewTxt').value.trim();if(!t)return;S.aa.own.push({id:rid(),t:t.slice(0,120)});$('aaNewTxt').value='';sync()};
+$('aaNewAdd').onclick=aaAdd;$('aaNewTxt').addEventListener('keydown',e=>{if(e.key==='Enter')aaAdd()});
+$('aaPrev').onclick=()=>{S.aa.step=Math.max(0,S.aa.step-1);sync();aaV.scrollIntoView({behavior:'smooth'})};
+$('aaNext').onclick=()=>{S.aa.step=Math.min(4,S.aa.step+1);sync();aaV.scrollIntoView({behavior:'smooth'})};
+const aaLoad=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function aaPdf(){
+  const btn=$('aaPdf'),old=btn.textContent;btn.disabled=true;btn.textContent='Gerando o PDF…';let wrap=null;
+  try{
+    if(!window.html2canvas)await aaLoad('https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js');
+    if(!window.jspdf)await aaLoad('https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js');
+    wrap=document.createElement('div');wrap.className='aa-pdfwrap';wrap.innerHTML=`<div class="aa-paper">${aaDocHTML(true)}</div>`;document.body.appendChild(wrap);
+    await new Promise(r=>setTimeout(r,120));
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),PW=210,PH=297,M=14,W=PW-2*M;let y=M,first=true;
+    for(const el of wrap.querySelectorAll('.aa-blk')){
+      const cv=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',logging:false});
+      let w=W,h=cv.height*w/cv.width;if(h>PH-2*M){h=PH-2*M;w=cv.width*h/cv.height}
+      if(y+h>PH-M&&!first){pdf.addPage();y=M}
+      pdf.addImage(cv.toDataURL('image/jpeg',.88),'JPEG',M+(W-w)/2,y,w,h);y+=h+4;first=false;
+    }
+    const nm=(S.players[1].name||'paciente').normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
+    pdf.save(`plano-de-alta-${nm||'paciente'}.pdf`);
+  }catch(err){alert('Não consegui gerar o PDF aqui. Vou abrir a impressão: escolha “Salvar como PDF”.');window.print()}
+  finally{wrap&&wrap.remove();btn.disabled=false;btn.textContent=old}
+}
+$('aaPdf').onclick=aaPdf;$('aaPrint').onclick=()=>window.print();
+
 // ---------- Baralho ----------
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const barCats=k=>k==='mix'?PK:[k];
@@ -871,7 +1091,7 @@ function effects(){
   if(S.anchor&&S.anchor!==seen.anchor){seen.anchor=S.anchor;showAnchor()}
   if(S.bar.cur&&S.bar.cur.id!==seen.bar){seen.bar=S.bar.cur.id;barAnim=S.bar.cur.id}
 }
-function render(){selTabs();renderHexa();renderBar();renderPf();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
+function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
 function sync(){effects();render();send()}
 
 // ---------- conexão (PeerJS, direta entre navegadores) ----------
@@ -893,7 +1113,7 @@ function clean(s){
   s.custom=A(s.custom);s.leaves=A(s.leaves);s.mx=A(s.mx);s.marks=A(s.marks);
   if(!s.vals||typeof s.vals!=='object')s.vals={bin:{},aim:{}};s.vals.bin=s.vals.bin||{};s.vals.aim=s.vals.aim||{};
   if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;s.hturn=s.hturn===1?1:0;{const b=s.bar&&typeof s.bar==='object'?s.bar:{};s.bar={k:b.k==='mix'||P[b.k]?b.k:'',order:A(b.order).filter(x=>Array.isArray(x)&&P[x[0]]),cur:b.cur&&typeof b.cur==='object'&&P[b.cur.cat]&&typeof b.cur.text==='string'?b.cur:null,hist:A(b.hist).filter(x=>x&&P[x.cat]&&typeof x.text==='string').slice(-40)}}if(s.spin)s.spin.by=s.spin.by===1?1:0;
-  s.pf=pfClean(s.pf);
+  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);
   return s;
 }
 let lastCode='',fresh=false,TERA=store.get('act-tera',false)===true;
