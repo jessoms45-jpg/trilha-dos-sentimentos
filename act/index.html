@@ -339,6 +339,26 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .av-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.av-st{margin:0}
 .av-tb{width:100%;border-collapse:collapse;font-size:15px}.av-tb th,.av-tb td{border:1px solid #d9d1c3;padding:6px 8px;text-align:left;vertical-align:top}.av-tb th{background:#f3eee4}
 @media (max-width:640px){.av-tb{font-size:13px}.av-tb th,.av-tb td{padding:4px}}
+#v-af [hidden]{display:none!important}
+.af-add{display:flex;flex-wrap:wrap;gap:6px}.af-add button{border:2px solid var(--c);background:#fff;color:#1b2422;font-weight:700;border-radius:999px;min-height:40px;padding:4px 12px}.af-add button:hover{background:color-mix(in srgb,var(--c) 18%,#fff)}
+.af-wrap{width:100%;overflow-x:auto;border-radius:20px;border:3px solid #1b2422;background:#fff;margin-top:8px}
+.af-sizer{position:relative;overflow:hidden}
+.af-board{position:absolute;left:0;top:0;width:1000px;height:620px;transform-origin:0 0;background:radial-gradient(circle,#e8e1d4 1.4px,transparent 1.6px) 0 0/26px 26px,#fffdf8;touch-action:none;user-select:none}
+#v-af.ro .af-board{touch-action:auto}
+#afSvg{position:absolute;inset:0;overflow:visible}
+.af-e{cursor:pointer}.af-e.tmp{pointer-events:none}.af-e .ln.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:afDraw 1s ease forwards}@keyframes afDraw{to{stroke-dashoffset:0}}
+.af-lbl{font:800 15px system-ui,sans-serif;fill:#1b2422;paint-order:stroke;stroke:#fffdf8;stroke-width:6px;stroke-linejoin:round}
+.af-n{position:absolute;width:max-content;min-width:150px;max-width:210px;background:#fff;border:3px solid var(--c);border-radius:18px;box-shadow:0 4px 0 rgba(27,36,34,.28);cursor:grab;z-index:2}
+#v-af.ro .af-n{cursor:default}
+.af-n.sel{outline:3px dashed #1b2422;outline-offset:4px}.af-n.src{outline:3px solid #e2453c;outline-offset:4px}
+.af-n.new{animation:afPop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes afPop{from{transform:scale(.3);opacity:0}}
+.af-nh{background:var(--c);color:#1b2422;font-weight:800;font-size:13px;padding:4px 10px;border-radius:14px 14px 0 0}
+.af-nt{padding:8px 10px 10px;font-size:16px;line-height:1.3;overflow-wrap:anywhere}.af-nt i{color:#8a8f8c}
+.af-pull{position:absolute;right:-14px;top:50%;translate:0 -50%;width:28px;height:28px;border-radius:50%;background:#1b2422;color:#fff;display:grid;place-items:center;font-size:15px;cursor:crosshair;opacity:.25;transition:opacity .2s}
+.af-n:hover .af-pull,.af-n.sel .af-pull{opacity:1}@media (hover:none){.af-pull{opacity:.8}}
+.af-board.exp .af-pull{display:none}
+.af-empty{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:22px;color:#8a8f8c;pointer-events:none}
+.af-panel{margin-top:10px}
 .ccard{border-radius:24px;overflow:hidden;background:var(--surf3);box-shadow:0 10px 30px #0000001a;margin-top:18px}
 .chead{padding:16px 20px;color:#1b2422}
 .chead h3{font-size:24px}.chead p{margin:2px 0 0;font-size:15px;font-weight:600}
@@ -441,6 +461,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button role="tab" data-v="conv" aria-selected="false">Convidados indesejados</button>
   <button role="tab" data-v="barco" aria-selected="false">Monstros no barco</button>
   <button role="tab" data-v="mx" aria-selected="false">Matriz ACT</button>
+  <button role="tab" data-v="af" aria-selected="false">Análise funcional</button>
   <button role="tab" data-v="corpo" aria-selected="false">No corpo</button>
   <button role="tab" data-v="video" aria-selected="false">Vídeos</button>
   <button role="tab" data-v="seg" aria-selected="false">Plano de segurança</button>
@@ -886,6 +907,27 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     <div class="row" style="justify-content:center"><button class="pri" id="avNext" type="button"></button><button id="avReset" type="button">↺ Recomeçar</button></div>
   </section>
 
+  <section id="v-af" class="view">
+    <div>
+      <h2 class="sec">Análise funcional</h2>
+      <p class="lead">Vamos montar juntos um mapa do que acontece: a situação, o que passa pela sua cabeça e pelo seu corpo, o que você faz, e o que isso traz para você logo depois e mais adiante.</p>
+    </div>
+    <div class="card af-tools" id="afTools" hidden>
+      <div class="af-add"></div>
+      <div class="row" style="margin-top:8px"><button type="button" id="afTpl">🧩 Modelo pronto</button><button type="button" id="afPng">🖼️ Baixar imagem</button><button type="button" id="afNew">🗑️ Nova análise</button></div>
+    </div>
+    <p class="note" id="afHint" hidden style="margin:4px 0">Arraste os balões para mudar de lugar. Para ligar dois balões, puxe a setinha ➜ do canto de um balão até o outro. Toque num balão ou numa flecha para editar.</p>
+    <div class="af-wrap" id="afWrap"><div id="afSizer" class="af-sizer"><div class="af-board" id="afBoard"><svg id="afSvg" viewBox="0 0 1000 620" width="1000" height="620"></svg><div id="afNodes"></div><p class="af-empty" id="afEmpty">O esquema vai aparecer aqui. ✍️</p></div></div></div>
+    <div class="card af-panel" id="afPanel" hidden>
+      <div id="afPN"><b>Tipo do balão</b><div class="sp-exs" id="afPType"></div>
+        <label class="aa-f"><span>Texto do balão</span><textarea id="afPTxt" rows="3" maxlength="300" placeholder="Escreva aqui…"></textarea></label>
+        <div class="row"><button type="button" class="pri" id="afLinkBtn"></button><button type="button" id="afDup">⧉ Duplicar</button><button type="button" id="afDel">🗑️ Apagar balão</button></div></div>
+      <div id="afPE"><b id="afPEH"></b>
+        <label class="aa-f"><span>Palavra na flecha (opcional)</span><input id="afPLbl" maxlength="40" placeholder="Ex.: alivia"></label><div class="sp-exs" id="afPLx"></div>
+        <div class="row" style="margin-top:8px"><button type="button" id="afEInv">⇄ Inverter a direção</button><button type="button" id="afEDel">🗑️ Apagar flecha</button></div></div>
+    </div>
+  </section>
+
   <section id="v-mx" class="view">
     <div>
       <h2 class="sec">Matriz ACT</h2>
@@ -1111,7 +1153,7 @@ const VIDS=[
 const VT={pres:'Presente',acei:'Aceitação',desf:'Desfusão',self:'Self',val:'Valores',acao:'Ação'};
 
 // ---------- estado ----------
-let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,sp:null,cl:null,cg:null,mb:null,av:null,br:{id:'',n:5,r:'4-6'},bar:{k:'',order:[],cur:null,hist:[]}};
+let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,sp:null,cl:null,cg:null,mb:null,av:null,af:null,br:{id:'',n:5,r:'4-6'},bar:{k:'',order:[],cur:null,hist:[]}};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('act-name',''),view='hexa',first=true;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
 const nm=i=>esc(S.players[i]?.name||'');
@@ -2033,6 +2075,94 @@ function avDocHTML(){const A=S.av,pn=esc(S.players[1].name||'');const svg=avTarg
   `<div class="aa-blk"><h3>🧭 Meus valores e meus passos</h3>${avSumHTML()}</div>`}
 $('avPdf').onclick=()=>docPdf($('avPdf'),avDocHTML(),`alvo-dos-valores-${slug(S.players[1].name)}.pdf`);
 
+// ---------- Análise funcional ----------
+const AF_T={ant:['📍','Antecedente / Situação','#5aa9e6'],pen:['💭','Pensamento','#b48be0'],emo:['💓','Emoção / Sensação no corpo','#e8708a'],com:['🏃','Comportamento','#f2a65a'],ccp:['⚡','Consequência a curto prazo','#5cc08a'],clp:['⏳','Consequência a longo prazo','#8f9bb3'],val:['🧭','Valor / O que importa','#3fb7ad'],nota:['📝','Nota','#e9b923']};
+const AF_LBL=['leva a','reforça','alivia','aumenta','diminui','afasta de'];
+const AF_W=1000,AF_H=620;
+const afNew=()=>({n:[],e:[]});
+function afClean(c){if(!c||typeof c!=='object')return afNew();const num=(v,a,b)=>Number.isFinite(+v)?Math.max(a,Math.min(b,+v)):a;
+  const n=(Array.isArray(c.n)?c.n:[]).filter(x=>x&&typeof x.id==='string'&&AF_T[x.t]).slice(0,40).map(x=>({id:x.id.slice(0,12),t:x.t,x:num(x.x,0,AF_W-60),y:num(x.y,0,AF_H-40),txt:typeof x.txt==='string'?x.txt.slice(0,300):''}));
+  const ids=new Set(n.map(x=>x.id));
+  const e=(Array.isArray(c.e)?c.e:[]).filter(x=>x&&typeof x.id==='string'&&ids.has(x.a)&&ids.has(x.b)&&x.a!==x.b).slice(0,80).map(x=>({id:x.id.slice(0,12),a:x.a,b:x.b,l:typeof x.l==='string'?x.l.slice(0,40):''}));
+  return {n,e}}
+let afSel=null,afSeen=new Set(),afFirst=true,afSc=1,afLink=null,afSaveT=0;
+const afTera=()=>me!==1;
+function afSave(){if(!afTera())return;clearTimeout(afSaveT);afSaveT=setTimeout(()=>store.set('act-af',S.af),400)}
+function afLoad(){if(!S.af){const s=TERA&&me!==1?store.get('act-af',null):null;S.af=afClean(s)}}
+function afFit(){const w=$('afWrap'),b=$('afBoard');if(!w||!w.clientWidth)return;afSc=Math.max(.62,w.clientWidth/AF_W);b.style.transform=`scale(${afSc})`;$('afSizer').style.width=AF_W*afSc+'px';$('afSizer').style.height=AF_H*afSc+'px'}
+const afNode=id=>S.af.n.find(x=>x.id===id);
+function afEdgeGeom(E){const ea=document.querySelector(`.af-n[data-id="${E.a}"]`),eb=document.querySelector(`.af-n[data-id="${E.b}"]`);if(!ea||!eb||!ea.offsetWidth)return null;
+  const R=el=>({cx:el.offsetLeft+el.offsetWidth/2,cy:el.offsetTop+el.offsetHeight/2,hw:el.offsetWidth/2+7,hh:el.offsetHeight/2+7});
+  const A=R(ea),B=R(eb),back=S.af.e.some(o=>o.a===E.b&&o.b===E.a);
+  let cx=(A.cx+B.cx)/2,cy=(A.cy+B.cy)/2;if(back){const dx=B.cx-A.cx,dy=B.cy-A.cy,L=Math.hypot(dx,dy)||1;cx+=-dy/L*55;cy+=dx/L*55}
+  const clip=(P,tx,ty)=>{const dx=tx-P.cx,dy=ty-P.cy,t=Math.min(P.hw/Math.abs(dx||1e-6),P.hh/Math.abs(dy||1e-6));return [P.cx+dx*Math.min(t,1),P.cy+dy*Math.min(t,1)]};
+  const [x1,y1]=clip(A,cx,cy),[x2,y2]=clip(B,cx,cy);return {x1,y1,x2,y2,cx,cy}}
+function afArrow(g,col,cls,id,lbl,isNew){const {x1,y1,x2,y2,cx,cy}=g,ang=Math.atan2(y2-cy,x2-cx),s=14,p=(a)=>`${(x2-Math.cos(ang+a)*s).toFixed(1)},${(y2-Math.sin(ang+a)*s).toFixed(1)}`;
+  const d=`M${x1.toFixed(1)} ${y1.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`,mx=.25*x1+.5*cx+.25*x2,my=.25*y1+.5*cy+.25*y2;
+  return `<g class="af-e${cls}"${id?` data-eid="${id}"`:''}><path d="${d}" stroke="transparent" stroke-width="22" fill="none" class="hit"/><path d="${d}" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round" class="ln${isNew?' draw':''}"/><polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${p(.42)} ${p(-.42)}" fill="${col}"/>${lbl?`<text x="${mx.toFixed(1)}" y="${(my+5).toFixed(1)}" text-anchor="middle" class="af-lbl">${esc(lbl)}</text>`:''}</g>`}
+function afDrawEdges(){const svg=$('afSvg');if(!svg)return;let h='';
+  for(const E of S.af.e){const g=afEdgeGeom(E);if(!g)continue;const nw=!afFirst&&!afSeen.has(E.id);h+=afArrow(g,afSel===E.id?'#e2453c':'#1b2422',afSel===E.id?' sel':'',E.id,E.l,nw)}
+  if(afLink&&afLink.x!=null){const a=document.querySelector(`.af-n[data-id="${afLink.a}"]`);if(a){const cx=a.offsetLeft+a.offsetWidth/2,cy=a.offsetTop+a.offsetHeight/2;h+=afArrow({x1:cx,y1:cy,x2:afLink.x,y2:afLink.y,cx:(cx+afLink.x)/2,cy:(cy+afLink.y)/2},'#e2453c',' tmp','','',false)}}
+  svg.innerHTML=h}
+function renderAf(){afLoad();const F=S.af,ther=afTera(),bd=$('afNodes');
+  $('afTools').hidden=!ther;$('afHint').hidden=!ther;$('v-af').classList.toggle('ro',!ther);
+  if(afSel&&!afNode(afSel)&&!F.e.some(e=>e.id===afSel))afSel=null;
+  bd.innerHTML=F.n.map(N=>{const [e,t,c]=AF_T[N.t],nw=!afFirst&&!afSeen.has(N.id);return `<div class="af-n${afSel===N.id?' sel':''}${nw?' new':''}${afLink&&afLink.a===N.id?' src':''}" data-id="${N.id}" style="left:${N.x}px;top:${N.y}px;--c:${c}"><div class="af-nh">${e} ${t}</div><div class="af-nt">${N.txt.trim()?esc(N.txt).replace(/\n/g,'<br>'):`<i>${ther?'Toque para escrever…':'…'}</i>`}</div>${ther?'<span class="af-pull" title="Puxar flecha">➜</span>':''}</div>`}).join('');
+  $('afEmpty').hidden=F.n.length>0;
+  afFit();afDrawEdges();F.n.forEach(n=>afSeen.add(n.id));F.e.forEach(e=>afSeen.add(e.id));afFirst=false;
+  // painel
+  const N=afNode(afSel),E=F.e.find(e=>e.id===afSel),pn=$('afPanel');pn.hidden=!ther||(!N&&!E);
+  $('afPN').hidden=!N;$('afPE').hidden=!E;
+  if(N){$('afPType').innerHTML=Object.entries(AF_T).map(([k,[e,t]])=>`<button type="button" class="sp-ex" data-aft="${k}" aria-pressed="${N.t===k}">${e} ${t}</button>`).join('');aaSet($('afPTxt'),N.txt)}
+  if(E){const a=afNode(E.a),b=afNode(E.b);$('afPEH').textContent=`Flecha: ${AF_T[a.t][1]} → ${AF_T[b.t][1]}`;aaSet($('afPLbl'),E.l);$('afPLx').innerHTML=AF_LBL.map(l=>`<button type="button" class="sp-ex" data-afl="${l}" aria-pressed="${E.l===l}">${l}</button>`).join('')}
+  $('afLinkBtn').textContent=afLink&&afLink.a===afSel?'Agora toque no balão de destino… (cancelar)':'🔗 Puxar flecha a partir deste balão';
+}
+const afV=$('v-af');
+$('afTools').querySelector('.af-add').innerHTML=Object.entries(AF_T).map(([k,[e,t,c]])=>`<button type="button" data-afadd="${k}" style="--c:${c}">+ ${e} ${t}</button>`).join('');
+function afFree(){const n=S.af.n.length;return [60+(n%5)*180,60+Math.floor(n/5)%4*140]}
+function afAdd(t,x,y,txt=''){const [fx,fy]=afFree();const N={id:rid(),t,x:x??fx,y:y??fy,txt};S.af.n.push(N);afSel=N.id;sync();afSave();if(x==null)setTimeout(()=>$('afPTxt').focus(),50);return N}
+afV.addEventListener('click',e=>{if(!afTera())return;let b;const F=S.af;
+  if(b=e.target.closest('[data-afadd]')){afAdd(b.dataset.afadd);return}
+  if(b=e.target.closest('[data-aft]')){const N=afNode(afSel);if(N){N.t=b.dataset.aft;sync();afSave()}return}
+  if(b=e.target.closest('[data-afl]')){const E=F.e.find(x=>x.id===afSel);if(E){E.l=E.l===b.dataset.afl?'':b.dataset.afl;sync();afSave()}return}
+});
+$('afLinkBtn').onclick=()=>{afLink=afLink&&afLink.a===afSel?null:{a:afSel};renderAf()};
+$('afDel').onclick=()=>{const F=S.af;F.n=F.n.filter(n=>n.id!==afSel);F.e=F.e.filter(e=>e.a!==afSel&&e.b!==afSel);afSel=null;afLink=null;sync();afSave()};
+$('afEDel').onclick=()=>{S.af.e=S.af.e.filter(e=>e.id!==afSel);afSel=null;sync();afSave()};
+$('afEInv').onclick=()=>{const E=S.af.e.find(e=>e.id===afSel);if(E){[E.a,E.b]=[E.b,E.a];sync();afSave()}};
+$('afDup').onclick=()=>{const N=afNode(afSel);if(N)afAdd(N.t,Math.min(AF_W-200,N.x+30),Math.min(AF_H-80,N.y+30),N.txt)};
+$('afPTxt').addEventListener('input',e=>{const N=afNode(afSel);if(!N)return;N.txt=e.target.value.slice(0,300);const t=document.querySelector(`.af-n[data-id="${N.id}"] .af-nt`);if(t)t.innerHTML=N.txt.trim()?esc(N.txt).replace(/\n/g,'<br>'):'<i>Toque para escrever…</i>';afDrawEdges();send();afSave()});
+$('afPLbl').addEventListener('input',e=>{const E=S.af.e.find(x=>x.id===afSel);if(!E)return;E.l=e.target.value.slice(0,40);afDrawEdges();send();afSave()});
+$('afNew').onclick=()=>{if(S.af.n.length&&!confirm('Começar uma nova análise? O esquema atual será apagado.'))return;S.af=afNew();afSel=null;afLink=null;sync();afSave()};
+$('afTpl').onclick=()=>{if(S.af.n.length&&!confirm('Montar o modelo pronto? O esquema atual será substituído.'))return;S.af=afNew();
+  const P=[['ant',30,250],['pen',270,90],['emo',270,410],['com',520,250],['ccp',770,90],['clp',770,410]],ids={};
+  for(const [t,x,y] of P){const N={id:rid(),t,x,y,txt:''};S.af.n.push(N);ids[t]=N.id}
+  const L=[['ant','pen','leva a'],['pen','emo',''],['pen','com',''],['emo','com',''],['com','ccp',''],['com','clp',''],['ccp','com','reforça']];
+  for(const [a,b,l] of L)S.af.e.push({id:rid(),a:ids[a],b:ids[b],l});afSel=null;sync();afSave()};
+// arrastar balões e puxar flechas
+const afPt=e=>{const r=$('afBoard').getBoundingClientRect();return [(e.clientX-r.left)/afSc,(e.clientY-r.top)/afSc]};
+let afDrag=null;
+$('afBoard').addEventListener('pointerdown',e=>{if(!afTera())return;const n=e.target.closest('.af-n'),eg=e.target.closest('.af-e');
+  if(n&&e.target.closest('.af-pull')){e.preventDefault();afLink={a:n.dataset.id,drag:true};const [x,y]=afPt(e);afLink.x=x;afLink.y=y;$('afBoard').setPointerCapture(e.pointerId);afDrawEdges();return}
+  if(n){const id=n.dataset.id;if(afLink&&!afLink.drag&&afLink.a!==id){afConnect(afLink.a,id);return}
+    const N=afNode(id),[x,y]=afPt(e);afDrag={id,dx:x-N.x,dy:y-N.y,moved:false,el:n,t:0};$('afBoard').setPointerCapture(e.pointerId);return}
+  if(eg){afSel=eg.dataset.eid;afLink=null;renderAf();return}
+  if(afSel||afLink){afSel=null;afLink=null;renderAf()}});
+$('afBoard').addEventListener('pointermove',e=>{if(afLink&&afLink.drag){[afLink.x,afLink.y]=afPt(e);afDrawEdges();return}
+  if(!afDrag)return;const [x,y]=afPt(e),N=afNode(afDrag.id);if(!N)return;const nx=Math.max(0,Math.min(AF_W-afDrag.el.offsetWidth,x-afDrag.dx)),ny=Math.max(0,Math.min(AF_H-afDrag.el.offsetHeight,y-afDrag.dy));
+  if(!afDrag.moved&&Math.hypot(nx-N.x,ny-N.y)<4)return;afDrag.moved=true;N.x=Math.round(nx);N.y=Math.round(ny);afDrag.el.style.left=N.x+'px';afDrag.el.style.top=N.y+'px';afDrawEdges();
+  const t=performance.now();if(t-afDrag.t>70){afDrag.t=t;send()}});
+const afUp=e=>{if(afLink&&afLink.drag){const el=document.elementFromPoint(e.clientX,e.clientY),n=el&&el.closest('.af-n'),a=afLink.a;afLink=null;if(n&&n.dataset.id!==a)afConnect(a,n.dataset.id);else afDrawEdges();return}
+  if(!afDrag)return;const d=afDrag;afDrag=null;if(d.moved){send();afSave()}else{afSel=d.id;afLink=null;renderAf();if(innerWidth>700)$('afPTxt').focus({preventScroll:true})}};
+$('afBoard').addEventListener('pointerup',afUp);$('afBoard').addEventListener('pointercancel',()=>{afDrag=null;afLink=null;afDrawEdges()});
+function afConnect(a,b){afLink=null;if(!S.af.e.some(x=>x.a===a&&x.b===b))S.af.e.push({id:rid(),a,b,l:''});afSel=S.af.e.find(x=>x.a===a&&x.b===b).id;sync();afSave()}
+new ResizeObserver(()=>{if(S.af){afFit();afDrawEdges()}}).observe($('afWrap'));
+$('afPng').onclick=async()=>{const btn=$('afPng'),old=btn.textContent;btn.disabled=true;btn.textContent='Gerando…';const b=$('afBoard'),ps=afSel;afSel=null;renderAf();
+  try{if(!window.html2canvas)await aaLoad('https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js');b.style.transform='none';b.classList.add('exp');
+    const cv=await html2canvas(b,{scale:2,backgroundColor:'#ffffff',logging:false,width:AF_W,height:AF_H});const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=`analise-funcional-${slug(S.players[1].name)}.png`;document.body.appendChild(a);a.click();a.remove()}
+  catch(err){alert('Não consegui gerar a imagem aqui. Tente tirar um print da tela.')}
+  finally{b.classList.remove('exp');afSel=ps;afFit();renderAf();btn.disabled=false;btn.textContent=old}};
+
 // ---------- Baralho ----------
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const barCats=k=>k==='mix'?PK:[k];
@@ -2072,7 +2202,7 @@ function effects(){
   if(S.anchor&&S.anchor!==seen.anchor){seen.anchor=S.anchor;showAnchor()}
   if(S.bar.cur&&S.bar.cur.id!==seen.bar){seen.bar=S.bar.cur.id;barAnim=S.bar.cur.id}
 }
-function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderSp();renderBr();renderCl();renderCg();renderMb();renderAv();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
+function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderSp();renderBr();renderCl();renderCg();renderMb();renderAv();renderAf();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
 function sync(){effects();render();send()}
 
 // ---------- conexão (PeerJS, direta entre navegadores) ----------
@@ -2094,7 +2224,7 @@ function clean(s){
   s.custom=A(s.custom);s.leaves=A(s.leaves);s.mx=A(s.mx);s.marks=A(s.marks);
   if(!s.vals||typeof s.vals!=='object')s.vals={bin:{},aim:{}};s.vals.bin=s.vals.bin||{};s.vals.aim=s.vals.aim||{};
   if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;s.hturn=s.hturn===1?1:0;{const b=s.bar&&typeof s.bar==='object'?s.bar:{};s.bar={k:b.k==='mix'||P[b.k]?b.k:'',order:A(b.order).filter(x=>Array.isArray(x)&&P[x[0]]),cur:b.cur&&typeof b.cur==='object'&&P[b.cur.cat]&&typeof b.cur.text==='string'?b.cur:null,hist:A(b.hist).filter(x=>x&&P[x.cat]&&typeof x.text==='string').slice(-40)}}if(s.spin)s.spin.by=s.spin.by===1?1:0;
-  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);s.sp=spClean(s.sp);s.cl=clClean(s.cl);s.cg=cgClean(s.cg);s.mb=mbClean(s.mb);s.av=avClean(s.av);s.br=brClean(s.br);
+  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);s.sp=spClean(s.sp);s.cl=clClean(s.cl);s.cg=cgClean(s.cg);s.mb=mbClean(s.mb);s.av=avClean(s.av);s.af=s.af==null?null:afClean(s.af);s.br=brClean(s.br);
   return s;
 }
 let lastCode='',fresh=false,TERA=store.get('act-tera',false)===true;
