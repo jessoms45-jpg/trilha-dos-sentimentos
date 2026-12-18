@@ -178,6 +178,23 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .sp-saved{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:6px}.sp-saved li{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--surf3);border-radius:10px;padding:6px 10px;flex-wrap:wrap}.sp-saved li.cur{box-shadow:inset 0 0 0 2px #5cc08a}.sp-saved button{min-height:34px;font-size:14px;margin-left:6px}
 .sp-paper{border-top-color:#3fa9f5}.sp-paper h4{margin:10px 0 4px;font-size:16px}.sp-use{font-weight:700;background:#eef6fd;border-radius:10px;padding:8px 12px}
 .sp-ol{margin:4px 0;padding-left:26px}.sp-ol li{padding:5px 0;font-size:16px;border-bottom:1px solid #eee}.sp-row{font-size:16px}.sp-row .sp-ln{width:45%}.sp-fix{background:#e6f6ec;border-radius:8px;padding:8px 12px}
+#v-seg .card+.card{margin-top:14px}
+#spMap{grid-template-columns:repeat(7,1fr)}#spMap::before{left:7%;right:7%}@media (max-width:600px){#spMap{gap:2px}#spMap .ic{width:38px;height:38px;font-size:18px}#spMap::before{top:19px}#spMap .lb{font-size:10px}#spMap .ct{font-size:10px}}
+.sp-gh{margin:12px 0 4px;font-weight:800;font-size:14px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.sp-ex[aria-pressed=true]{background:#5cc08a;color:#10251b}
+.sp-star{display:inline-flex;gap:4px;align-items:center;font-size:13px;font-weight:700;white-space:nowrap}.sp-star input{width:18px;height:18px;accent-color:#f2c14e}
+.sp-li{display:flex;gap:8px;align-items:center}.sp-li input:not([type]){flex:1;width:auto;min-width:0}
+.sp-det{background:var(--surf3);border-radius:10px;padding:8px 12px;margin:8px 0}.sp-det summary{font-weight:800;cursor:pointer}.sp-det ol{margin:8px 0 0;padding-left:22px;display:grid;gap:4px}
+.sp-tbl{display:grid;gap:8px;margin:8px 0}
+.sp-r{display:grid;gap:8px;background:var(--surf3);border-radius:12px;padding:10px;align-items:end}
+.sp-r label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--soft)}.sp-r input,.sp-r select{width:100%;font-size:15px}
+.sp-r-rpd{grid-template-columns:80px 1.4fr 1fr 110px 1.6fr}.sp-r-ind{grid-template-columns:1fr 1.3fr}.sp-r-pi,.sp-r-pd{grid-template-columns:1fr 130px 1fr 1.3fr}.sp-r-pro{grid-template-columns:1fr 1fr 1.1fr 1.3fr}
+.sp-ra{grid-column:1/-1;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.sp-to{min-height:32px;font-size:13px;padding:4px 10px;background:#e6f6ec;color:#10251b}.sp-to.full{background:#fde7c7}.sp-del{min-height:32px;width:36px;padding:0;font-size:14px}
+@media (max-width:760px){.sp-r{grid-template-columns:1fr 1fr!important}.sp-r label:has(input[data-spr$=":sit"]),.sp-r label:has(input[data-spr$=":pen"]),.sp-r label:has(input[data-spr$=":como"]),.sp-r label:has(input[data-spr$=":ativ"]),.sp-r label:has(input[data-spr$=":loc"]){grid-column:1/-1}}
+.sp-ref{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}.sp-ref li{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;border:1.5px dashed var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+.sp-tb{width:100%;border-collapse:collapse;font-size:13.5px}.sp-tb th,.sp-tb td{border:1px solid #ddd;padding:5px 7px;text-align:left;vertical-align:top}.sp-tb th{background:#eef6fd}
+.sp-anx{color:#3c6e9c}.sp-end{margin-top:14px!important;font-style:italic;color:#3c4a46;background:#f6f3ee;border-radius:10px;padding:10px 14px}
 .sp-ln{display:inline-block;width:70%;max-width:420px;border-bottom:1.5px solid #9aa5a1;height:1em;vertical-align:bottom}
 .aa-pdfwrap{position:fixed;left:-10000px;top:0;width:760px}.aa-pdfwrap .aa-paper{box-shadow:none;border-radius:0;border-top:0;padding:6px 20px}
 @media print{body,main{background:#fff!important}body *{visibility:hidden!important}#aaPaper,#aaPaper *,#spPaper,#spPaper *{visibility:visible!important}#aaPaper,#spPaper{position:absolute;left:0;top:0;width:100%;box-shadow:none}.aa-sig .clr,.aa-pad .ph{display:none!important}}
@@ -351,7 +368,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   </section>
   <section id="v-seg" class="view">
     <div><h2 class="sec">Plano de segurança</h2>
-    <p class="lead">Um plano construído aos poucos, ao longo das sessões, para usar nos momentos de crise. Vocês preenchem juntos, parte por parte; ele fica salvo no aparelho da terapeuta e, quando estiver pronto, vira um PDF para a pessoa guardar.</p></div>
+    <p class="lead">Seis passos, feitos aos poucos ao longo das sessões. Cada exercício vai alimentando o plano, e no final tudo se junta no “Meu plano”, que vira um PDF para a pessoa guardar.</p></div>
     <div class="card sp-mgr" id="spMgr" hidden>
       <div class="sp-mgr-h"><h3>📁 Planos salvos neste aparelho</h3><span class="note" id="spSaveInfo"></span></div>
       <label class="sp-nome"><span>Plano de</span><input id="spNome" data-spf="nome" maxlength="80" placeholder="Nome da pessoa"></label>
@@ -360,28 +377,72 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
       <p class="note">Só você vê este quadro. O plano fica guardado apenas no navegador deste aparelho, não vai para a internet. Para continuar em outro aparelho (do tablet para o computador, por exemplo), baixe o arquivo aqui e abra lá. Prefira um aparelho protegido por senha.</p>
     </div>
     <ol class="aa-map sp-map" id="spMap"></ol>
-    <div class="sp-step" data-st="0"><div class="card">
-      <h3>1. Sinais de alerta</h3><p class="sp-q">Quais são as situações, as emoções ou os pensamentos que podem levar à ideação suicida?</p>
-      <p class="sp-tip">Para conversar: pense na última vez em que a crise apareceu. O que estava acontecendo antes? Onde você estava, o que sentiu, o que passou pela sua cabeça, o que notou no corpo?</p>
-      <ol class="sp-in"><li><input data-spf="w0" maxlength="200" placeholder="Situação, emoção ou pensamento"></li><li><input data-spf="w1" maxlength="200" placeholder="Situação, emoção ou pensamento"></li><li><input data-spf="w2" maxlength="200" placeholder="Situação, emoção ou pensamento"></li><li><input data-spf="w3" maxlength="200" placeholder="Situação, emoção ou pensamento"></li><li><input data-spf="w4" maxlength="200" placeholder="Situação, emoção ou pensamento"></li><li><input data-spf="w5" maxlength="200" placeholder="Situação, emoção ou pensamento"></li></ol><p class="note">Exemplos (toque para usar, depois ajuste com as palavras da pessoa):</p><div class="sp-exs" id="spExW"></div><label class="sp-done"><input type="checkbox" data-spdone="0"> Esta parte está pronta</label></div></div>
-    <div class="sp-step" data-st="1"><div class="card">
-      <h3>2. Estratégias de enfrentamento</h3><p class="sp-q">Entre 5 e 10 estratégias que possam ser usadas rapidamente para lidar com os pensamentos ou aliviar a crise.</p>
-      <h4>A. Quando estiver sozinho(a) <small>(recursos internos)</small></h4><ol class="sp-in"><li><input data-spf="a0" maxlength="200" placeholder="Algo que posso fazer sozinho(a)"></li><li><input data-spf="a1" maxlength="200" placeholder="Algo que posso fazer sozinho(a)"></li><li><input data-spf="a2" maxlength="200" placeholder="Algo que posso fazer sozinho(a)"></li><li><input data-spf="a3" maxlength="200" placeholder="Algo que posso fazer sozinho(a)"></li><li><input data-spf="a4" maxlength="200" placeholder="Algo que posso fazer sozinho(a)"></li></ol><div class="sp-exs" id="spExA"></div>
-      <h4>B. Quando envolver outras pessoas <small>(recursos sociais)</small></h4><ol class="sp-in" start="6"><li><input data-spf="b0" maxlength="200" placeholder="Algo que envolve outras pessoas ou lugares"></li><li><input data-spf="b1" maxlength="200" placeholder="Algo que envolve outras pessoas ou lugares"></li><li><input data-spf="b2" maxlength="200" placeholder="Algo que envolve outras pessoas ou lugares"></li><li><input data-spf="b3" maxlength="200" placeholder="Algo que envolve outras pessoas ou lugares"></li><li><input data-spf="b4" maxlength="200" placeholder="Algo que envolve outras pessoas ou lugares"></li></ol><div class="sp-exs" id="spExB"></div>
-      <p class="sp-tip">Para conversar: o que já ajudou antes, mesmo que um pouco? É algo que dá para fazer em poucos minutos, de dia ou de noite? O que poderia atrapalhar?</p><label class="sp-done"><input type="checkbox" data-spdone="1"> Esta parte está pronta</label></div></div>
-    <div class="sp-step" data-st="2"><div class="card">
-      <h3>3. Contatar outras pessoas</h3><p class="sp-tip">Para conversar: com quem você se sente à vontade para falar? Essa pessoa sabe que pode ser procurada? O telefone já está salvo no seu celular?</p>
-      <div class="sp-grid"><span class="sp-lab">Amigo(a)</span><input data-spf="frN" maxlength="80" placeholder="Nome"><input data-spf="frT" maxlength="40" placeholder="Telefone"><span class="sp-lab">Familiar</span><input data-spf="faN" maxlength="80" placeholder="Nome"><input data-spf="faT" maxlength="40" placeholder="Telefone"></div>
-      <p class="sp-fixed">💚 <b>CVV: 188</b>, ligação gratuita, 24 horas (também por chat em cvv.org.br)</p><label class="sp-done"><input type="checkbox" data-spdone="2"> Esta parte está pronta</label></div></div>
-    <div class="sp-step" data-st="3"><div class="card">
-      <h3>4. Contatar profissionais da saúde</h3>
-      <div class="sp-grid sp-g3"><span class="sp-lab">Psiquiatra</span><input data-spf="psqN" maxlength="80" placeholder="Nome"><input data-spf="psqT" maxlength="40" placeholder="Telefone"><input data-spf="psqH" maxlength="60" placeholder="Horário"><span class="sp-lab">Psicólogo(a)</span><input data-spf="psiN" maxlength="80" placeholder="Nome"><input data-spf="psiT" maxlength="40" placeholder="Telefone"><input data-spf="psiH" maxlength="60" placeholder="Horário"></div>
-      <label class="aa-f"><span>Telefone de emergência psiquiátrica</span><input data-spf="emg" maxlength="200" placeholder="Telefone ou serviço"></label>
-      <label class="aa-f"><span>Internações disponíveis na cidade</span><input data-spf="int" maxlength="200" placeholder="Hospitais ou serviços verificados"></label>
-      <p class="sp-fixed">🚑 <b>SAMU: 192</b> · ou ir ao pronto-socorro mais próximo</p><label class="sp-done"><input type="checkbox" data-spdone="3"> Esta parte está pronta</label></div></div>
+
+    <div class="sp-step" data-st="0">
+      <div class="card"><h3>Passo 1 · Sinais de alerta</h3>
+        <p class="sp-tip">Reconhecer cedo o que anuncia uma crise dá tempo de usar o plano. Comecem olhando para um dia difícil, hora a hora: o que aconteceu, o que sentiu (e com que intensidade) e o que pensou.</p>
+        <h4>Exercício: meu dia</h4><div class="sp-tbl" id="spRpd"></div><button type="button" data-spadd="rpd">＋ Adicionar um momento do dia</button></div>
+      <div class="card"><h3>Meus sinais de alerta <small class="note">(vão para o plano)</small></h3>
+        <p class="sp-q">Quais situações, emoções ou pensamentos indicam que estou entrando em risco?</p>
+        <ol class="sp-in" id="spW"></ol>
+        <p class="note">Pensamentos que costumam sinalizar risco. Toque para usar (toque de novo para tirar) e ajuste com as palavras da pessoa:</p><div id="spExW"></div>
+        <label class="sp-done"><input type="checkbox" data-spdone="0"> Este passo está pronto</label></div>
+    </div>
+
+    <div class="sp-step" data-st="1">
+      <div class="card"><h3>Passo 2 · Estratégias internas de enfrentamento</h3>
+        <p class="sp-tip">Nem sempre dá para chamar outra pessoa, e às vezes não há quem chamar. Por isso vale ter um repertório próprio de cuidado: regular o corpo quando a emoção começa a subir, falar consigo com compaixão em vez de reforçar a autocrítica, lembrar que você é uma pessoa de valor e merece cuidado mesmo quando se sente insuficiente, e atividades simples que tragam algum alívio ou prazer.</p>
+        <details class="sp-det"><summary>🌬️ Como fazer a respiração diafragmática</summary><ol><li>Sente-se ou deite-se. Coloque uma mão no peito e outra na barriga.</li><li>Inspire pelo nariz, devagar, contando até 4, deixando a barriga encher (a mão do peito quase não se mexe).</li><li>Solte o ar pela boca, mais devagar ainda, contando até 6, como se soprasse uma vela sem apagar.</li><li>Repita por 3 a 5 minutos, voltando a atenção para a respiração sempre que a mente se distrair.</li></ol></details>
+        <h4>Minhas 10 estratégias <small class="note" id="spStarN"></small></h4>
+        <p class="note">Marquem com ⭐ até 5 para ir ao plano (se nenhuma for marcada, vão as 5 primeiras).</p>
+        <ol class="sp-in" id="spI"></ol>
+        <div id="spExI"></div>
+        <label class="sp-done"><input type="checkbox" data-spdone="1"> Este passo está pronto</label></div>
+    </div>
+
+    <div class="sp-step" data-st="2">
+      <div class="card"><h3>Passo 3 · Contatos sociais como distração</h3>
+        <p class="sp-tip">Distrair-se não apaga a dor, mas ajuda a atravessá-la. Somos seres sociais: a presença de alguém pode servir de apoio sem que seja preciso falar sobre o sofrimento. Pequenos gestos (uma mensagem, um café, uma carona) funcionam como âncoras.</p>
+        <h4>Exercício: pedindo ajuda de forma indireta</h4>
+        <p class="note">Voltem ao “meu dia” do passo 1. Em quais momentos dava para buscar alguém? Como?</p>
+        <ul class="sp-ref" id="spRpdRef"></ul>
+        <div class="sp-tbl" id="spInd"></div><button type="button" data-spadd="ind">＋ Adicionar um momento</button></div>
+      <div class="card"><h3>Minha lista de pessoas para pedir ajuda indireta</h3><p class="note">Pessoas que posso procurar em dias difíceis, mesmo sem falar diretamente sobre a crise.</p>
+        <div class="sp-tbl" id="spPi"></div><button type="button" data-spadd="pi">＋ Adicionar uma pessoa</button></div>
+      <div class="card"><h3>Estratégias com outras pessoas <small class="note">(vão para o plano, 6 a 10)</small></h3>
+        <ol class="sp-in" id="spB"></ol><div class="sp-exs" id="spExB"></div>
+        <label class="sp-done"><input type="checkbox" data-spdone="2"> Este passo está pronto</label></div>
+    </div>
+
+    <div class="sp-step" data-st="3">
+      <div class="card"><h3>Passo 4 · Familiares ou amigos para pedir ajuda direta</h3>
+        <p class="sp-tip">Se, mesmo depois das estratégias internas e das distrações, o sofrimento continuar intenso, talvez não seja o momento de decidir ou de se cuidar sozinho(a). É hora de procurar, de forma direta e clara, alguém de confiança. Quem são essas pessoas na sua vida? Elas sabem que podem ser procuradas?</p>
+        <h4>Minha lista de pessoas para pedir ajuda direta <small class="note">(vão para o plano)</small></h4>
+        <div class="sp-tbl" id="spPd"></div><button type="button" data-spadd="pd">＋ Adicionar uma pessoa</button>
+        <p class="sp-fixed">💚 <b>CVV: 188</b>, ligação gratuita, 24 horas (também por chat em cvv.org.br)</p>
+        <label class="sp-done"><input type="checkbox" data-spdone="3"> Este passo está pronto</label></div>
+    </div>
+
     <div class="sp-step" data-st="4">
+      <div class="card"><h3>Passo 5 · Profissionais e serviços de saúde</h3>
+        <p class="sp-tip">Numa crise mais intensa, pode ser preciso acionar profissionais ou serviços especializados. Eles são como o freio de emergência de um carro: servem para parar tudo e garantir a segurança. Deixe estes contatos sempre à mão.</p>
+        <h4>Minha lista de profissionais para pedir ajuda <small class="note">(vai para o plano)</small></h4>
+        <div class="sp-tbl" id="spPro"></div><button type="button" data-spadd="pro">＋ Adicionar profissional ou serviço</button>
+        <p class="sp-fixed">💚 <b>CVV – Centro de Valorização da Vida: 188</b> · 24 horas · nacional, ligação gratuita · cvv.org.br<br>🚑 <b>SAMU: 192</b> · ou ir ao pronto-socorro mais próximo</p>
+        <label class="sp-done"><input type="checkbox" data-spdone="4"> Este passo está pronto</label></div>
+    </div>
+
+    <div class="sp-step" data-st="5">
+      <div class="card"><h3>Passo 6 · Tornar o ambiente mais seguro</h3>
+        <p class="sp-tip">Assim como se confere pneus e freios antes de pegar a estrada, a prevenção também passa pelo ambiente: limitar o acesso a meios que poderiam ser usados numa tentativa, como armas, grandes quantidades de medicação ou objetos cortantes. Pensem em ações práticas que façam sentido para a realidade da pessoa.</p>
+        <ol class="sp-in" id="spAmb"></ol><div class="sp-exs" id="spExAmb"></div>
+        <label class="sp-done"><input type="checkbox" data-spdone="5"> Este passo está pronto</label></div>
+    </div>
+
+    <div class="sp-step" data-st="6">
       <div class="aa-paper sp-paper" id="spPaper"><div id="spDoc"></div></div>
-      <div class="row aa-noprint" style="justify-content:center;margin-top:14px"><button class="pri" id="spPdf" type="button">📄 Baixar PDF</button><button id="spPrint" type="button">🖨️ Imprimir</button></div>
+      <label class="sp-done aa-noprint" style="justify-content:center"><input type="checkbox" id="spEx"> Incluir os exercícios no PDF (em anexo, depois do plano)</label>
+      <div class="row aa-noprint" style="justify-content:center;margin-top:10px"><button class="pri" id="spPdf" type="button">📄 Baixar PDF</button><button id="spPrint" type="button">🖨️ Imprimir</button></div>
       <p class="note aa-noprint" style="text-align:center">As linhas em branco aparecem no PDF para completar depois, à mão.</p>
     </div>
     <div class="row aa-nav aa-noprint"><button id="spPrev" type="button">← Voltar</button><button class="pri" id="spNext" type="button">Próximo →</button></div>
@@ -1110,23 +1171,46 @@ const aaPdf=()=>docPdf($('aaPdf'),aaDocHTML(true),`plano-de-alta-${slug(S.player
 $('aaPdf').onclick=aaPdf;$('aaPrint').onclick=()=>window.print();
 
 // ---------- Plano de segurança ----------
-const SP_STEPS=[['⚠️','Sinais de alerta'],['🛟','Enfrentamento'],['📞','Pessoas'],['🏥','Profissionais'],['📄','Meu plano']];
-const SP_F=['nome','w0','w1','w2','w3','w4','w5','a0','a1','a2','a3','a4','b0','b1','b2','b3','b4','frN','frT','faN','faT','psqN','psqT','psqH','psiN','psiT','psiH','emg','int'];
-const SP_SEC=[['w0','w1','w2','w3','w4','w5'],['a0','a1','a2','a3','a4','b0','b1','b2','b3','b4'],['frN','frT','faN','faT'],['psqN','psqT','psiN','psiT','emg','int']];
-const SP_EXA=['Tomar um banho demorado','Sair para caminhar','Ouvir uma playlist que me acalma','Respirar devagar e ancorar no presente','Escrever o que estou sentindo','Assistir algo leve','Cuidar do meu animal','Rezar ou meditar','Segurar gelo ou lavar o rosto com água fria','Ler as minhas razões para viver'];
-const SP_EXB=['Ir a um lugar com pessoas (praça, café, shopping)','Ligar para alguém só para conversar','Visitar um(a) amigo(a)','Ficar perto de alguém da família','Participar de um grupo ou atividade','Mandar mensagem para alguém de confiança'];
-const SP_EXW=['Ficar sozinho(a) à noite','Brigas ou conflitos','Sentir que sou um peso','Desesperança','Vergonha intensa','Não conseguir dormir','Isolamento','Uso de álcool ou outras substâncias','Pensar que nada vai mudar','Datas difíceis'];
-const spNew=()=>({id:rid(),step:0,f:Object.assign(Object.fromEntries(SP_F.map(k=>[k,''])),{psqH:'horário comercial',psiH:'horário comercial'}),done:[false,false,false,false],date:new Date().toLocaleDateString('pt-BR')});
+const SP_STEPS=[['⚠️','Sinais de alerta'],['🧘','Estratégias internas'],['☕','Ajuda indireta'],['🤝','Ajuda direta'],['🏥','Profissionais'],['🏠','Ambiente seguro'],['📄','Meu plano']];
+const SP_TH=[['Sentir-se um peso ou sem valor',['Sou um peso para as pessoas','As pessoas ficariam melhor sem mim','Eu só atrapalho a vida dos outros','Não sou importante para ninguém','Sempre estrago tudo','Nada do que eu faço é suficiente','Nada em mim é suficiente','Sou difícil de amar','Sou substituível','Minha presença só gera problema']],
+ ['Sentir-se sozinho(a)',['As pessoas vão se cansar de mim','Ninguém realmente se importa','Se eu mostrar como estou, vou afastar todo mundo','Não posso contar com ninguém','Se eu pedir ajuda, vou incomodar']],
+ ['Desesperança e cansaço',['Nada vai melhorar de verdade','Vai ser sempre assim','Não vejo saída','Não tenho mais forças para lidar com a vida','A vida é pesada demais para mim','Não vale a pena continuar tentando','Não aguento mais sentir isso','Só queria que tudo parasse']],
+ ['Situações e emoções',['Ficar sozinho(a) à noite','Brigas ou conflitos','Não conseguir dormir','Vergonha intensa','Uso de álcool ou outras substâncias','Datas difíceis']]];
+const SP_IN=[['Regular o corpo',['Pausar e fazer a respiração diafragmática','Respirar e regular o corpo quando a emoção começa a subir','Meditar ou fazer exercícios de respiração','Fazer alongamento ou uma breve caminhada','Fazer alongamentos de 5 minutos','Praticar alongamentos ou yoga','Escutar sons relaxantes (chuva, mar, floresta)','Tirar uma soneca para recarregar a energia']],
+ ['Gentileza comigo',['Falar comigo com gentileza, como falaria com alguém querido','Falar comigo com compaixão em vez de me criticar','Lembrar que sou uma pessoa de valor e mereço cuidado, mesmo quando me sinto insuficiente','Cuidar da aparência (pentear-me, usar uma roupa de que gosto)','Escrever pensamentos positivos ou uma lista de gratidão','Escrever em um diário o que estou sentindo','Escrever cartas (mesmo que não envie)']],
+ ['Atividades prazerosas e simples',['Tomar um banho relaxante','Fazer uma caminhada ao ar livre','Ouvir música que traga boas lembranças','Escolher uma música que acalme ou que dê energia','Cantar minha música favorita','Dançar sozinho(a) em casa','Ler um livro, revista ou história em quadrinhos leve','Assistir a um filme ou série agradável','Preparar uma refeição simples e gostosa','Cozinhar ou assar algo simples (bolo, pão, biscoito)','Tomar um café ou chá devagar, prestando atenção ao sabor','Fazer jardinagem ou cuidar de plantas','Brincar ou passar tempo com meu animal de estimação','Rever fotos de momentos felizes','Fazer artesanato, desenho ou pintura','Montar um quebra-cabeça ou jogar um jogo de tabuleiro','Fazer uma compra pequena e prazerosa (uma fruta, uma flor)','Passear em um parque ou praça','Apreciar a natureza (olhar o céu, as árvores, ouvir pássaros)','Organizar um espaço pequeno da casa','Aprender algo novo em vídeos curtos ou tutoriais','Planejar mentalmente uma viagem ou passeio','Fazer voluntariado ou ajudar alguém']]];
+const SP_SOC=['Mandar uma mensagem rápida para um(a) colega','Oferecer carona para alguém','Convidar alguém para um café no intervalo','Compartilhar uma tarefa com alguém','Convidar alguém para almoçar','Ligar para conversar sobre outro assunto','Ir a um lugar com pessoas (praça, café, shopping)','Visitar um(a) amigo(a) ou familiar','Participar de um grupo ou atividade'];
+const SP_AMB=['Pedir para alguém de confiança guardar os meus medicamentos','Manter em casa só a quantidade de remédio necessária','Tirar armas de fogo de casa ou deixá-las com outra pessoa','Guardar objetos cortantes fora do meu alcance','Combinar com alguém ficar comigo nos dias mais difíceis','Evitar álcool e outras substâncias nos momentos de crise'];
+const SP_PROX=['','Amigo(a)','Colega','Familiar','Outro'];
+const SP_K={w:6,i:10,b:5,amb:6};
+const spKeys=g=>Array.from({length:SP_K[g]},(_,i)=>g+i);
+const SP_FK=['nome',...spKeys('w'),...spKeys('i'),...spKeys('b'),...spKeys('amb')];
+const SP_COLS={rpd:['h','sit','emo','int','pen'],ind:['sit','como'],pi:['nome','prox','cont','ativ'],pd:['nome','prox','cont','ativ'],pro:['tipo','nome','tel','loc']};
+const spProDef=()=>['Psiquiatra','Psicólogo(a)','Emergência psiquiátrica','Internação disponível na cidade'].map(t=>({id:rid(),tipo:t,nome:'',tel:'',loc:''}));
+const spNew=()=>({v:2,id:rid(),step:0,f:Object.fromEntries(SP_FK.map(k=>[k,''])),star:[],rpd:[],ind:[],pi:[],pd:[],pro:spProDef(),done:[false,false,false,false,false,false],ex:false,date:new Date().toLocaleDateString('pt-BR')});
 function spClean(c){
   const d=spNew();if(!c||typeof c!=='object')return d;
-  const f={};for(const k of SP_F){const v=c.f?.[k];f[k]=typeof v==='string'?v.slice(0,200):d.f[k]}
-  return {id:typeof c.id==='string'&&/^[\w-]{1,20}$/.test(c.id)?c.id:d.id,step:Math.max(0,Math.min(4,c.step|0)),f,done:[0,1,2,3].map(i=>!!(Array.isArray(c.done)&&c.done[i])),date:typeof c.date==='string'?c.date.slice(0,12):d.date};
+  const str=(v,n=200)=>typeof v==='string'?v.slice(0,n):'',A=v=>Array.isArray(v)?v:[];
+  const cf=c.f&&typeof c.f==='object'?c.f:{};
+  if(c.v!==2){ // plano da versão anterior
+    const o=d;o.id=str(c.id,20)||o.id;o.date=str(c.date,12)||o.date;o.f.nome=str(cf.nome,80);
+    spKeys('w').forEach(k=>o.f[k]=str(cf[k]));for(let i=0;i<5;i++){o.f['i'+i]=str(cf['a'+i]);o.f['b'+i]=str(cf['b'+i])}
+    if(cf.frN||cf.frT)o.pd.push({id:rid(),nome:str(cf.frN,80),prox:'Amigo(a)',cont:str(cf.frT,80),ativ:''});
+    if(cf.faN||cf.faT)o.pd.push({id:rid(),nome:str(cf.faN,80),prox:'Familiar',cont:str(cf.faT,80),ativ:''});
+    const tel=(t,h)=>[str(t,60),t&&h?`(${str(h,40)})`:''].filter(Boolean).join(' ');
+    o.pro[0].nome=str(cf.psqN,80);o.pro[0].tel=tel(cf.psqT,cf.psqH);o.pro[1].nome=str(cf.psiN,80);o.pro[1].tel=tel(cf.psiT,cf.psiH);o.pro[2].tel=str(cf.emg,120);o.pro[3].loc=str(cf.int);
+    return o}
+  const f={};for(const k of SP_FK)f[k]=str(cf[k],k==='nome'?80:200);
+  const rows=(l,cols,max)=>A(l).filter(r=>r&&typeof r==='object').slice(0,max).map(r=>{const o={id:/^[\w-]{1,20}$/.test(r.id)?r.id:rid()};for(const k of cols)o[k]=k==='int'?(r[k]===''||r[k]==null||isNaN(parseInt(r[k]))?'':String(Math.max(0,Math.min(10,parseInt(r[k]))))):k==='prox'?(SP_PROX.includes(r[k])?r[k]:''):str(r[k],k==='h'?20:200);return o});
+  return {v:2,id:typeof c.id==='string'&&/^[\w-]{1,20}$/.test(c.id)?c.id:d.id,step:Math.max(0,Math.min(6,c.step|0)),f,star:[...new Set(A(c.star).filter(n=>Number.isInteger(n)&&n>=0&&n<10))].slice(0,5),
+    rpd:rows(c.rpd,SP_COLS.rpd,16),ind:rows(c.ind,SP_COLS.ind,12),pi:rows(c.pi,SP_COLS.pi,10),pd:rows(c.pd,SP_COLS.pd,10),pro:rows(c.pro,SP_COLS.pro,10),
+    done:[0,1,2,3,4,5].map(i=>!!(A(c.done)[i])),ex:!!c.ex,date:str(c.date,12)||d.date};
 }
 if(!S.sp)S.sp=spNew();
 let spBuilt=false,spTimer=null,spSavedAt='';
 const spIsTera=()=>TERA&&me!==1;
 const spDB=()=>{const o=store.get('act-sp',{});return o&&typeof o==='object'?o:{}};
-const spHas=P=>SP_F.some(k=>k!=='nome'&&k!=='psqH'&&k!=='psiH'&&P.f[k].trim());
+const spHas=P=>SP_FK.some(k=>k!=='nome'&&P.f[k].trim())||P.rpd.length||P.ind.length||P.pi.length||P.pd.length||P.pro.some(r=>r.nome||r.tel||r.loc);
 function spSave(){
   if(!spIsTera()||!spHas(S.sp))return;
   const db=spDB(),P=S.sp;db[P.id]={nome:P.f.nome||S.players[1].name||'Sem nome',upd:Date.now(),d:P};store.set('act-sp',db);
@@ -1138,54 +1222,113 @@ function spList(){
   $('spSaveInfo').textContent=spSavedAt?`✓ Salvo neste aparelho às ${spSavedAt}`:'O plano é salvo automaticamente neste aparelho enquanto vocês preenchem.';
   box.innerHTML=ids.length?ids.map(id=>{const e=db[id],cur=id===S.sp.id;return `<li${cur?' class="cur"':''}><span><b>${esc(String(e.nome||'Sem nome'))}</b> · ${new Date(e.upd).toLocaleDateString('pt-BR')}${cur?' · <em>aberto agora</em>':''}</span><span>${cur?'':`<button type="button" data-spopen="${esc(id)}">Abrir</button>`}<button type="button" data-spdel="${esc(id)}" aria-label="Apagar">🗑️</button></span></li>`}).join(''):'<li class="note">Nenhum plano salvo ainda.</li>';
 }
+const spChips=(list,g)=>list.map(t=>`<button type="button" class="sp-ex" data-spex="${g}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+const spGroups=(groups,g)=>groups.map(([h,l])=>`<p class="sp-gh">${h}</p><div class="sp-exs">${spChips(l,g)}</div>`).join('');
+function spSlots(g,ph,start=1,star){return spKeys(g).map((k,i)=>`<li value="${start+i}"><div class="sp-li"><input data-spf="${k}" maxlength="200" placeholder="${ph}">${star?`<label class="sp-star" title="Levar para o plano"><input type="checkbox" data-spstar="${i}"><span>⭐ no plano</span></label>`:''}</div></li>`).join('')}
 function spBuild(){
   spBuilt=true;
   $('spMap').innerHTML=SP_STEPS.map(([e,l],i)=>`<li><button type="button" data-spgo="${i}"><span class="ic">${e}</span><span class="lb">${l}</span><span class="ct"></span></button></li>`).join('');
-  const chips=(arr,tgt)=>arr.map(t=>`<button type="button" class="sp-ex" data-spex="${tgt}">${esc(t)}</button>`).join('');
-  $('spExW').innerHTML=chips(SP_EXW,'w');$('spExA').innerHTML=chips(SP_EXA,'a');$('spExB').innerHTML=chips(SP_EXB,'b');
+  $('spW').innerHTML=spSlots('w','Pensamento, situação ou emoção');$('spExW').innerHTML=spGroups(SP_TH,'w');
+  $('spI').innerHTML=spSlots('i','Uma estratégia que posso usar sozinho(a)',1,true);$('spExI').innerHTML=spGroups(SP_IN,'i');
+  $('spB').innerHTML=spSlots('b','Algo com outras pessoas, sem precisar falar da crise',6);$('spExB').innerHTML=spChips(SP_SOC,'b');
+  $('spAmb').innerHTML=spSlots('amb','Uma medida prática para a minha realidade');$('spExAmb').innerHTML=spChips(SP_AMB,'amb');
 }
+const SP_TBL={
+  rpd:{box:'spRpd',cols:[['h','Horário',20,'Ex.: 7h'],['sit','Situação / contexto',200,'O que estava acontecendo?'],['emo','Emoção',60,'Ex.: tristeza'],['int','Intensidade (0 a 10)'],['pen','Pensamentos',200,'O que passou pela cabeça?']],btn:r=>r.pen?`<button type="button" class="sp-to" data-spto="w:${r.id}">→ levar o pensamento aos sinais</button>`:''},
+  ind:{box:'spInd',cols:[['sit','Situação / momento',200,'Ex.: de manhã, ao acordar irritado(a)'],['como','Como eu poderia pedir ajuda indireta',200,'Ex.: mandar mensagem e oferecer carona']],btn:r=>r.como?`<button type="button" class="sp-to" data-spto="b:${r.id}">→ levar ao plano</button>`:''},
+  pi:{box:'spPi',cols:[['nome','Nome',80,'Nome'],['prox','Grau de proximidade'],['cont','Forma de contato',80,'Telefone, WhatsApp, presencial'],['ativ','Atividades que podemos fazer juntos',200,'Ex.: tomar um café']],btn:r=>r.nome&&r.ativ?`<button type="button" class="sp-to" data-spto="p:${r.id}">→ levar ao plano</button>`:''},
+  pd:{box:'spPd',cols:[['nome','Nome',80,'Nome'],['prox','Grau de proximidade'],['cont','Forma de contato',80,'Telefone, WhatsApp, presencial'],['ativ','Atividades que podemos fazer juntos',200,'']]},
+  pro:{box:'spPro',cols:[['tipo','Profissional / serviço',80,'Ex.: CAPS'],['nome','Nome',80,'Nome'],['tel','Telefone / WhatsApp (horário)',120,'Ex.: (11) 9… · horário comercial'],['loc','Endereço / local de atendimento',200,'Endereço']]}};
+function spTbl(name){
+  const T=SP_TBL[name],box=$(T.box),L=S.sp[name],key=L.map(r=>r.id+(T.btn?(T.btn(r)?1:0):'')).join(',');
+  if(box._k!==key){box._k=key;
+    box.innerHTML=L.map(r=>`<div class="sp-r sp-r-${name}">${T.cols.map(([k,lab,ml,ph])=>`<label><span>${lab}</span>${k==='int'?`<select data-spr="${name}:${r.id}:${k}"><option value="">–</option>${Array.from({length:11},(_,i)=>`<option>${i}</option>`).join('')}</select>`:k==='prox'?`<select data-spr="${name}:${r.id}:${k}">${SP_PROX.map(o=>`<option value="${o}">${o||'–'}</option>`).join('')}</select>`:`<input data-spr="${name}:${r.id}:${k}" maxlength="${ml}" placeholder="${ph}">`}</label>`).join('')}<div class="sp-ra">${T.btn?T.btn(r):''}<button type="button" class="sp-del" data-sprdel="${name}:${r.id}" aria-label="Remover linha">🗑️</button></div></div>`).join('')||'<p class="note">Nenhuma linha ainda.</p>'}
+  box.querySelectorAll('[data-spr]').forEach(el=>{const [,id,k]=el.dataset.spr.split(':'),r=L.find(x=>x.id===id);if(r)aaSet(el,r[k])});
+}
+function spCounts(P){const f=P.f,n=g=>spKeys(g).filter(k=>f[k].trim()).length;
+  return [`${n('w')}/6`,`${n('i')}/10`,`${n('b')}/5`,`${P.pd.filter(r=>r.nome).length} pessoa(s)`,`${P.pro.filter(r=>r.tel||r.nome).length} contato(s)`,`${n('amb')} medida(s)`]}
+function spPlanA(P){const filled=spKeys('i').map((k,i)=>[i,P.f[k].trim()]).filter(x=>x[1]),st=filled.filter(x=>P.star.includes(x[0]));return (st.length?st:filled).slice(0,5).map(x=>x[1])}
 function spBlank(v){return v?esc(v):'<span class="sp-ln"></span>'}
-function spDocHTML(){
-  const f=S.sp.f,nome=esc(f.nome||S.players[1].name||'');
-  const ol=(ks,start)=>`<ol class="sp-ol" start="${start}">${ks.map(k=>`<li>${spBlank(f[k])}</li>`).join('')}</ol>`;
+function spDocHTML(withEx){
+  const P=S.sp,f=P.f,nome=esc(f.nome||S.players[1].name||'');
+  const ol=(vals,start,min)=>{const a=vals.slice();while(a.length<min)a.push('');return `<ol class="sp-ol" start="${start}">${a.map(v=>`<li>${spBlank(v)}</li>`).join('')}</ol>`};
+  const vals=g=>spKeys(g).map(k=>f[k].trim()).filter(Boolean);
+  const A=spPlanA(P),pd=P.pd.filter(r=>r.nome||r.cont),pro=P.pro.filter(r=>r.tipo||r.nome||r.tel||r.loc);
   const row=(lab,v)=>`<p class="sp-row"><b>${lab}</b> ${spBlank(v)}</p>`;
-  return `<div class="aa-blk aa-cover"><div class="aa-logo">🛟</div><h2>Meu plano de segurança</h2>${nome?`<p><b>${nome}</b></p>`:''}<p class="aa-meta">Construído em psicoterapia · ${esc(S.sp.date)}</p><p class="sp-use">Use este plano passo a passo, na ordem. Se um passo não ajudar, siga para o próximo.</p></div>`+
-  `<div class="aa-blk"><h3>1. Sinais de alerta</h3><p class="note">Situações, emoções ou pensamentos que podem levar à ideação suicida.</p>${ol(SP_SEC[0],1)}</div>`+
-  `<div class="aa-blk"><h3>2. Estratégias de enfrentamento</h3><p class="note">O que posso fazer rapidamente para lidar com os pensamentos ou aliviar a crise.</p><h4>A. Quando estiver sozinho(a) (recursos internos)</h4>${ol(['a0','a1','a2','a3','a4'],1)}</div><div class="aa-blk"><h4>B. Quando envolver outras pessoas (recursos sociais)</h4>${ol(['b0','b1','b2','b3','b4'],6)}</div>`+
-  `<div class="aa-blk"><h3>3. Contatar outras pessoas</h3>${row('Amigo(a):',[f.frN,f.frT].filter(Boolean).join(' · '))}${row('Familiar:',[f.faN,f.faT].filter(Boolean).join(' · '))}<p class="sp-row sp-fix"><b>CVV (Centro de Valorização da Vida):</b> 188 · ligação gratuita, 24 horas · também por chat em cvv.org.br</p></div>`+
-  `<div class="aa-blk"><h3>4. Contatar profissionais da saúde</h3>${row('Psiquiatra:',[f.psqN,f.psqT,f.psqT&&f.psqH?`(${f.psqH})`:''].filter(Boolean).join(' · '))}${row('Psicólogo(a):',[f.psiN,f.psiT,f.psiT&&f.psiH?`(${f.psiH})`:''].filter(Boolean).join(' · '))}${row('Emergência psiquiátrica:',f.emg)}${row('Internações disponíveis na cidade:',f.int)}<p class="sp-row sp-fix"><b>Emergência:</b> SAMU 192 · ou ir ao pronto-socorro mais próximo</p></div>`;
+  let h=`<div class="aa-blk aa-cover"><div class="aa-logo">🛟</div><h2>Meu plano de segurança</h2>${nome?`<p><b>${nome}</b></p>`:''}<p class="aa-meta">Construído em psicoterapia · ${esc(P.date)}</p><p class="sp-use">Use este plano passo a passo, na ordem. Se um passo não ajudar, siga para o próximo.</p></div>`+
+  `<div class="aa-blk"><h3>1. Sinais de alerta</h3><p class="note">Situações, emoções ou pensamentos que podem levar à ideação suicida.</p>${ol(vals('w'),1,6)}</div>`+
+  `<div class="aa-blk"><h3>2. Estratégias de enfrentamento</h3><p class="note">O que posso fazer rapidamente para lidar com os pensamentos ou aliviar a crise.</p><h4>A. Quando estiver sozinho(a) (recursos internos)</h4>${ol(A,1,5)}</div>`+
+  `<div class="aa-blk"><h4>B. Quando envolver outras pessoas (recursos sociais)</h4>${ol(vals('b'),6,5)}</div>`+
+  `<div class="aa-blk"><h3>3. Contatar outras pessoas</h3>${pd.length?pd.map(r=>`<p class="sp-row"><b>${esc(r.nome||'…')}</b>${r.prox?` (${esc(r.prox)})`:''}${r.cont?` · ${esc(r.cont)}`:''}</p>`).join(''):row('Amigo(a):','')+row('Familiar:','')}<p class="sp-row sp-fix"><b>CVV (Centro de Valorização da Vida):</b> 188 · ligação gratuita, 24 horas · também por chat em cvv.org.br</p></div>`+
+  `<div class="aa-blk"><h3>4. Contatar profissionais da saúde</h3>${pro.length?pro.map(r=>`<p class="sp-row"><b>${esc(r.tipo||'Serviço')}:</b> ${[r.nome,r.tel,r.loc].filter(Boolean).map(esc).join(' · ')||'<span class="sp-ln"></span>'}</p>`).join(''):''}<p class="sp-row sp-fix"><b>CVV:</b> 188 · 24 horas · nacional &nbsp;·&nbsp; <b>SAMU:</b> 192 · ou ir ao pronto-socorro mais próximo</p></div>`+
+  `<div class="aa-blk"><h3>5. Tornar o ambiente mais seguro</h3>${ol(vals('amb'),1,3)}<p class="sp-end">Construir e usar este plano é uma forma de cuidar de mim. Existe uma parte de mim que acredita que posso ficar bem, e eu deixo que ela me guie para pedir ajuda.</p></div>`;
+  if(withEx){
+    const tb=(hd,rows)=>`<table class="sp-tb"><tr>${hd.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x||'')}</td>`).join('')}</tr>`).join('')}</table>`;
+    const ch=(arr,n)=>{const o=[];for(let i=0;i<arr.length;i+=n)o.push(arr.slice(i,i+n));return o};
+    if(P.rpd.length)ch(P.rpd,6).forEach((c,i)=>h+=`<div class="aa-blk">${i?'':'<h3 class="sp-anx">Exercícios · Meu dia: sinais de alerta</h3>'}${tb(['Horário','Situação / contexto','Emoção (0–10)','Pensamentos'],c.map(r=>[r.h,r.sit,[r.emo,r.int!==''?`(${r.int})`:''].filter(Boolean).join(' '),r.pen]))}</div>`);
+    const iv=vals('i');if(iv.length)h+=`<div class="aa-blk"><h3 class="sp-anx">Exercícios · Minhas estratégias internas</h3>${ol(iv,1,0)}</div>`;
+    if(P.ind.length)h+=`<div class="aa-blk"><h3 class="sp-anx">Exercícios · Pedindo ajuda de forma indireta</h3>${tb(['Situação / momento','Como eu poderia pedir ajuda indireta'],P.ind.map(r=>[r.sit,r.como]))}</div>`;
+    if(P.pi.length)h+=`<div class="aa-blk"><h3 class="sp-anx">Exercícios · Pessoas para pedir ajuda indireta</h3>${tb(['Nome','Proximidade','Contato','Atividades juntos'],P.pi.map(r=>[r.nome,r.prox,r.cont,r.ativ]))}</div>`;
+    if(P.pd.length)h+=`<div class="aa-blk"><h3 class="sp-anx">Exercícios · Pessoas para pedir ajuda direta</h3>${tb(['Nome','Proximidade','Contato','Atividades juntos'],P.pd.map(r=>[r.nome,r.prox,r.cont,r.ativ]))}</div>`;
+  }
+  return h;
 }
 function renderSp(){
   if(!spBuilt)spBuild();
-  const P=S.sp,f=P.f;
+  const P=S.sp,f=P.f,cts=spCounts(P);
   document.querySelectorAll('#spMap [data-spgo]').forEach(b=>{const i=+b.dataset.spgo;b.removeAttribute('aria-current');if(i===P.step)b.setAttribute('aria-current','step');
-    b.classList.toggle('done',i<4&&P.done[i]);const ct=b.querySelector('.ct');if(i<4){const ks=SP_SEC[i];ct.textContent=P.done[i]?'pronto ✓':`${ks.filter(k=>f[k].trim()).length}/${ks.length}`}else ct.textContent=''});
+    b.classList.toggle('done',i<6&&P.done[i]);b.querySelector('.ct').textContent=i<6?(P.done[i]?'pronto ✓':cts[i]):''});
   document.querySelectorAll('#v-seg .sp-step').forEach(d=>d.classList.toggle('on',+d.dataset.st===P.step));
   document.querySelectorAll('#v-seg [data-spf]').forEach(el=>aaSet(el,f[el.dataset.spf]));
   document.querySelectorAll('#v-seg [data-spdone]').forEach(el=>el.checked=P.done[+el.dataset.spdone]);
-  $('spPrev').hidden=P.step===0;$('spNext').hidden=P.step===4;
-  if(P.step===4)$('spDoc').innerHTML=spDocHTML();
+  document.querySelectorAll('#v-seg [data-spstar]').forEach(el=>{const i=+el.dataset.spstar;el.checked=P.star.includes(i);el.disabled=!f['i'+i].trim()||(!el.checked&&P.star.length>=5)});
+  document.querySelectorAll('#v-seg .sp-ex').forEach(b=>{const g=b.dataset.spex;b.setAttribute('aria-pressed',spKeys(g).some(k=>f[k]===b.dataset.t))});
+  $('spEx').checked=P.ex;
+  Object.keys(SP_TBL).forEach(spTbl);
+  $('spRpdRef').innerHTML=P.rpd.filter(r=>r.sit||r.pen).map(r=>`<li><span><b>${esc(r.h||'–')}</b> ${esc(r.sit)}${r.emo?` · <i>${esc(r.emo)}${r.int!==''?` (${esc(r.int)})`:''}</i>`:''}</span><button type="button" class="sp-to" data-spmom="${r.id}">＋ usar este momento</button></li>`).join('')||'<li class="note">Preencham o “Meu dia” no passo 1 para ver os momentos aqui.</li>';
+  $('spStarN').textContent=`${P.star.length} de 5 marcadas`;
+  $('spPrev').hidden=P.step===0;$('spNext').hidden=P.step===6;
+  if(P.step===6)$('spDoc').innerHTML=spDocHTML(false);
   $('spMgr').hidden=!spIsTera();
-  if(spIsTera()){if(!f.nome&&connected&&S.players[1].name&&S.players[1].name!=='Paciente'){f.nome=S.players[1].name;aaSet($('spNome'),f.nome)}clearTimeout(spTimer);spTimer=setTimeout(spSave,700);if(!spList._d){spList._d=1;spList()}}
+  if(spIsTera()){if(!f.nome&&connected&&S.players[1].name&&S.players[1].name!=='Paciente'){f.nome=S.players[1].name;aaSet($('spNome'),f.nome)}clearTimeout(spTimer);spTimer=setTimeout(spSave,400);if(!spList._d){spList._d=1;spList()}}
 }
 const spV=$('v-seg');
+addEventListener('pagehide',()=>{clearTimeout(spTimer);spSave()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(spTimer);spSave()}});
+const spPut=(g,tx)=>{const P=S.sp,ks=spKeys(g);if(!tx||ks.some(k=>P.f[k]===tx))return true;const k=ks.find(k=>!P.f[k].trim());if(!k)return false;P.f[k]=tx.slice(0,200);return true};
 spV.addEventListener('click',e=>{
   const P=S.sp,t=e.target;let b;
+  const nope=b=>{b.classList.add('full');setTimeout(()=>b.classList.remove('full'),700)};
   if(b=t.closest('[data-spgo]')){P.step=+b.dataset.spgo;sync();return}
-  if(b=t.closest('[data-spex]')){const g=b.dataset.spex,ks=g==='w'?SP_SEC[0]:g==='a'?['a0','a1','a2','a3','a4']:['b0','b1','b2','b3','b4'],tx=b.textContent;
-    if(ks.some(k=>P.f[k]===tx))return;const k=ks.find(k=>!P.f[k].trim());if(!k){b.classList.add('full');setTimeout(()=>b.classList.remove('full'),600);return}P.f[k]=tx;sync();return}
+  if(b=t.closest('[data-spex]')){const g=b.dataset.spex,tx=b.dataset.t,k=spKeys(g).find(k=>P.f[k]===tx);
+    if(k){P.f[k]='';if(g==='i')P.star=P.star.filter(n=>n!==+k.slice(1));sync();return}
+    if(!spPut(g,tx))return nope(b);sync();return}
+  if(b=t.closest('[data-spadd]')){const n=b.dataset.spadd,L=P[n],max={rpd:16,ind:12,pi:10,pd:10,pro:10}[n];if(L.length>=max)return nope(b);const r={id:rid()};SP_COLS[n].forEach(k=>r[k]='');L.push(r);sync();
+    setTimeout(()=>{const el=document.querySelector(`[data-spr^="${n}:${r.id}:"]`);el&&el.focus()},50);return}
+  if(b=t.closest('[data-sprdel]')){const [n,id]=b.dataset.sprdel.split(':'),r=P[n].find(x=>x.id===id);if(r&&SP_COLS[n].some(k=>r[k])&&!confirm('Remover esta linha?'))return;P[n]=P[n].filter(x=>x.id!==id);sync();return}
+  if(b=t.closest('[data-spmom]')){const r=P.rpd.find(x=>x.id===b.dataset.spmom);if(!r||P.ind.length>=12)return;P.ind.push({id:rid(),sit:[r.h,r.sit].filter(Boolean).join(' – ').slice(0,200),como:''});sync();return}
+  if(b=t.closest('[data-spto]')){const [g,id]=b.dataset.spto.split(':');let ok=true;
+    if(g==='w'){const r=P.rpd.find(x=>x.id===id);ok=spPut('w',r&&r.pen)}
+    else if(g==='b'){const r=P.ind.find(x=>x.id===id);ok=spPut('b',r&&r.como)}
+    else if(g==='p'){const r=P.pi.find(x=>x.id===id);ok=spPut('b',r&&`${r.nome}: ${r.ativ}`)}
+    if(!ok)return nope(b);b.textContent='✓ no plano';sync();return}
   if(b=t.closest('[data-spopen]')){const d=spDB()[b.dataset.spopen];if(!d)return;spSave();S.sp=spClean(d.d);spSavedAt='';sync();spList();return}
   if(b=t.closest('[data-spdel]')){const db=spDB(),id=b.dataset.spdel;if(!db[id]||!confirm(`Apagar o plano de ${db[id].nome} deste aparelho? Isso não pode ser desfeito.`))return;delete db[id];store.set('act-sp',db);if(id===S.sp.id){S.sp=spNew();spSavedAt='';sync()}spList();return}
 });
-spV.addEventListener('input',e=>{const el=e.target;if(el.dataset.spf){S.sp.f[el.dataset.spf]=el.value.slice(0,200);sync()}else if(el.dataset.spdone){S.sp.done[+el.dataset.spdone]=el.checked;sync()}});
+const spInput=e=>{const el=e.target,P=S.sp;
+  if(el.dataset.spf){P.f[el.dataset.spf]=el.value.slice(0,el.dataset.spf==='nome'?80:200);if(!el.value.trim()&&el.dataset.spf[0]==='i')P.star=P.star.filter(n=>'i'+n!==el.dataset.spf);sync()}
+  else if(el.dataset.spdone){P.done[+el.dataset.spdone]=el.checked;sync()}
+  else if(el.dataset.spstar){const i=+el.dataset.spstar;P.star=el.checked?[...new Set(P.star.concat(i))].slice(0,5):P.star.filter(n=>n!==i);sync()}
+  else if(el.dataset.spr){const [n,id,k]=el.dataset.spr.split(':'),r=P[n].find(x=>x.id===id);if(r){r[k]=el.value.slice(0,200);sync()}}
+  else if(el.id==='spEx'){P.ex=el.checked;sync()}};
+spV.addEventListener('input',spInput);
 $('spPrev').onclick=()=>{S.sp.step=Math.max(0,S.sp.step-1);sync();spV.scrollIntoView({behavior:'smooth'})};
-$('spNext').onclick=()=>{S.sp.step=Math.min(4,S.sp.step+1);sync();spV.scrollIntoView({behavior:'smooth'})};
+$('spNext').onclick=()=>{S.sp.step=Math.min(6,S.sp.step+1);sync();spV.scrollIntoView({behavior:'smooth'})};
 $('spNew').onclick=()=>{if(spHas(S.sp))spSave();S.sp=spNew();spSavedAt='';sync();spList()};
-$('spExport').onclick=()=>{const P=S.sp,blob=new Blob([JSON.stringify({tipo:'plano-de-seguranca',v:1,plano:P},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`plano-de-seguranca-${slug(P.f.nome||S.players[1].name)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+$('spExport').onclick=()=>{const P=S.sp,blob=new Blob([JSON.stringify({tipo:'plano-de-seguranca',v:2,plano:P},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`plano-de-seguranca-${slug(P.f.nome||S.players[1].name)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 $('spImport').onclick=()=>$('spFile').click();
 $('spFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const j=JSON.parse(await file.text());if(!j||j.tipo!=='plano-de-seguranca')throw 0;if(spHas(S.sp))spSave();S.sp=spClean(j.plano);spSavedAt='';sync();spSave()}catch{alert('Esse arquivo não parece ser um plano de segurança salvo por este site.')}};
-$('spPdf').onclick=()=>docPdf($('spPdf'),spDocHTML(),`plano-de-seguranca-${slug(S.sp.f.nome||S.players[1].name)}.pdf`);
-$('spPrint').onclick=()=>window.print();
+$('spPdf').onclick=()=>docPdf($('spPdf'),spDocHTML(S.sp.ex),`plano-de-seguranca-${slug(S.sp.f.nome||S.players[1].name)}.pdf`);
+$('spPrint').onclick=()=>{$('spDoc').innerHTML=spDocHTML(S.sp.ex);window.print();setTimeout(()=>$('spDoc').innerHTML=spDocHTML(false),500)};
 
 // ---------- Baralho ----------
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
