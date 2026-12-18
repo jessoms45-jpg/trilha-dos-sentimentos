@@ -337,6 +337,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     <div class="code" id="rCode">-----</div>
     <input id="rLink" readonly style="margin-top:12px">
     <div class="row" style="margin-top:10px"><button class="pri" id="rCopy" type="button">Copiar link</button><button id="rClose" type="button">Fechar</button></div>
+    <p class="note">No tablet ou celular: depois de enviar o link, volte para esta página e deixe-a aberta até a outra pessoa entrar.</p>
     <p class="note" id="rNote"></p>
   </div>
 </div>
@@ -1050,25 +1051,50 @@ function mkCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({l
 function send(){if(role==='host')S.view=view;if(conn&&conn.open)try{conn.send({t:'state',s:S})}catch{}}
 function netUI(){
   const p=$('pill');p.className=connected?'on':role==='solo'?'':'wait';
-  $('pillTxt').textContent=connected?`Jogando com ${S.players[1-me].name}`:role==='host'?(roomCode?`Sala ${roomCode} · esperando`:'Criando sala…'):role==='guest'?'Conectando…':'Jogando nesta tela';
+  $('pillTxt').textContent=connected?`Jogando com ${S.players[1-me].name}`:role==='host'?(roomCode?`Sala ${roomCode} · esperando`:'Criando sala…'):role==='guest'?(gMsg||'Conectando…'):'Jogando nesta tela';
 }
-function startHost(){
-  role='host';me=0;S.players[0].name=myName||S.players[0].name;roomCode='';netUI();
-  const c=mkCode();peer=new Peer(PFX+c,opts());
-  peer.on('open',()=>{roomCode=c;netUI();showRoom()});
-  peer.on('connection',cn=>{if(conn&&conn.open){cn.close();return}bind(cn)});
-  peer.on('disconnected',()=>{try{peer.reconnect()}catch{}});
-  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();startHost()}else netErr(e)});
+let hostTries=0,gTries=0,retryPending=false,openT=null,gMsg='',wl=null;
+const wake=async()=>{try{if('wakeLock' in navigator&&!document.hidden&&role!=='solo'&&!wl)wl=await navigator.wakeLock.request('screen'),wl.addEventListener('release',()=>wl=null)}catch{}};
+function startHost(code){
+  role='host';me=0;S.players[0].name=myName||S.players[0].name;if(!code)roomCode='';netUI();
+  const c=code||mkCode();let opened=false;
+  try{peer?.destroy()}catch{}
+  const pr=peer=new Peer(PFX+c,opts());
+  pr.on('open',()=>{opened=true;hostTries=0;const isNew=!roomCode;roomCode=c;netUI();if(isNew)showRoom()});
+  pr.on('connection',cn=>{const old=conn;bind(cn);if(old&&old!==cn)try{old.close()}catch{}});
+  pr.on('disconnected',()=>setTimeout(()=>{if(pr===peer&&pr.disconnected&&!pr.destroyed&&!document.hidden)try{pr.reconnect()}catch{}},1500));
+  pr.on('error',e=>{
+    if(pr!==peer)return;
+    if(e.type==='unavailable-id'){
+      if(opened)setTimeout(()=>{if(pr===peer&&pr.disconnected&&!pr.destroyed)try{pr.reconnect()}catch{}},3000);
+      else if(code&&++hostTries<60)setTimeout(()=>{if(pr===peer)startHost(c)},3000);
+      else startHost();
+    }else if(['network','server-error','socket-error','socket-closed','disconnected'].includes(e.type)){
+      if(opened||code)setTimeout(()=>{if(pr===peer&&role==='host'){if(pr.destroyed)startHost(c);else if(pr.disconnected)try{pr.reconnect()}catch{}}},3000);else netErr(e);
+    }else if(e.type!=='peer-unavailable')netErr(e);
+  });
 }
 function startGuest(c){
-  role='guest';me=1;netUI();
-  peer=new Peer(opts());
-  peer.on('open',()=>bind(peer.connect(PFX+c,{reliable:true})));
-  peer.on('error',e=>netErr(e));
+  role='guest';me=1;netUI();retryPending=false;
+  try{peer?.destroy()}catch{}
+  const pr=peer=new Peer(opts());
+  pr.on('open',()=>{bind(pr.connect(PFX+c,{reliable:true}));clearTimeout(openT);openT=setTimeout(()=>{if(!connected)retryGuest(c)},15000)});
+  pr.on('error',e=>{if(pr!==peer)return;if(e.type==='peer-unavailable'||['network','server-error','socket-error','socket-closed','webrtc'].includes(e.type))retryGuest(c);else netErr(e)});
 }
+function retryGuest(c){
+  clearTimeout(openT);if(connected||retryPending||role!=='guest')return;
+  if(++gTries>20){gTries=0;gMsg='';netErr({type:'peer-unavailable'});return}
+  retryPending=true;gMsg='Procurando a sala…';netUI();
+  setTimeout(()=>{retryPending=false;if(!connected&&role==='guest')startGuest(c)},3000);
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)return;wake();
+  if(role==='host'&&peer&&roomCode){if(peer.destroyed)startHost(roomCode);else if(peer.disconnected)try{peer.reconnect()}catch{}}
+  if(role==='guest'&&!connected&&lastCode&&!retryPending)startGuest(lastCode);
+});
 function bind(cn){
   conn=cn;
-  cn.on('open',()=>{connected=true;if(role==='guest')fresh=true;if(role==='guest')cn.send({t:'hello',name:myName});else send();render()});
+  cn.on('open',()=>{connected=true;gTries=0;gMsg='';clearTimeout(openT);if(role==='guest')fresh=true;if(role==='guest')cn.send({t:'hello',name:myName});else send();render()});
   cn.on('data',m=>{
     if(!m||typeof m!=='object')return;
     if(m.t==='hello'&&role==='host'){S.players[1].name=String(m.name||'Paciente').slice(0,20);sync()}
@@ -1077,11 +1103,11 @@ function bind(cn){
       effects();render();
     }
   });
-  cn.on('close',()=>{connected=false;conn=null;render();if(role==='guest')$('pillTxt').textContent='Conexão caiu · toque para reconectar'});
+  cn.on('close',()=>{if(conn!==cn)return;connected=false;conn=null;render();if(role==='guest'&&lastCode){gTries=0;retryGuest(lastCode)}});
   cn.on('error',()=>{});
 }
 function netErr(e){
-  const msg=e.type==='peer-unavailable'?'Sala não encontrada. Confira o código ou peça um link novo.':e.type==='network'||e.type==='server-error'||e.type==='socket-error'?'Sem conexão com a internet ou servidor de conexão fora do ar. Tente de novo em instantes.':'Não foi possível conectar ('+e.type+').';
+  const msg=e.type==='peer-unavailable'?'Sala não encontrada. Confira o código, se a página de quem criou a sala continua aberta e se vocês estão no mesmo site (o das crianças ou o Espaço ACT).':e.type==='network'||e.type==='server-error'||e.type==='socket-error'?'Sem conexão com a internet ou servidor de conexão fora do ar. Tente de novo em instantes.':'Não foi possível conectar ('+e.type+').';
   role='solo';connected=false;netUI();$('welcome').hidden=false;$('wMsg').textContent=msg;
 }
 function showRoom(){
@@ -1102,8 +1128,8 @@ let lastCode='',fresh=false;
 const getName=()=>{myName=$('nm').value.trim().slice(0,20);if(!myName){$('nm').focus();$('wMsg').textContent='Escreva seu nome para começar.';return false}store.set('ts-name',myName);return true};
 const noPeer=()=>{if(window.Peer)return false;$('wMsg').textContent='Não consegui carregar a parte de conexão (sem internet?). Dá para jogar só nesta tela, compartilhando a tela no Meet.';return true};
 $('nm').value=myName;
-$('wCreate').onclick=()=>{if(!getName()||noPeer())return;$('welcome').hidden=true;startHost();render()};
-const joinWith=c=>{c=(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5){$('wMsg').textContent='O código tem 5 letras/números.';return}if(!getName()||noPeer())return;lastCode=c;$('welcome').hidden=true;startGuest(c)};
+$('wCreate').onclick=()=>{if(!getName()||noPeer())return;$('welcome').hidden=true;startHost();wake();render()};
+const joinWith=c=>{c=(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5){$('wMsg').textContent='O código tem 5 letras/números.';return}if(!getName()||noPeer())return;lastCode=c;$('welcome').hidden=true;startGuest(c);wake()};
 $('wJoin').onclick=()=>joinWith($('wCode').value);
 $('wCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinWith($('wCode').value)});
 $('wSolo').onclick=()=>{if(getName()){S.players[0].name=myName;$('welcome').hidden=true;role='solo';render()}};
