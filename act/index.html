@@ -1201,13 +1201,16 @@ const SP_IN=[['Regular o corpo',['Pausar e fazer a respiração diafragmática',
  ['Atividades prazerosas e simples',['Tomar um banho relaxante','Fazer uma caminhada ao ar livre','Ouvir música que traga boas lembranças','Escolher uma música que acalme ou que dê energia','Cantar minha música favorita','Dançar sozinho(a) em casa','Ler um livro, revista ou história em quadrinhos leve','Assistir a um filme ou série agradável','Preparar uma refeição simples e gostosa','Cozinhar ou assar algo simples (bolo, pão, biscoito)','Tomar um café ou chá devagar, prestando atenção ao sabor','Fazer jardinagem ou cuidar de plantas','Brincar ou passar tempo com meu animal de estimação','Rever fotos de momentos felizes','Fazer artesanato, desenho ou pintura','Montar um quebra-cabeça ou jogar um jogo de tabuleiro','Fazer uma compra pequena e prazerosa (uma fruta, uma flor)','Passear em um parque ou praça','Apreciar a natureza (olhar o céu, as árvores, ouvir pássaros)','Organizar um espaço pequeno da casa','Aprender algo novo em vídeos curtos ou tutoriais','Planejar mentalmente uma viagem ou passeio','Fazer voluntariado ou ajudar alguém']]];
 const SP_SOC=['Mandar uma mensagem rápida para um(a) colega','Oferecer carona para alguém','Convidar alguém para um café no intervalo','Compartilhar uma tarefa com alguém','Convidar alguém para almoçar','Ligar para conversar sobre outro assunto','Ir a um lugar com pessoas (praça, café, shopping)','Visitar um(a) amigo(a) ou familiar','Participar de um grupo ou atividade'];
 const SP_AMB=['Pedir para alguém de confiança guardar os meus medicamentos','Manter em casa só a quantidade de remédio necessária','Tirar armas de fogo de casa ou deixá-las com outra pessoa','Guardar objetos cortantes fora do meu alcance','Combinar com alguém ficar comigo nos dias mais difíceis','Evitar álcool e outras substâncias nos momentos de crise'];
+const SP_PRE={w:new Set(SP_TH.flatMap(g=>g[1])),i:new Set(SP_IN.flatMap(g=>g[1])),b:new Set(SP_SOC),amb:new Set(SP_AMB)};
+const SP_DEF={w:['Não conseguir dormir','Sou um peso para as pessoas','Não vejo saída'],i:['Pausar e fazer a respiração diafragmática','Falar comigo com gentileza, como falaria com alguém querido','Tomar um banho relaxante'],b:['Mandar uma mensagem rápida para um(a) colega','Convidar alguém para um café no intervalo','Ligar para conversar sobre outro assunto'],amb:['Pedir para alguém de confiança guardar os meus medicamentos','Guardar objetos cortantes fora do meu alcance','Combinar com alguém ficar comigo nos dias mais difíceis']};
+const SP_DEFALL=new Set(Object.values(SP_DEF).flat());
 const SP_PROX=['','Amigo(a)','Colega','Familiar','Outro'];
 const SP_K={w:6,i:10,b:5,amb:6};
 const spKeys=g=>Array.from({length:SP_K[g]},(_,i)=>g+i);
 const SP_FK=['nome',...spKeys('w'),...spKeys('i'),...spKeys('b'),...spKeys('amb')];
 const SP_COLS={rpd:['h','sit','emo','int','pen'],ind:['sit','como'],pi:['nome','prox','cont','ativ'],pd:['nome','prox','cont','ativ'],pro:['tipo','nome','tel','loc']};
 const spProDef=()=>['Psiquiatra','Psicólogo(a)','Emergência psiquiátrica','Internação disponível na cidade'].map(t=>({id:rid(),tipo:t,nome:'',tel:'',loc:''}));
-const spNew=()=>({v:2,id:rid(),step:0,f:Object.fromEntries(SP_FK.map(k=>[k,''])),star:[],rpd:[],ind:[],pi:[],pd:[],pro:spProDef(),done:[false,false,false,false,false,false],ex:false,date:new Date().toLocaleDateString('pt-BR')});
+const spNew=()=>({v:2,id:rid(),step:0,f:Object.assign(Object.fromEntries(SP_FK.map(k=>[k,''])),...Object.entries(SP_DEF).map(([g,l])=>Object.fromEntries(l.map((t,i)=>[g+i,t])))),star:[],rpd:[],ind:[],pi:[],pd:[{id:rid(),nome:'',prox:'Amigo(a)',cont:'',ativ:''},{id:rid(),nome:'',prox:'Familiar',cont:'',ativ:''}],pro:spProDef(),cx:{w:[],i:[],b:[],amb:[]},done:[false,false,false,false,false,false],ex:false,date:new Date().toLocaleDateString('pt-BR')});
 function spClean(c){
   const d=spNew();if(!c||typeof c!=='object')return d;
   const str=(v,n=200)=>typeof v==='string'?v.slice(0,n):'',A=v=>Array.isArray(v)?v:[];
@@ -1219,18 +1222,20 @@ function spClean(c){
     if(cf.faN||cf.faT)o.pd.push({id:rid(),nome:str(cf.faN,80),prox:'Familiar',cont:str(cf.faT,80),ativ:''});
     const tel=(t,h)=>[str(t,60),t&&h?`(${str(h,40)})`:''].filter(Boolean).join(' ');
     o.pro[0].nome=str(cf.psqN,80);o.pro[0].tel=tel(cf.psqT,cf.psqH);o.pro[1].nome=str(cf.psiN,80);o.pro[1].tel=tel(cf.psiT,cf.psiH);o.pro[2].tel=str(cf.emg,120);o.pro[3].loc=str(cf.int);
+    o.f=Object.fromEntries(SP_FK.map(k=>[k,k in o.f&&!SP_DEFALL.has(o.f[k])?o.f[k]:'']));o.f.nome=str(cf.nome,80);spKeys('w').forEach(k=>o.f[k]=str(cf[k]));for(let i=0;i<5;i++){o.f['i'+i]=str(cf['a'+i]);o.f['b'+i]=str(cf['b'+i])}o.pd=o.pd.filter(r=>r.nome||r.cont);
     return o}
   const f={};for(const k of SP_FK)f[k]=str(cf[k],k==='nome'?80:200);
   const rows=(l,cols,max)=>A(l).filter(r=>r&&typeof r==='object').slice(0,max).map(r=>{const o={id:/^[\w-]{1,20}$/.test(r.id)?r.id:rid()};for(const k of cols)o[k]=k==='int'?(r[k]===''||r[k]==null||isNaN(parseInt(r[k]))?'':String(Math.max(0,Math.min(10,parseInt(r[k]))))):k==='prox'?(SP_PROX.includes(r[k])?r[k]:''):str(r[k],k==='h'?20:200);return o});
   return {v:2,id:typeof c.id==='string'&&/^[\w-]{1,20}$/.test(c.id)?c.id:d.id,step:Math.max(0,Math.min(6,c.step|0)),f,star:[...new Set(A(c.star).filter(n=>Number.isInteger(n)&&n>=0&&n<10))].slice(0,5),
     rpd:rows(c.rpd,SP_COLS.rpd,16),ind:rows(c.ind,SP_COLS.ind,12),pi:rows(c.pi,SP_COLS.pi,10),pd:rows(c.pd,SP_COLS.pd,10),pro:rows(c.pro,SP_COLS.pro,10),
+    cx:Object.fromEntries(['w','i','b','amb'].map(g=>[g,[...new Set(A(c.cx?.[g]).filter(x=>typeof x==='string'&&x.trim()&&!SP_PRE[g].has(x)).map(x=>x.slice(0,200)))].slice(0,20)])),
     done:[0,1,2,3,4,5].map(i=>!!(A(c.done)[i])),ex:!!c.ex,date:str(c.date,12)||d.date};
 }
 if(!S.sp)S.sp=spNew();
 let spBuilt=false,spTimer=null,spSavedAt='';
 const spIsTera=()=>TERA&&me!==1;
 const spDB=()=>{const o=store.get('act-sp',{});return o&&typeof o==='object'?o:{}};
-const spHas=P=>SP_FK.some(k=>k!=='nome'&&P.f[k].trim())||P.rpd.length||P.ind.length||P.pi.length||P.pd.length||P.pro.some(r=>r.nome||r.tel||r.loc);
+const spHas=P=>SP_FK.some(k=>k!=='nome'&&P.f[k].trim()&&!SP_DEFALL.has(P.f[k]))||P.rpd.length||P.ind.length||P.pi.length||P.pd.some(r=>r.nome||r.cont)||P.pro.some(r=>r.nome||r.tel||r.loc);
 function spSave(){
   if(!spIsTera()||!spHas(S.sp))return;
   const db=spDB(),P=S.sp;db[P.id]={nome:P.f.nome||S.players[1].name||'Sem nome',upd:Date.now(),d:P};store.set('act-sp',db);
@@ -1248,17 +1253,18 @@ function spSlots(g,ph,start=1,star){return spKeys(g).map((k,i)=>`<li value="${st
 function spBuild(){
   spBuilt=true;
   $('spMap').innerHTML=SP_STEPS.map(([e,l],i)=>`<li><button type="button" data-spgo="${i}"><span class="ic">${e}</span><span class="lb">${l}</span><span class="ct"></span></button></li>`).join('');
-  $('spW').innerHTML=spSlots('w','Pensamento, situação ou emoção');$('spExW').innerHTML=spGroups(SP_TH,'w');
-  $('spI').innerHTML=spSlots('i','Uma estratégia que posso usar sozinho(a)',1,true);$('spExI').innerHTML=spGroups(SP_IN,'i');
-  $('spB').innerHTML=spSlots('b','Algo com outras pessoas, sem precisar falar da crise',6);$('spExB').innerHTML=spChips(SP_SOC,'b');
-  $('spAmb').innerHTML=spSlots('amb','Uma medida prática para a minha realidade');$('spExAmb').innerHTML=spChips(SP_AMB,'amb');
+  $('spW').innerHTML=spSlots('w','');$('spExW').innerHTML=spGroups(SP_TH,'w');
+  $('spI').innerHTML=spSlots('i','',1,true);$('spExI').innerHTML=spGroups(SP_IN,'i');
+  $('spB').innerHTML=spSlots('b','',6);$('spExB').innerHTML=spChips(SP_SOC,'b');
+  $('spAmb').innerHTML=spSlots('amb','');$('spExAmb').innerHTML=spChips(SP_AMB,'amb');
+  [['w','spExW'],['i','spExI'],['b','spExB'],['amb','spExAmb']].forEach(([g,id])=>$(id).insertAdjacentHTML('afterend',`<div class="sp-cxw" id="spCx_${g}"></div>`));
 }
 const SP_TBL={
-  rpd:{box:'spRpd',cols:[['h','Horário',20,'Ex.: 7h'],['sit','Situação / contexto',200,'O que estava acontecendo?'],['emo','Emoção',60,'Ex.: tristeza'],['int','Intensidade (0 a 10)'],['pen','Pensamentos',200,'O que passou pela cabeça?']],btn:r=>r.pen?`<button type="button" class="sp-to" data-spto="w:${r.id}">→ levar o pensamento aos sinais</button>`:''},
-  ind:{box:'spInd',cols:[['sit','Situação / momento',200,'Ex.: de manhã, ao acordar irritado(a)'],['como','Como eu poderia pedir ajuda indireta',200,'Ex.: mandar mensagem e oferecer carona']],btn:r=>r.como?`<button type="button" class="sp-to" data-spto="b:${r.id}">→ levar ao plano</button>`:''},
-  pi:{box:'spPi',cols:[['nome','Nome',80,'Nome'],['prox','Grau de proximidade'],['cont','Forma de contato',80,'Telefone, WhatsApp, presencial'],['ativ','Atividades que podemos fazer juntos',200,'Ex.: tomar um café']],btn:r=>r.nome&&r.ativ?`<button type="button" class="sp-to" data-spto="p:${r.id}">→ levar ao plano</button>`:''},
-  pd:{box:'spPd',cols:[['nome','Nome',80,'Nome'],['prox','Grau de proximidade'],['cont','Forma de contato',80,'Telefone, WhatsApp, presencial'],['ativ','Atividades que podemos fazer juntos',200,'']]},
-  pro:{box:'spPro',cols:[['tipo','Profissional / serviço',80,'Ex.: CAPS'],['nome','Nome',80,'Nome'],['tel','Telefone / WhatsApp (horário)',120,'Ex.: (11) 9… · horário comercial'],['loc','Endereço / local de atendimento',200,'Endereço']]}};
+  rpd:{box:'spRpd',cols:[['h','Horário',20,''],['sit','Situação / contexto',200,''],['emo','Emoção',60,''],['int','Intensidade (0 a 10)'],['pen','Pensamentos',200,'']],btn:r=>r.pen?`<button type="button" class="sp-to" data-spto="w:${r.id}">→ levar o pensamento aos sinais</button>`:''},
+  ind:{box:'spInd',cols:[['sit','Situação / momento',200,''],['como','Como eu poderia pedir ajuda indireta',200,'']],btn:r=>r.como?`<button type="button" class="sp-to" data-spto="b:${r.id}">→ levar ao plano</button>`:''},
+  pi:{box:'spPi',cols:[['nome','',80,''],['prox','Grau de proximidade'],['cont','Forma de contato',80,'Telefone, WhatsApp, presencial'],['ativ','Atividades que podemos fazer juntos',200,'']],btn:r=>r.nome&&r.ativ?`<button type="button" class="sp-to" data-spto="p:${r.id}">→ levar ao plano</button>`:''},
+  pd:{box:'spPd',cols:[['nome','',80,''],['prox','Grau de proximidade'],['cont','Forma de contato',80,'Telefone, WhatsApp, presencial'],['ativ','Atividades que podemos fazer juntos',200,'']]},
+  pro:{box:'spPro',cols:[['tipo','Profissional / serviço',80,''],['nome','',80,''],['tel','Telefone / WhatsApp (horário)',120,''],['loc','Endereço / local de atendimento',200,'']]}};
 function spTbl(name){
   const T=SP_TBL[name],box=$(T.box),L=S.sp[name],key=L.map(r=>r.id+(T.btn?(T.btn(r)?1:0):'')).join(',');
   if(box._k!==key){box._k=key;
@@ -1268,6 +1274,10 @@ function spTbl(name){
 function spCounts(P){const f=P.f,n=g=>spKeys(g).filter(k=>f[k].trim()).length;
   return [`${n('w')}/6`,`${n('i')}/10`,`${n('b')}/5`,`${P.pd.filter(r=>r.nome).length} pessoa(s)`,`${P.pro.filter(r=>r.tel||r.nome).length} contato(s)`,`${n('amb')} medida(s)`]}
 function spPlanA(P){const filled=spKeys('i').map((k,i)=>[i,P.f[k].trim()]).filter(x=>x[1]),st=filled.filter(x=>P.star.includes(x[0]));return (st.length?st:filled).slice(0,5).map(x=>x[1])}
+function spPeople(P){const pd=P.pd.filter(r=>r.nome||r.cont),ln=r=>`<b>${esc(r.prox||'Pessoa')}:</b> ${[r.nome,r.cont].filter(Boolean).map(esc).join(' · ')}`;
+  const am=pd.filter(r=>r.prox==='Amigo(a)'),fa=pd.filter(r=>r.prox==='Familiar'),ou=pd.filter(r=>r.prox!=='Amigo(a)'&&r.prox!=='Familiar');
+  const row=(l,v)=>`<p class="sp-row"><b>${l}</b> <span class="sp-ln"></span></p>`;
+  return (am.length?am.map(r=>`<p class="sp-row">${ln(r)}</p>`).join(''):row('Amigo(a):'))+(fa.length?fa.map(r=>`<p class="sp-row">${ln(r)}</p>`).join(''):row('Familiar:'))+ou.map(r=>`<p class="sp-row"><b>${esc(r.nome||'…')}</b>${r.prox?` (${esc(r.prox)})`:''}${r.cont?` · ${esc(r.cont)}`:''}</p>`).join('')}
 function spBlank(v){return v?esc(v):'<span class="sp-ln"></span>'}
 function spDocHTML(withEx){
   const P=S.sp,f=P.f,nome=esc(f.nome||S.players[1].name||'');
@@ -1279,7 +1289,8 @@ function spDocHTML(withEx){
   `<div class="aa-blk"><h3>1. Sinais de alerta</h3><p class="note">Situações, emoções ou pensamentos que podem levar à ideação suicida.</p>${ol(vals('w'),1,6)}</div>`+
   `<div class="aa-blk"><h3>2. Estratégias de enfrentamento</h3><p class="note">O que posso fazer rapidamente para lidar com os pensamentos ou aliviar a crise.</p><h4>A. Quando estiver sozinho(a) (recursos internos)</h4>${ol(A,1,5)}</div>`+
   `<div class="aa-blk"><h4>B. Quando envolver outras pessoas (recursos sociais)</h4>${ol(vals('b'),6,5)}</div>`+
-  `<div class="aa-blk"><h3>3. Contatar outras pessoas</h3>${pd.length?pd.map(r=>`<p class="sp-row"><b>${esc(r.nome||'…')}</b>${r.prox?` (${esc(r.prox)})`:''}${r.cont?` · ${esc(r.cont)}`:''}</p>`).join(''):row('Amigo(a):','')+row('Familiar:','')}<p class="sp-row sp-fix"><b>CVV (Centro de Valorização da Vida):</b> 188 · ligação gratuita, 24 horas · também por chat em cvv.org.br</p></div>`+
+  `<div class="aa-blk"><h3>3. Contatar outras pessoas</h3><h4>Para pedir ajuda direta</h4>${spPeople(P)}<p class="sp-row sp-fix"><b>CVV (Centro de Valorização da Vida):</b> 188 · ligação gratuita, 24 horas · também por chat em cvv.org.br</p></div>`+
+  (P.pi.some(r=>r.nome)||P.ind.some(r=>r.sit||r.como)?`<div class="aa-blk"><h4>Para buscar companhia, sem precisar falar da crise (ajuda indireta)</h4>${P.pi.filter(r=>r.nome).map(r=>`<p class="sp-row"><b>${esc(r.nome)}</b>${r.prox?` (${esc(r.prox)})`:''}${r.cont?` · ${esc(r.cont)}`:''}${r.ativ?` · ${esc(r.ativ)}`:''}</p>`).join('')}${P.ind.filter(r=>r.sit||r.como).map(r=>`<p class="sp-row">${r.sit?`<b>${esc(r.sit)}:</b> `:''}${esc(r.como||'')}</p>`).join('')}</div>`:'')+
   `<div class="aa-blk"><h3>4. Contatar profissionais da saúde</h3>${pro.length?pro.map(r=>`<p class="sp-row"><b>${esc(r.tipo||'Serviço')}:</b> ${[r.nome,r.tel,r.loc].filter(Boolean).map(esc).join(' · ')||'<span class="sp-ln"></span>'}</p>`).join(''):''}<p class="sp-row sp-fix"><b>CVV:</b> 188 · 24 horas · nacional &nbsp;·&nbsp; <b>SAMU:</b> 192 · ou ir ao pronto-socorro mais próximo</p></div>`+
   `<div class="aa-blk"><h3>5. Tornar o ambiente mais seguro</h3>${ol(vals('amb'),1,3)}<p class="sp-end">Construir e usar este plano é uma forma de cuidar de mim. Existe uma parte de mim que acredita que posso ficar bem, e eu deixo que ela me guie para pedir ajuda.</p></div>`;
   if(withEx){
@@ -1302,6 +1313,8 @@ function renderSp(){
   document.querySelectorAll('#v-seg [data-spf]').forEach(el=>aaSet(el,f[el.dataset.spf]));
   document.querySelectorAll('#v-seg [data-spdone]').forEach(el=>el.checked=P.done[+el.dataset.spdone]);
   document.querySelectorAll('#v-seg [data-spstar]').forEach(el=>{const i=+el.dataset.spstar;el.checked=P.star.includes(i);el.disabled=!f['i'+i].trim()||(!el.checked&&P.star.length>=5)});
+  ['w','i','b','amb'].forEach(g=>{const vals=spKeys(g).map(k=>f[k].trim()).filter(v=>v&&!SP_PRE[g].has(v)),all=[...new Set(vals.concat(P.cx[g]||[]))],box=$('spCx_'+g),key=all.join('\u0001');
+    if(box._k!==key){box._k=key;box.innerHTML=all.length?`<p class="sp-gh">Escritas por vocês</p><div class="sp-exs">${spChips(all,g)}</div>`:''}});
   document.querySelectorAll('#v-seg .sp-ex').forEach(b=>{const g=b.dataset.spex;b.setAttribute('aria-pressed',spKeys(g).some(k=>f[k]===b.dataset.t))});
   $('spEx').checked=P.ex;
   Object.keys(SP_TBL).forEach(spTbl);
@@ -1320,7 +1333,7 @@ spV.addEventListener('click',e=>{
   const nope=b=>{b.classList.add('full');setTimeout(()=>b.classList.remove('full'),700)};
   if(b=t.closest('[data-spgo]')){P.step=+b.dataset.spgo;sync();return}
   if(b=t.closest('[data-spex]')){const g=b.dataset.spex,tx=b.dataset.t,k=spKeys(g).find(k=>P.f[k]===tx);
-    if(k){P.f[k]='';if(g==='i')P.star=P.star.filter(n=>n!==+k.slice(1));sync();return}
+    if(k){P.f[k]='';if(g==='i')P.star=P.star.filter(n=>n!==+k.slice(1));if(!SP_PRE[g].has(tx)){P.cx[g]=[...new Set((P.cx[g]||[]).concat(tx))].slice(-20)}sync();return}
     if(!spPut(g,tx))return nope(b);sync();return}
   if(b=t.closest('[data-spadd]')){const n=b.dataset.spadd,L=P[n],max={rpd:16,ind:12,pi:10,pd:10,pro:10}[n];if(L.length>=max)return nope(b);const r={id:rid()};SP_COLS[n].forEach(k=>r[k]='');L.push(r);sync();
     setTimeout(()=>{const el=document.querySelector(`[data-spr^="${n}:${r.id}:"]`);el&&el.focus()},50);return}
