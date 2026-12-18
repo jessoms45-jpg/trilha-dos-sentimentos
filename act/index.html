@@ -325,6 +325,20 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .mb-ch{font-size:16px;min-height:48px;border-radius:999px;background:var(--surf3);border:2px solid var(--line)}.mb-ch:hover:not(:disabled){background:#e3f3ff;color:#1b2422}
 @media (max-width:600px){.cg-g b,.cg-host b,.cg-un b,.cg-h b{font-size:9.5px;max-width:72px;padding:0 5px}.cg-host .say,.cg-un .say,.cg-warn{font-size:10.5px;max-width:110px}.cg-st{font-size:10px;padding:2px 5px}.cg-g .e,.cg-host .e,.cg-un .e{font-size:28px}.mb-island{width:32%}#mbMons{gap:0}.mb-m{margin:0 -3px;position:relative}.mb-m .e{font-size:26px}.mb-m b{font-size:9px;padding:0 4px;max-width:58px;overflow:hidden;text-overflow:ellipsis}.mb-m .say{position:absolute;bottom:calc(100% + 2px);left:50%;translate:-50% 0;width:max-content;font-size:10.5px;max-width:110px;z-index:2}.mb-sea.onDeck .mb-m .say{opacity:0}.mb-sea.onDeck .mb-m.talk{z-index:3}.mb-sea.onDeck .mb-m.talk .say{opacity:1}#mbMons{bottom:66%}.mb-flag span{font-size:9.5px;padding:1px 5px;line-height:1.2}.mb-island{top:36%}}
 @media (prefers-reduced-motion:reduce){.cg-g,.cg-light,.cg-notes,.cg-walker,.cg-host .e,.mb-hull,.mb-m,.mb-waves{animation:none!important}}
+#v-alvo [hidden]{display:none!important}
+.av-h{font-size:22px;margin:18px 0 6px}
+.av-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}@media (max-width:800px){.av-grid{grid-template-columns:minmax(0,1fr)}}
+.av-fig{max-width:460px;width:100%;margin:0 auto}.av-svg{width:100%;height:auto;display:block}
+.av-sl{cursor:pointer;outline:none}.av-sl path{transition:fill-opacity .3s}.av-sl:hover path,.av-sl:focus-visible path{fill-opacity:.6}
+.av-sl.cur path{stroke:#1b2422;stroke-width:4}
+#avTgt{cursor:crosshair}.av-dot{filter:drop-shadow(0 2px 2px #0004);pointer-events:none}
+.av-cur{border:3px solid var(--line)}
+.av-row{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:2px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.av-row:last-child{border:0}
+.av-rn{font-weight:700}.av-dl{grid-column:1/-1;margin:0;font-size:13px}
+.av-db{display:flex;gap:3px}.av-db button{min-height:36px;width:36px;padding:0;border-radius:50%;background:var(--surf3);font-weight:800}.av-db button[aria-pressed=true]{background:#f2c14e;box-shadow:inset 0 0 0 2px #1b2422;color:#1b2422}
+.av-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.av-st{margin:0}
+.av-tb{width:100%;border-collapse:collapse;font-size:15px}.av-tb th,.av-tb td{border:1px solid #d9d1c3;padding:6px 8px;text-align:left;vertical-align:top}.av-tb th{background:#f3eee4}
+@media (max-width:640px){.av-tb{font-size:13px}.av-tb th,.av-tb td{padding:4px}}
 .ccard{border-radius:24px;overflow:hidden;background:var(--surf3);box-shadow:0 10px 30px #0000001a;margin-top:18px}
 .chead{padding:16px 20px;color:#1b2422}
 .chead h3{font-size:24px}.chead p{margin:2px 0 0;font-size:15px;font-weight:600}
@@ -421,6 +435,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button role="tab" data-v="bar" aria-selected="false">Baralho</button>
   <button role="tab" data-v="perf" aria-selected="false">Perfeccionismo</button>
   <button role="tab" data-v="val" aria-selected="false">Valores</button>
+  <button role="tab" data-v="alvo" aria-selected="false">Alvo dos valores</button>
   <button role="tab" data-v="folhas" aria-selected="false">Folhas no rio</button>
   <button role="tab" data-v="nuvens" aria-selected="false">Nuvens no céu</button>
   <button role="tab" data-v="conv" aria-selected="false">Convidados indesejados</button>
@@ -829,6 +844,48 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     </div>
   </section>
 
+  <section id="v-alvo" class="view">
+    <div>
+      <h2 class="sec">Alvo dos valores</h2>
+      <p class="lead">Valores são as direções que você escolhe para a sua vida: o tipo de pessoa que quer ser e o que quer cultivar em cada área. Não são metas que se cumprem e acabam; funcionam como uma bússola.</p>
+    </div>
+    <ol class="cl-steps" id="avSteps"><li><button type="button" data-avph="0">1 · A roda</button></li><li><button type="button" data-avph="1">2 · O alvo</button></li><li><button type="button" data-avph="2">3 · Pequenos passos</button></li><li><button type="button" data-avph="3">4 · Resumo</button></li></ol>
+    <div class="av-part" data-p="0">
+      <h3 class="av-h">🧭 1. A roda dos valores</h3>
+      <p class="note" style="margin-top:0">Toque em cada pedaço da roda e responda: <b>o que é importante para você nesta área?</b> Que tipo de pessoa você quer ser aqui?</p>
+      <div class="card" id="avAreasBox" hidden><b>Áreas da roda</b> <span class="note">(só você vê; desmarque as que não fazem sentido para esta pessoa)</span><div class="sp-exs" id="avAreas"></div></div>
+      <div class="av-grid">
+        <div id="avWheel" class="av-fig"></div>
+        <div class="card av-cur" id="avCur">
+          <h3 id="avCurH" style="margin:0 0 6px"></h3>
+          <label class="aa-f"><span>O que é importante para mim nesta área?</span><textarea id="avCurT" rows="4" maxlength="300" placeholder="Ex.: estar presente, ter paciência, cuidar…"></textarea></label>
+          <div class="sp-exs" id="avCurEx"></div>
+          <p class="note" style="margin:8px 0 0">Para conversar: se ninguém estivesse olhando ou cobrando, como você gostaria de ser nesta área? O que faria essa área ter sentido para você?</p>
+          <div class="row" style="margin-top:8px"><button type="button" data-avmv="-1">← Área anterior</button><button type="button" data-avmv="1">Próxima área →</button><span class="note" id="avProg"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="av-part" data-p="1" hidden>
+      <h3 class="av-h">🎯 2. O alvo</h3>
+      <p class="note" style="margin-top:0">Para cada área, toque no alvo para marcar <b>o quanto você está vivendo aquilo que é importante para você</b>. O centro 🎯 é “estou vivendo isso plenamente”; quanto mais longe do centro, mais distante você está do que valoriza. Não é sobre o quanto a área vai bem, e sim sobre o quanto você está agindo de acordo com o que importa.</p>
+      <div class="av-grid">
+        <div id="avTarget" class="av-fig"></div>
+        <div class="card"><div id="avRows"></div><p class="note" style="margin:10px 0 0">Para conversar: em qual área você está mais perto do centro? O que você tem feito ali? Em qual está mais longe? O que tem ficado no caminho?</p></div>
+      </div>
+    </div>
+    <div class="av-part" data-p="2" hidden>
+      <h3 class="av-h">👣 3. Pequenos passos</h3>
+      <p class="note" style="margin-top:0">Para cada área: <b>o que você pode fazer, na prática, para se aproximar desse valor?</b> Algo pequeno, concreto e possível nesta semana.</p>
+      <div class="av-steps" id="avSteps2"></div>
+    </div>
+    <div class="av-part" data-p="3" hidden>
+      <h3 class="av-h">📋 4. Resumo</h3>
+      <div class="card" id="avSum"></div>
+      <div class="row" style="margin-top:10px"><button class="pri" id="avPdf" type="button" hidden>📄 Baixar PDF</button></div>
+    </div>
+    <div class="row" style="justify-content:center"><button class="pri" id="avNext" type="button"></button><button id="avReset" type="button">↺ Recomeçar</button></div>
+  </section>
+
   <section id="v-mx" class="view">
     <div>
       <h2 class="sec">Matriz ACT</h2>
@@ -1054,7 +1111,7 @@ const VIDS=[
 const VT={pres:'Presente',acei:'Aceitação',desf:'Desfusão',self:'Self',val:'Valores',acao:'Ação'};
 
 // ---------- estado ----------
-let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,sp:null,cl:null,cg:null,mb:null,br:{id:'',n:5,r:'4-6'},bar:{k:'',order:[],cur:null,hist:[]}};
+let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,sp:null,cl:null,cg:null,mb:null,av:null,br:{id:'',n:5,r:'4-6'},bar:{k:'',order:[],cur:null,hist:[]}};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('act-name',''),view='hexa',first=true;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
 const nm=i=>esc(S.players[i]?.name||'');
@@ -1902,6 +1959,80 @@ $('mbMonAdd').onclick=mbAdd;$('mbMonS').addEventListener('keydown',e=>{if(e.key=
 $('mbNext').onclick=()=>{S.mb.ph=Math.min(3,S.mb.ph+1);sync();$('mbSea').scrollIntoView({behavior:'smooth',block:'center'})};
 $('mbReset').onclick=()=>{if(!confirm('Recomeçar a viagem do zero?'))return;S.mb=mbNew();sync()};
 
+// ---------- Alvo dos valores ----------
+const AV_AREAS=[
+ ['fam','👨‍👩‍👧','Família','#f2a65a',['Estar presente','Cuidar de quem eu amo','Ter paciência','Ter momentos juntos'],['Jantar sem celular com a família','Ligar para minha mãe no domingo']],
+ ['amor','❤️','Relacionamento amoroso','#e8708a',['Carinho','Parceria','Honestidade','Respeito'],['Perguntar como foi o dia e ouvir de verdade','Marcar um passeio a dois']],
+ ['amig','🤝','Amizades','#e9b923',['Lealdade','Estar disponível','Rir junto','Apoiar'],['Mandar mensagem para um amigo que sumiu','Aceitar um convite']],
+ ['trab','💼','Trabalho e estudos','#5aa9e6',['Aprender','Fazer com cuidado','Contribuir','Responsabilidade'],['Estudar 20 minutos por dia','Pedir ajuda quando precisar']],
+ ['saude','🍎','Saúde e corpo','#5cc08a',['Cuidar do corpo','Descansar','Movimentar-me','Comer bem'],['Caminhar 15 minutos três vezes na semana','Dormir no mesmo horário']],
+ ['lazer','🎨','Lazer e diversão','#b48be0',['Diversão','Criatividade','Aventura','Leveza'],['Reservar uma hora para um hobby','Ir a um lugar novo']],
+ ['cresc','🌱','Crescimento pessoal','#3fb7ad',['Coragem','Autoconhecimento','Curiosidade','Autocompaixão'],['Ler um pouco antes de dormir','Fazer algo que me dá um pouco de medo']],
+ ['esp','✨','Espiritualidade e comunidade','#8f9bb3',['Gratidão','Fé','Ajudar o próximo','Conexão com a natureza'],['Fazer um trabalho voluntário','Tirar um momento de silêncio']]];
+const AV_ID=AV_AREAS.map(a=>a[0]),avA=id=>AV_AREAS.find(a=>a[0]===id);
+const AV_D=['','Estou vivendo isso plenamente','Bem perto','No meio do caminho','Longe','Muito longe'];
+const avNew=()=>({ph:0,on:AV_ID.slice(),cur:'fam',v:{},d:{},p:{},date:new Date().toLocaleDateString('pt-BR')});
+function avClean(c){const d=avNew();if(!c||typeof c!=='object')return d;const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+  const on=Array.isArray(c.on)?AV_ID.filter(i=>c.on.includes(i)):d.on;const o=(src,f)=>{const r={};if(src&&typeof src==='object')for(const i of AV_ID){const x=f(src[i]);if(x)r[i]=x}return r};
+  return {ph:[0,1,2,3].includes(c.ph)?c.ph:0,on:on.length>=3?on:d.on,cur:AV_ID.includes(c.cur)?c.cur:'fam',v:o(c.v,x=>str(x,300)),d:o(c.d,x=>[1,2,3,4,5].includes(x)?x:0),p:o(c.p,x=>str(x,200)),date:str(c.date,20)||d.date}}
+if(!S.av)S.av=avNew();
+const avPt=(a,r)=>[r*Math.cos(a*Math.PI/180),r*Math.sin(a*Math.PI/180)];
+const avSec=(i,n,r)=>{const a0=-90+i*360/n,a1=a0+360/n,[x0,y0]=avPt(a0,r),[x1,y1]=avPt(a1,r);return `M0 0L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${360/n>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z`};
+const avLines=t=>{const w=t.split(' '),L=[];let s='';for(const x of w){if(s&&(s+' '+x).length>12){L.push(s);s=x}else s=s?s+' '+x:x}L.push(s);return L.slice(0,3)};
+function avWheelSVG(){const A=S.av,n=A.on.length;
+  const G=A.on.map((id,i)=>{const [,e,nm,col]=avA(id),am=-90+(i+.5)*360/n,[lx,ly]=avPt(am,98),done=!!(A.v[id]||'').trim(),L=avLines(nm);
+    return `<g class="av-sl${A.cur===id?' cur':''}" data-avw="${id}" tabindex="0" role="button" aria-label="${nm}"><path d="${avSec(i,n,160)}" fill="${col}" fill-opacity="${done?.9:.28}" stroke="#fff" stroke-width="3"/><text x="${lx.toFixed(1)}" y="${(ly-10-L.length*6).toFixed(1)}" text-anchor="middle" font-size="24">${e}</text>${L.map((l,k)=>`<text x="${lx.toFixed(1)}" y="${(ly+12+k*12-L.length*6+6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#1b2422">${esc(l)}</text>`).join('')}${done?`<text x="${lx.toFixed(1)}" y="${(ly+28+L.length*6).toFixed(1)}" text-anchor="middle" font-size="13">✅</text>`:''}</g>`});const ci=A.on.indexOf(A.cur);if(ci>=0)G.push(G.splice(ci,1)[0]);
+  return `<svg viewBox="-165 -165 330 330" class="av-svg" role="img" aria-label="Roda dos valores">`+G.join('')+`<circle r="22" fill="#fff" stroke="#1b2422" stroke-width="2"/><text y="7" text-anchor="middle" font-size="20">🧭</text></svg>`}
+function avTargetSVG(){const A=S.av,n=A.on.length,R=32;let s=`<svg viewBox="-205 -205 410 410" class="av-svg" id="avTgt" role="img" aria-label="Alvo dos valores">`;
+  for(let k=5;k>=1;k--)s+=`<circle r="${k*R}" fill="${k===1?'#f2c14e':k%2?'#fff4dc':'#ffffff'}" stroke="#c9bfae" stroke-width="1.5"/>`;
+  A.on.forEach((id,i)=>{const [,e,nm,col]=avA(id),a0=-90+i*360/n,[x,y]=avPt(a0,5*R),am=a0+180/n,[lx,ly]=avPt(am,5*R+24);
+    s+=`<path d="${avSec(i,n,5*R)}" fill="${col}" fill-opacity=".1" data-avt="${id}"/><line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1b2422" stroke-width="2"/><text x="${lx.toFixed(1)}" y="${(ly+8).toFixed(1)}" text-anchor="middle" font-size="22">${e}</text>`;
+    const d=A.d[id];if(d){const [dx,dy]=avPt(am,(d-.5)*R);s+=`<circle class="av-dot" cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="11" fill="${col}" stroke="#1b2422" stroke-width="2.5"/>`}});
+  return s+`<circle r="5" fill="#1b2422"/></svg>`}
+let avBuilt=false;
+function avBuild(){avBuilt=true;
+  $('avAreas').innerHTML=AV_AREAS.map(([id,e,n])=>`<button type="button" class="sp-ex" data-avon="${id}">${e} ${n}</button>`).join('')}
+function renderAv(){if(!avBuilt)avBuild();const A=S.av,ther=me!==1,cur=avA(A.cur)&&A.on.includes(A.cur)?A.cur:A.on[0];
+  document.querySelectorAll('[data-avph]').forEach(b=>{const i=+b.dataset.avph;b.setAttribute('aria-current',i===A.ph?'step':'false');b.classList.toggle('done',i<A.ph)});
+  $('avSteps').hidden=!ther;$('avNext').hidden=!ther||A.ph===3;$('avAreasBox').hidden=!ther;$('avPdf').hidden=!ther;$('avReset').hidden=!ther;
+  $('avNext').textContent=['Próximo: o alvo ↓','Próximo: pequenos passos ↓','Próximo: resumo ↓',''][A.ph];
+  document.querySelectorAll('#v-alvo .av-part').forEach(d=>d.hidden=+d.dataset.p>A.ph);
+  document.querySelectorAll('[data-avon]').forEach(b=>b.setAttribute('aria-pressed',A.on.includes(b.dataset.avon)));
+  $('avWheel').innerHTML=avWheelSVG();
+  const [,e,nm,col,ex]=avA(cur);$('avCurH').innerHTML=`<span style="color:${col}">${e}</span> ${nm}`;$('avCur').style.borderColor=col;
+  $('avCurEx').innerHTML=ex.map(t=>`<button type="button" class="sp-ex" data-avex="${esc(t)}">${esc(t)}</button>`).join('');
+  aaSet($('avCurT'),A.v[cur]||'');$('avCurT').dataset.id=cur;
+  $('avProg').textContent=`${A.on.filter(i=>(A.v[i]||'').trim()).length} de ${A.on.length} áreas respondidas`;
+  $('avTarget').innerHTML=avTargetSVG();
+  $('avRows').innerHTML=A.on.map(id=>{const [,e,nm,col]=avA(id),d=A.d[id]||0;return `<div class="av-row"><span class="av-rn"><b style="color:${col}">${e}</b> ${nm}</span><span class="av-db">${[1,2,3,4,5].map(k=>`<button type="button" data-avd="${id}" data-k="${k}" aria-pressed="${d===k}" title="${AV_D[k]}">${k===1?'🎯':k}</button>`).join('')}</span><span class="note av-dl">${d?AV_D[d]:'—'}</span></div>`}).join('');
+  $('avSteps2').innerHTML=A.on.map(id=>{const [,e,nm,col,,st]=avA(id),d=A.d[id]||0;return `<div class="card av-st" style="border-left:6px solid ${col}"><b>${e} ${nm}</b>${d?` <span class="note">· ${AV_D[d]}</span>`:''}${(A.v[id]||'').trim()?`<p class="note" style="margin:4px 0">O que importa: ${esc(A.v[id])}</p>`:''}<label class="aa-f"><span>O que posso fazer, na prática, para me aproximar?</span><input data-avp="${id}" maxlength="200" placeholder="Ex.: ${esc(st[0])}"></label><div class="sp-exs">${st.map(t=>`<button type="button" class="sp-ex" data-avpex="${id}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>`}).join('');
+  document.querySelectorAll('[data-avp]').forEach(el=>aaSet(el,A.p[el.dataset.avp]||''));
+  $('avSum').innerHTML=avSumHTML();
+}
+function avSumHTML(){const A=S.av;return `<table class="av-tb"><thead><tr><th>Área</th><th>O que é importante para mim</th><th>Distância do alvo</th><th>O que vou fazer para me aproximar</th></tr></thead><tbody>${A.on.map(id=>{const [,e,nm]=avA(id);return `<tr><td><b>${e} ${nm}</b></td><td>${esc(A.v[id]||'')||'—'}</td><td>${A.d[id]?`${A.d[id]}/5 · ${AV_D[A.d[id]]}`:'—'}</td><td>${esc(A.p[id]||'')||'—'}</td></tr>`}).join('')}</tbody></table>`}
+const avV=$('v-alvo');
+avV.addEventListener('click',e=>{const A=S.av;let b;
+  if(b=e.target.closest('[data-avph]')){A.ph=+b.dataset.avph;sync();return}
+  if(b=e.target.closest('[data-avon]')){const id=b.dataset.avon;if(A.on.includes(id)){if(A.on.length<=3)return alert('A roda precisa de pelo menos 3 áreas.');A.on=A.on.filter(x=>x!==id)}else A.on=AV_ID.filter(x=>A.on.includes(x)||x===id);sync();return}
+  if(b=e.target.closest('[data-avw]')){A.cur=b.dataset.avw;sync();if(innerWidth<800)$('avCur').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(b=e.target.closest('[data-avex]')){const id=$('avCurT').dataset.id,t=b.dataset.avex,v=(A.v[id]||'').trim();if(!v.includes(t))A.v[id]=(v?v+'; ':'')+t;sync();return}
+  if(b=e.target.closest('[data-avmv]')){const i=A.on.indexOf($('avCurT').dataset.id),n=A.on.length;A.cur=A.on[(i+(+b.dataset.avmv)+n)%n];sync();return}
+  if(b=e.target.closest('[data-avd]')){A.d[b.dataset.avd]=+b.dataset.k;sync();return}
+  if(b=e.target.closest('[data-avpex]')){const id=b.dataset.avpex,v=(A.p[id]||'').trim();if(!v.includes(b.dataset.t))A.p[id]=(v?v+'; ':'')+b.dataset.t;sync();return}
+  const t=e.target.closest('#avTgt');if(t){const pt=t.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(t.getScreenCTM().inverse()),r=Math.hypot(q.x,q.y);if(r>160)return;
+    let ang=Math.atan2(q.y,q.x)*180/Math.PI+90;ang=(ang+360)%360;const n=A.on.length,id=A.on[Math.floor(ang/(360/n))%n];A.d[id]=Math.max(1,Math.min(5,Math.ceil(r/32)));sync()}
+});
+avV.addEventListener('keydown',e=>{const g=e.target.closest('[data-avw]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+avV.addEventListener('input',e=>{const el=e.target,A=S.av;if(el.id==='avCurT'){A.v[el.dataset.id]=el.value.slice(0,300);send();clearTimeout(avV._t);avV._t=setTimeout(()=>{$('avWheel').innerHTML=avWheelSVG();$('avSum').innerHTML=avSumHTML()},600);return}
+  if(el.dataset.avp){A.p[el.dataset.avp]=el.value.slice(0,200);send();$('avSum').innerHTML=avSumHTML()}});
+$('avNext').onclick=()=>{S.av.ph=Math.min(3,S.av.ph+1);sync();setTimeout(()=>document.querySelector(`#v-alvo .av-part[data-p="${S.av.ph}"]`).scrollIntoView({behavior:'smooth',block:'start'}),80)};
+$('avReset').onclick=()=>{if(!confirm('Apagar tudo o que foi preenchido no alvo dos valores?'))return;S.av=avNew();sync()};
+function avDocHTML(){const A=S.av,pn=esc(S.players[1].name||'');const svg=avTargetSVG().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="820" height="820" ');
+  return `<div class="aa-blk aa-cover"><div class="aa-logo">🎯</div><h2>Meu alvo dos valores</h2>${pn?`<p><b>${pn}</b></p>`:''}<p class="aa-meta">Construído em psicoterapia · ${esc(A.date)}</p></div>`+
+  `<div class="aa-blk"><h3>🎯 Onde estou hoje</h3><p class="note">Quanto mais perto do centro, mais estou vivendo aquilo que é importante para mim nessa área.</p><div style="text-align:center"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}" style="width:62%" alt=""></div><p style="text-align:center;font-size:14px">${A.on.map(id=>{const [,e,nm]=avA(id);return `${e} ${nm}`}).join(' · ')}</p></div>`+
+  `<div class="aa-blk"><h3>🧭 Meus valores e meus passos</h3>${avSumHTML()}</div>`}
+$('avPdf').onclick=()=>docPdf($('avPdf'),avDocHTML(),`alvo-dos-valores-${slug(S.players[1].name)}.pdf`);
+
 // ---------- Baralho ----------
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const barCats=k=>k==='mix'?PK:[k];
@@ -1941,7 +2072,7 @@ function effects(){
   if(S.anchor&&S.anchor!==seen.anchor){seen.anchor=S.anchor;showAnchor()}
   if(S.bar.cur&&S.bar.cur.id!==seen.bar){seen.bar=S.bar.cur.id;barAnim=S.bar.cur.id}
 }
-function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderSp();renderBr();renderCl();renderCg();renderMb();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
+function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderSp();renderBr();renderCl();renderCg();renderMb();renderAv();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
 function sync(){effects();render();send()}
 
 // ---------- conexão (PeerJS, direta entre navegadores) ----------
@@ -1963,7 +2094,7 @@ function clean(s){
   s.custom=A(s.custom);s.leaves=A(s.leaves);s.mx=A(s.mx);s.marks=A(s.marks);
   if(!s.vals||typeof s.vals!=='object')s.vals={bin:{},aim:{}};s.vals.bin=s.vals.bin||{};s.vals.aim=s.vals.aim||{};
   if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;s.hturn=s.hturn===1?1:0;{const b=s.bar&&typeof s.bar==='object'?s.bar:{};s.bar={k:b.k==='mix'||P[b.k]?b.k:'',order:A(b.order).filter(x=>Array.isArray(x)&&P[x[0]]),cur:b.cur&&typeof b.cur==='object'&&P[b.cur.cat]&&typeof b.cur.text==='string'?b.cur:null,hist:A(b.hist).filter(x=>x&&P[x.cat]&&typeof x.text==='string').slice(-40)}}if(s.spin)s.spin.by=s.spin.by===1?1:0;
-  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);s.sp=spClean(s.sp);s.cl=clClean(s.cl);s.cg=cgClean(s.cg);s.mb=mbClean(s.mb);s.br=brClean(s.br);
+  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);s.sp=spClean(s.sp);s.cl=clClean(s.cl);s.cg=cgClean(s.cg);s.mb=mbClean(s.mb);s.av=avClean(s.av);s.br=brClean(s.br);
   return s;
 }
 let lastCode='',fresh=false,TERA=store.get('act-tera',false)===true;
