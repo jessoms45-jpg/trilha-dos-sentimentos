@@ -195,6 +195,12 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .sp-ref{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}.sp-ref li{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;border:1.5px dashed var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
 .sp-tb{width:100%;border-collapse:collapse;font-size:13.5px}.sp-tb th,.sp-tb td{border:1px solid #ddd;padding:5px 7px;text-align:left;vertical-align:top}.sp-tb th{background:#eef6fd}
 .sp-anx{color:#3c6e9c}.sp-end{margin-top:14px!important;font-style:italic;color:#3c4a46;background:#f6f3ee;border-radius:10px;padding:10px 14px}
+.br{margin-top:12px;background:var(--surf);border-radius:14px;padding:12px}
+.br-opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700;font-size:14px}.br-opts span{margin-left:6px}.br-opts button{min-height:34px;font-size:14px;padding:4px 12px;border-radius:999px;background:var(--surf3)}.br-opts button[aria-pressed=true]{background:#5cc08a;color:#10251b}
+.br-stage{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,44px);padding:14px 0;flex-wrap:wrap}
+.br-belly{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#bfe9d1,#5cc08a);display:grid;place-items:center;transform:scale(var(--b,.6));box-shadow:0 0 0 8px #5cc08a22;color:#10251b;font-weight:800;font-size:13px}
+.br-candle{width:96px;height:176px}#brFlame{transform:skewX(var(--sk,0deg)) scaleY(var(--fy,1))}
+.br-txt{display:flex;flex-direction:column;align-items:center;min-width:180px;text-align:center}.br-txt b{font-size:24px}.br-txt span{font-size:44px;font-weight:800;line-height:1.1;min-height:1.1em}.br-txt small{color:var(--soft);font-weight:700}
 .sp-ln{display:inline-block;width:70%;max-width:420px;border-bottom:1.5px solid #9aa5a1;height:1em;vertical-align:bottom}
 .aa-pdfwrap{position:fixed;left:-10000px;top:0;width:760px}.aa-pdfwrap .aa-paper{box-shadow:none;border-radius:0;border-top:0;padding:6px 20px}
 @media print{body,main{background:#fff!important}body *{visibility:hidden!important}#aaPaper,#aaPaper *,#spPaper,#spPaper *{visibility:visible!important}#aaPaper,#spPaper{position:absolute;left:0;top:0;width:100%;box-shadow:none}.aa-sig .clr,.aa-pad .ph{display:none!important}}
@@ -392,7 +398,21 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     <div class="sp-step" data-st="1">
       <div class="card"><h3>Passo 2 · Estratégias internas de enfrentamento</h3>
         <p class="sp-tip">Nem sempre dá para chamar outra pessoa, e às vezes não há quem chamar. Por isso vale ter um repertório próprio de cuidado: regular o corpo quando a emoção começa a subir, falar consigo com compaixão em vez de reforçar a autocrítica, lembrar que você é uma pessoa de valor e merece cuidado mesmo quando se sente insuficiente, e atividades simples que tragam algum alívio ou prazer.</p>
-        <details class="sp-det"><summary>🌬️ Como fazer a respiração diafragmática</summary><ol><li>Sente-se ou deite-se. Coloque uma mão no peito e outra na barriga.</li><li>Inspire pelo nariz, devagar, contando até 4, deixando a barriga encher (a mão do peito quase não se mexe).</li><li>Solte o ar pela boca, mais devagar ainda, contando até 6, como se soprasse uma vela sem apagar.</li><li>Repita por 3 a 5 minutos, voltando a atenção para a respiração sempre que a mente se distrair.</li></ol></details>
+        <details class="sp-det" id="brDet"><summary>🌬️ Como fazer a respiração diafragmática</summary><ol><li>Sente-se ou deite-se. Coloque uma mão no peito e outra na barriga.</li><li>Inspire pelo nariz, devagar, contando até 4, deixando a barriga encher (a mão do peito quase não se mexe).</li><li>Solte o ar pela boca, mais devagar ainda, contando até 6, como se soprasse uma vela sem apagar.</li><li>Repita por 3 a 5 minutos, voltando a atenção para a respiração sempre que a mente se distrair.</li></ol>
+          <div class="br" id="br">
+            <div class="br-opts" id="brOpts"><span>Respirações:</span><button type="button" data-brn="3">3</button><button type="button" data-brn="5">5</button><button type="button" data-brn="8">8</button>
+              <span>Ritmo:</span><button type="button" data-brr="4-6">4 e 6</button><button type="button" data-brr="5-7">5 e 7 (mais lento)</button></div>
+            <div class="br-stage" aria-live="polite">
+              <div class="br-belly" id="brBelly"><span>barriga</span></div>
+              <svg class="br-candle" viewBox="0 0 120 220" aria-hidden="true">
+                <ellipse cx="60" cy="58" rx="34" ry="44" fill="#ffd98a" opacity=".28" id="brGlow"/>
+                <g id="brFlame" style="transform-origin:60px 96px"><path d="M60 22 C76 50 80 70 72 86 C66 98 54 98 48 86 C40 70 46 48 60 22Z" fill="#ff9f1c"/><path d="M60 50 C68 66 68 78 64 86 C61 92 57 92 55 86 C51 76 53 64 60 50Z" fill="#ffe066"/></g>
+                <rect x="58.5" y="92" width="3" height="10" fill="#3c3c3c"/><rect x="38" y="100" width="44" height="110" rx="6" fill="#f6efe3" stroke="#d8cdb8" stroke-width="2"/>
+              </svg>
+              <div class="br-txt"><b id="brPh">Pronto(a) para treinar?</b><span id="brCt"></span><small id="brN"></small></div>
+            </div>
+            <div class="row" style="justify-content:center"><button type="button" class="pri" id="brGo">▶ Treinar juntos</button><button type="button" id="brStop" hidden>■ Parar</button></div>
+          </div></details>
         <h4>Minhas 10 estratégias <small class="note" id="spStarN"></small></h4>
         <p class="note">Marquem com ⭐ até 5 para ir ao plano (se nenhuma for marcada, vão as 5 primeiras).</p>
         <ol class="sp-in" id="spI"></ol>
@@ -754,7 +774,7 @@ const VIDS=[
 const VT={pres:'Presente',acei:'Aceitação',desf:'Desfusão',self:'Self',val:'Valores',acao:'Ação'};
 
 // ---------- estado ----------
-let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,sp:null,bar:{k:'',order:[],cur:null,hist:[]}};
+let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,sp:null,br:{id:'',n:5,r:'4-6'},bar:{k:'',order:[],cur:null,hist:[]}};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('act-name',''),view='hexa',first=true;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
 const nm=i=>esc(S.players[i]?.name||'');
@@ -1330,6 +1350,37 @@ $('spFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if
 $('spPdf').onclick=()=>docPdf($('spPdf'),spDocHTML(S.sp.ex),`plano-de-seguranca-${slug(S.sp.f.nome||S.players[1].name)}.pdf`);
 $('spPrint').onclick=()=>{$('spDoc').innerHTML=spDocHTML(S.sp.ex);window.print();setTimeout(()=>$('spDoc').innerHTML=spDocHTML(false),500)};
 
+// ---------- Treino de respiração ----------
+function brClean(b){const o={id:'',n:5,r:'4-6'};if(!b||typeof b!=='object')return o;
+  o.id=typeof b.id==='string'&&/^[\w-]{0,20}$/.test(b.id)?b.id:'';o.n=[3,5,8].includes(b.n)?b.n:5;o.r=['4-6','5-7'].includes(b.r)?b.r:'4-6';o.open=!!b.open;return o}
+if(!S.br)S.br={id:'',n:5,r:'4-6'};
+let brRun='',brT0=0,brRaf=0;
+function brFrame(){
+  const B=S.br,[ti,te]=B.r.split('-').map(Number),cyc=ti+te,el=(performance.now()-brT0)/1000,tot=cyc*B.n;
+  const fl=$('brFlame'),bel=$('brBelly');
+  if(el>=tot){bel.style.setProperty('--b',.6);fl.style.setProperty('--sk','0deg');fl.style.setProperty('--fy',1);$('brPh').textContent='Muito bem 💛';$('brCt').textContent='';$('brN').textContent=`${B.n} respirações feitas`;brRaf=0;$('brGo').hidden=false;$('brGo').textContent='▶ Treinar de novo';$('brStop').hidden=true;$('brOpts').hidden=false;return}
+  const k=Math.floor(el/cyc),t=el-k*cyc,ins=t<ti,p=ins?t/ti:(t-ti)/te,ease=x=>.5-.5*Math.cos(Math.PI*x);
+  bel.style.setProperty('--b',ins?.6+.4*ease(p):1-.4*ease(p));
+  const blow=ins?0:Math.sin(Math.PI*Math.min(1,p*1.15)),fk=Math.sin(el*9)*1.5;
+  fl.style.setProperty('--sk',`${(ins?fk*.6:fk+blow*16).toFixed(2)}deg`);fl.style.setProperty('--fy',(ins?1+.03*Math.sin(el*7):1-.25*blow).toFixed(3));
+  $('brGlow').setAttribute('opacity',(ins?.28:.28-.12*blow).toFixed(2));
+  $('brPh').textContent=ins?'Inspire pelo nariz…':'Solte devagar pela boca…';
+  $('brCt').textContent=String(ins?Math.ceil(ti-t):Math.ceil(cyc-t));
+  $('brN').textContent=`Respiração ${k+1} de ${B.n}`+(ins?' · a barriga enche':' · a chama balança, mas não apaga');
+  brRaf=requestAnimationFrame(brFrame);
+}
+function renderBr(){
+  const B=S.br;if(!$('br'))return;if($('brDet').open!==!!B.open)$('brDet').open=!!B.open;
+  document.querySelectorAll('[data-brn]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.brn===B.n));
+  document.querySelectorAll('[data-brr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.brr===B.r));
+  if(B.id&&B.id!==brRun){brRun=B.id;brT0=performance.now();$('brGo').hidden=true;$('brStop').hidden=false;$('brOpts').hidden=true;cancelAnimationFrame(brRaf);brRaf=requestAnimationFrame(brFrame)}
+  if(!B.id&&brRun){brRun='';cancelAnimationFrame(brRaf);brRaf=0;$('brGo').hidden=false;$('brGo').textContent='▶ Treinar juntos';$('brStop').hidden=true;$('brPh').textContent='Pronto(a) para treinar?';$('brCt').textContent='';$('brN').textContent='';$('brBelly').style.setProperty('--b',.6);$('brFlame').style.setProperty('--sk','0deg');$('brFlame').style.setProperty('--fy',1)}
+  if(!B.id||!brRaf)$('brOpts').hidden=false;
+}
+$('br').addEventListener('click',e=>{const b=e.target.closest('[data-brn],[data-brr]');if(!b)return;if(b.dataset.brn)S.br.n=+b.dataset.brn;else S.br.r=b.dataset.brr;sync()});
+$('brGo').onclick=()=>{S.br.id=rid();S.br.open=true;sync()};
+$('brDet').addEventListener('toggle',()=>{const o=$('brDet').open;if(o!==!!S.br.open){S.br.open=o;if(!o)S.br.id='';sync()}});
+$('brStop').onclick=()=>{S.br.id='';sync()};
 // ---------- Baralho ----------
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const barCats=k=>k==='mix'?PK:[k];
@@ -1364,12 +1415,12 @@ $('barDeck').onclick=barDraw;$('barDraw').onclick=barDraw;
 $('barShuf').onclick=()=>{if(S.bar.k){S.bar=barNew(S.bar.k);sync()}};
 
 function effects(){
-  if(first){first=false;seen.spin=S.spin?.id||'';seen.anchor=S.anchor;seen.bar=S.bar.cur?.id||'';S.leaves.forEach(l=>seen.leaves.add(l.id));if(S.spin)turnWheel(S.spin.i,false);return}
+  if(first){first=false;brRun=S.br?.id||'';seen.spin=S.spin?.id||'';seen.anchor=S.anchor;seen.bar=S.bar.cur?.id||'';S.leaves.forEach(l=>seen.leaves.add(l.id));if(S.spin)turnWheel(S.spin.i,false);return}
   if(S.spin&&S.spin.id!==seen.spin){seen.spin=S.spin.id;turnWheel(S.spin.i,!!S.spin.spun)}
   if(S.anchor&&S.anchor!==seen.anchor){seen.anchor=S.anchor;showAnchor()}
   if(S.bar.cur&&S.bar.cur.id!==seen.bar){seen.bar=S.bar.cur.id;barAnim=S.bar.cur.id}
 }
-function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderSp();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
+function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderSp();renderBr();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
 function sync(){effects();render();send()}
 
 // ---------- conexão (PeerJS, direta entre navegadores) ----------
@@ -1391,7 +1442,7 @@ function clean(s){
   s.custom=A(s.custom);s.leaves=A(s.leaves);s.mx=A(s.mx);s.marks=A(s.marks);
   if(!s.vals||typeof s.vals!=='object')s.vals={bin:{},aim:{}};s.vals.bin=s.vals.bin||{};s.vals.aim=s.vals.aim||{};
   if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;s.hturn=s.hturn===1?1:0;{const b=s.bar&&typeof s.bar==='object'?s.bar:{};s.bar={k:b.k==='mix'||P[b.k]?b.k:'',order:A(b.order).filter(x=>Array.isArray(x)&&P[x[0]]),cur:b.cur&&typeof b.cur==='object'&&P[b.cur.cat]&&typeof b.cur.text==='string'?b.cur:null,hist:A(b.hist).filter(x=>x&&P[x.cat]&&typeof x.text==='string').slice(-40)}}if(s.spin)s.spin.by=s.spin.by===1?1:0;
-  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);s.sp=spClean(s.sp);
+  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);s.sp=spClean(s.sp);s.br=brClean(s.br);
   return s;
 }
 let lastCode='',fresh=false,TERA=store.get('act-tera',false)===true;
