@@ -102,6 +102,53 @@ main{background:var(--surf);padding:clamp(14px,2.5vw,28px) max(4vw,16px) 40px;mi
 #marks{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
 #marks li{display:flex;gap:10px;align-items:center;background:var(--surf2);border-radius:12px;padding:6px 10px}
 #marks li button{margin-left:auto;min-height:36px;padding:4px 12px}
+/* ---- Bom o suficiente ---- */
+#v-exig{gap:14px;align-content:start}
+#v-exig [hidden]{display:none!important}
+.ax-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}.ax-top>div:first-child{flex:1 1 420px}
+.ax-grid{display:grid;grid-template-columns:minmax(240px,330px) 1fr;gap:20px;align-items:start}
+@media (max-width:760px){.ax-grid{grid-template-columns:1fr}}
+.ax-stage{background:linear-gradient(#e9e4ff,#fdf6e7);border-radius:28px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#1d2b2e}
+#axMon{width:100%;max-width:260px;height:auto;overflow:visible}
+#axBody{transform-origin:0 128px;transition:transform 1.2s cubic-bezier(.3,1.6,.5,1)}
+.ax-shrink #axBody{animation:wob .6s}
+@keyframes wob{30%{rotate:-6deg}60%{rotate:5deg}}
+.ax-bubble{position:relative;background:#fff;border:3px solid #1d2b2e;border-radius:20px;padding:10px 14px;font-weight:800;font-size:17px;line-height:1.3;max-width:100%;text-align:center}
+.ax-bubble::after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-10px;border:12px solid transparent;border-top-color:#1d2b2e;border-bottom:0}
+.ax-name{font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:4px;width:100%}
+.ax-name input{background:#fff;color:#1d2b2e}
+.ax-meter{width:100%;font-size:14px;font-weight:700}.ax-meter .bar{height:14px;background:#fff;border-radius:999px;border:2px solid #1d2b2e;overflow:hidden;margin-top:4px}.ax-meter i{display:block;height:100%;background:#8f7bd8;transition:width 1s}
+.ax-piles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media (max-width:560px){.ax-piles{grid-template-columns:repeat(3,1fr)}}
+.ax-pile{position:relative;border-radius:16px;min-height:118px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#1d2b2e;border:3px solid #1d2b2e;box-shadow:4px 4px 0 #1d2b2e,7px 7px 0 #fff,10px 10px 0 #1d2b2e;margin:0 10px 10px 0;font-size:14px;line-height:1.15;text-align:center}
+.ax-pile .e{font-size:30px}.ax-pile small{font-weight:700;opacity:.75}
+.ax-pile:not(:disabled):hover{transform:translate(-2px,-3px)}
+.ax-card{margin-top:6px;background:#fffdf5;color:#1d2b2e;border-radius:26px;border:4px solid #1d2b2e;box-shadow:7px 7px 0 #1d2b2e;padding:18px 20px;min-height:200px}
+.ax-card.empty{display:grid;place-items:center;text-align:center;color:#5b6a6c;font-weight:700;border-style:dashed;box-shadow:none;background:transparent}
+.ax-card .tg{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px;border:2px solid #1d2b2e}
+.ax-card .who{font-size:14px;font-weight:800;color:#5b6a6c;margin-left:6px}
+.ax-card .q{font-family:"Baloo 2",Nunito,sans-serif;font-size:clamp(21px,3vw,28px);line-height:1.15;font-weight:800;margin:10px 0 12px}
+.ax-card .hint{font-weight:700;margin:6px 0}
+.ax-card textarea,.ax-card input[type=text]{background:#fff;color:#1d2b2e;border-color:#c9b98f}
+.ax-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.ax-chips button{background:#eef7ff;color:#1d2b2e;border:2px solid #9cc6ea;font-weight:700;font-size:15px;text-align:left;border-radius:14px}
+.ax-chips button[aria-pressed=true]{background:#ffc23d;border-color:#1d2b2e}
+.ax-traps{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:8px 0}
+.ax-trap{background:#fff;color:#1d2b2e;border:2px solid #d9cba6;border-radius:14px;text-align:left;padding:8px 10px;font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:2px;position:relative}
+.ax-trap b{font-size:16px}
+.ax-trap .mk{display:flex;gap:4px;position:absolute;top:6px;right:8px}.ax-trap .mk i{width:14px;height:14px;border-radius:50%;display:block}
+.ax-trap.hit{border-color:#36b37e;background:#e2f8ec;box-shadow:0 0 0 2px #36b37e}
+.ax-sl{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 42px;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+.ax-sl input{accent-color:#e2457a;padding:0;border:0;background:none}
+.ax-sl output{font-family:"Baloo 2",Nunito,sans-serif;font-size:24px;font-weight:800;text-align:center;border-radius:10px;background:#fff;border:2px solid #1d2b2e}
+.ax-bars{display:flex;gap:16px;align-items:flex-end;height:150px;margin:10px 0;padding:0 6px;border-bottom:3px solid #1d2b2e}
+.ax-bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-weight:800;font-size:13px;text-align:center}
+.ax-bars i{display:block;width:70%;border-radius:10px 10px 0 0;border:3px solid #1d2b2e;border-bottom:0;transition:height .4s}
+.ax-steps{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}.ax-steps span{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;background:#eee}.ax-steps span.on{background:#ffc23d}
+.ax-done{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.ax-win{background:#d4f5e2;border-radius:16px;padding:10px 14px;font-weight:800;margin-top:10px}
+#axLog h3{font-size:20px}#axLog ol{margin:6px 0 0;padding-left:22px;display:grid;gap:4px}#axLog li{background:var(--surf2);border-radius:12px;padding:6px 10px}
+
 /* ---- Pescaria de conversas ---- */
 #v-conversa{gap:14px;align-content:start}
 #v-conversa [hidden]{display:none!important}
@@ -300,6 +347,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button role="tab" data-v="trilha" data-trail="eu" aria-selected="true">Trilha Quem sou eu</button>
   <button role="tab" data-v="conversa" aria-selected="false">Pescaria de conversas</button>
   <button role="tab" data-v="trilha" data-trail="sent" aria-selected="false">Trilha dos Sentimentos</button>
+  <button role="tab" data-v="exig" aria-selected="false">Bom o suficiente</button>
   <button role="tab" data-v="self" aria-selected="false">Meu Self</button>
   <button role="tab" data-v="emo" aria-selected="false">Que emoção é essa?</button>
   <button role="tab" data-v="video" aria-selected="false">Vídeos</button>
@@ -362,6 +410,38 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   </section>
 
   <section id="v-humor" class="view"></section>
+
+  <section id="v-exig" class="view">
+    <div class="ax-top"><div><h2 class="sec">Bom o suficiente</h2>
+      <p class="lead" style="margin:0">Dentro da gente às vezes mora uma voz que cobra tudo perfeito: o <b id="axNm1">Exigente</b>. Cada carta que vocês trabalham juntas faz ele ficar um pouquinho menor.</p></div>
+      <div class="cv-turn" id="axTurn" aria-live="polite"></div></div>
+    <div class="ax-grid">
+      <div class="ax-stage">
+        <div class="ax-bubble" id="axBubble"></div>
+        <svg id="axMon" viewBox="-130 -150 260 290" role="img" aria-label="O monstrinho Exigente">
+          <ellipse cx="0" cy="128" rx="90" ry="12" fill="#0002"/>
+          <g id="axBody">
+            <path d="M-78 120 Q-104 20 -66 -50 Q-30 -112 22 -104 Q86 -92 92 -10 Q98 70 72 120 Z" fill="#8f7bd8" stroke="#1d2b2e" stroke-width="5"/>
+            <path d="M-60 -70 l-14 -40 l30 26 M40 -98 l18 -38 l4 40" fill="#8f7bd8" stroke="#1d2b2e" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="-26" cy="-38" r="22" fill="#fff" stroke="#1d2b2e" stroke-width="5"/><circle cx="30" cy="-38" r="22" fill="#fff" stroke="#1d2b2e" stroke-width="5"/>
+            <path d="M-4 -38 h12" stroke="#1d2b2e" stroke-width="5"/>
+            <circle cx="-22" cy="-34" r="8" fill="#1d2b2e"/><circle cx="34" cy="-34" r="8" fill="#1d2b2e"/>
+            <path d="M-50 -70 l40 10 M12 -62 l42 -12" stroke="#1d2b2e" stroke-width="6" stroke-linecap="round"/>
+            <path d="M-22 14 q24 -18 48 0" fill="none" stroke="#1d2b2e" stroke-width="6" stroke-linecap="round"/>
+            <g transform="translate(-92 46) rotate(-12)"><rect x="-26" y="-34" width="52" height="66" rx="6" fill="#fff" stroke="#1d2b2e" stroke-width="4"/><text x="0" y="6" text-anchor="middle" font-size="26" font-weight="900" fill="#e2457a" font-family="Nunito,sans-serif">10!</text><path d="M-14 18 h28" stroke="#9aa" stroke-width="3"/></g>
+            <g transform="translate(94 40) rotate(20)"><circle r="22" fill="#d8f1ff" stroke="#1d2b2e" stroke-width="5"/><path d="M0 22 v40" stroke="#1d2b2e" stroke-width="9" stroke-linecap="round"/></g>
+          </g>
+        </svg>
+        <label class="ax-name">Dar um nome para essa voz: <input id="axName" maxlength="20" placeholder="Exigente"></label>
+        <div class="ax-meter"><span>Tamanho do <b id="axNm2">Exigente</b></span><div class="bar"><i id="axBar"></i></div></div>
+      </div>
+      <div class="ax-right">
+        <div class="ax-piles" id="axPiles"></div>
+        <div class="ax-card" id="axCard"></div>
+      </div>
+    </div>
+    <div id="axLog"></div>
+  </section>
 
   <section id="v-conversa" class="view">
     <div class="cv-top">
@@ -855,7 +935,7 @@ const SENS=['Coração acelerado','Frio na barriga','Dor de barriga','Falta de a
 
 // ---------- estado compartilhado ----------
 function ctNew(){return {step:0,q:0,qa:{},qr:{},picks:['dia','dura','sig','pais','naoq','erro','lugar'],f:{dia:'',hora:'',min:'50'},own:[],g:['','','',''],prom:[0,1,2,3,4,5],sig:[null,null],stamp:['',''],date:new Date().toLocaleDateString('pt-BR')}}
-let S={trail:'eu',spin:null,emo:null,video:null,jo:joNew(),players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null,ct:ctNew(),cv:null};
+let S={trail:'eu',spin:null,emo:null,video:null,jo:joNew(),players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null,ct:ctNew(),cv:null,ax:null};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('ts-name','');
 const canAct=p=>!connected||p===me;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
@@ -877,7 +957,7 @@ function draw(cat,p){
 // ---------- animação local ----------
 let disp=[0,0],anim=false,seen={move:'',roll:'',breath:''},first=true;
 function effects(){
-  cvFx();
+  cvFx();axFx();
   if(first){first=false;seen={move:S.move?.id||'',roll:S.roll,breath:S.breath,spin:S.spin?.id||''};disp=S.players.map(p=>p.pos);if(S.spin)turnWheel(S.spin.i,false);return}
   if(S.spin&&S.spin.id!==seen.spin){seen.spin=S.spin.id;turnWheel(S.spin.i,true)}
   if(S.roll!==seen.roll){seen.roll=S.roll;spinDie()}
@@ -897,6 +977,138 @@ function walk(mv){
 function spinDie(){const d=$('die');d.classList.add('spin');let n=0;const t=setInterval(()=>{dieFace(1+Math.floor(Math.random()*6));if(++n>14){clearInterval(t);d.classList.remove('spin');dieFace(S.die);if(anim)renderSide()}},85)}
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 function dieFace(v){$('die').innerHTML=Array.from({length:9},(_,i)=>`<span class="${PIPS[v]?.includes(i)?'v':''}"></span>`).join('');$('die').setAttribute('aria-label','Dado: '+v)}
+// ---------- Bom o suficiente (perfeccionismo e ansiedade) ----------
+const AX_TRAP={
+ tudo:['⚫⚪','Tudo ou nada','Ou ficou perfeito, ou é um fracasso.'],
+ lupa:['🔎','Lupa do erro','Olha só para o erro e esquece todo o resto.'],
+ catas:['🌪️','Catástrofe','Imagina que vai dar tudo muito, muito errado.'],
+ bola:['🔮','Bola de cristal','Adivinha o futuro como se fosse certeza.'],
+ mente:['📡','Leitura de mente','Acha que sabe o que os outros estão pensando.'],
+ tenho:['📏','Régua do “tenho que”','“Eu tenho que”, “eu sempre deveria”, sem descanso.'],
+ esconde:['🙈','Esconde o positivo','Faz o que deu certo parecer que não conta.'],
+ comp:['🪞','Comparação','Mede o próprio valor olhando para os outros.'],
+ rotulo:['🏷️','Rótulo','Cola uma etiqueta: “sou burra”, “sou um fracasso”.'],
+};
+const AX={
+ voz:{n:'Voz Exigente',e:'🗣️',c:'#c9bbff',items:[
+  ['Se eu não tirar 10, é porque eu não sou inteligente.',['Uma nota mostra como foi uma prova, não quem eu sou.','Eu me esforcei, e isso já conta muito.','Tirar 8 também é aprender bastante.']],
+  ['Errei na frente da turma. Todo mundo vai lembrar disso para sempre.',['A maioria das pessoas está pensando nas próprias coisas.','Todo mundo erra na frente dos outros às vezes.','Amanhã já vai ter outra novidade.']],
+  ['Se não ficar perfeito, nem vale a pena começar.','Feito é melhor do que perfeito.|Posso começar pequeno e melhorar depois.|Rascunho existe para isso!'.split('|')],
+  ['Eu deveria ter estudado mais. Eu sempre faço tudo errado.',['Sempre? Teve vezes em que deu certo também.','Da próxima vez posso tentar um jeito diferente.','Estou aprendendo a me organizar, e isso leva tempo.']],
+  ['Minha amiga tirou uma nota maior. Eu sou pior do que ela.',['Cada pessoa tem o seu jeito e o seu tempo.','Ela é boa nisso, e eu sou boa em outras coisas.','Uma nota não diz quem vale mais.']],
+  ['Se eu errar, meus pais vão ficar decepcionados comigo.',['Já perguntei para eles o que eles pensam?','Quem gosta de mim continua gostando quando eu erro.','Os adultos também erram, e tudo bem.']],
+  ['Tirei 9,5. Aquele meio ponto mostra que eu não sou boa o suficiente.',['Eu acertei quase tudo! Posso comemorar.','Olhar só para o erro esconde todo o resto.','Ninguém precisa acertar 100% para ser bom.']],
+  ['Tenho que reler mais uma vez, e mais uma, para ter certeza.',['Eu já conferi. Agora posso confiar no que fiz.','Reler mil vezes cansa e não deixa mais certo.','Se tiver um errinho, não é o fim do mundo.']],
+  ['Não vou levantar a mão. E se eu falar uma besteira?',['Perguntar é um jeito de aprender.','Se eu tenho essa dúvida, outra pessoa também deve ter.','Errar uma resposta não é falar besteira.']],
+  ['Se eu não for a melhor, não adianta nem participar.',['Dá para se divertir sem ganhar.','Participar já me faz aprender.','Ninguém é o melhor em tudo.']],
+  ['Não posso descansar enquanto não estiver tudo perfeito.',['Descansar também faz parte de ir bem.','O cérebro aprende melhor quando descansa.','Bom o suficiente já é suficiente.']],
+  ['Eu sou um fracasso.',['Eu tive uma dificuldade. Eu não sou uma dificuldade.','Eu sou muitas coisas além disso.','O que eu diria para uma amiga que pensasse isso?']],
+  ['Se eu pedir ajuda, vão achar que eu não sei fazer nada.',['Pedir ajuda é coisa de quem é esperto.','Todo mundo precisa de ajuda às vezes.','Quem me ajuda geralmente fica feliz em ajudar.']],
+ ]},
+ det:{n:'Detetive',e:'🔍',c:'#9fd8ff',items:[
+  ['A professora pediu para a Luna refazer um exercício. A Luna pensou: “Ela deve achar que eu sou a pior da sala.”',['mente','rotulo']],
+  ['O Davi errou 1 questão de 20 e pensou: “Minha prova foi um desastre.”',['lupa','tudo','catas']],
+  ['Antes da apresentação, a Bia pensou: “Eu vou travar, todo mundo vai rir e eu vou morrer de vergonha.”',['bola','catas']],
+  ['O Theo ganhou um elogio pelo desenho e pensou: “Ela só falou por educação. Nem ficou bom.”',['esconde','mente']],
+  ['A Malu pensou: “Eu tenho que acertar tudo, sempre, sem nenhum erro.”',['tenho','tudo']],
+  ['O Gabriel viu o caderno caprichado do colega e pensou: “O meu é horrível. Eu sou muito desleixado.”',['comp','rotulo']],
+  ['A Sofia tirou 7 e pensou: “Se não foi 10, é a mesma coisa que tirar zero.”',['tudo']],
+  ['O Pedro esqueceu a fala no teatro por um segundo e pensou: “Estraguei a peça inteira.”',['lupa','catas']],
+  ['A Ana pensou: “Se eu não estudar até tarde todo dia, eu vou repetir de ano.”',['bola','catas','tenho']],
+  ['O Lucas ganhou o segundo lugar e pensou: “Segundo lugar é o primeiro dos perdedores.”',['tudo','esconde']],
+ ]},
+ exp:{n:'Experimento do imperfeito',e:'🧪',c:'#b8f0c8',items:[
+  'Desenhe um gato em 15 segundos, sem apagar nada.',
+  'Escreva o seu nome com a mão que você não usa para escrever.',
+  'Escreva 3 frases sobre o seu dia, sem reler e sem corrigir nada.',
+  'Desenhe um círculo bem torto e dê um nome bonito para ele.',
+  'Faça um avião de papel em 30 segundos, do jeito que der, e jogue.',
+  'Responda a uma pergunta difícil só com um chute, sem ter certeza.',
+  'Cante um pedacinho de uma música desafinando de propósito.',
+  'Deixe uma coisa um pouquinho fora do lugar perto de você (um lápis torto, um papel amassado) até o fim da sessão.',
+  'Diga “não sei” para uma pergunta da psicóloga, de propósito.',
+  'Escreva uma palavra com um erro de propósito e deixe assim, sem consertar.',
+ ]},
+ lupa:{n:'Tamanho do problema',e:'📏',c:'#ffd39a',items:[
+  'Tirei uma nota mais baixa do que eu esperava.','Errei uma palavra lendo em voz alta na sala.','Esqueci de fazer uma lição de casa.','O meu desenho não ficou do jeito que eu imaginei.','Perdi um jogo no campeonato da escola.','Alguém riu de uma resposta minha.','A minha letra ficou feia no caderno.','Não fui escolhida para apresentar o trabalho.','Fiquei nervosa e esqueci o que ia falar.',
+ ]},
+ conv:{n:'Conversa',e:'💬',c:'#ffc2d6',items:[
+  'O que é ansiedade para você? Onde ela aparece no seu corpo?','O que acontece no seu corpo antes de uma prova ou de uma apresentação?','Quem te cobra mais: você mesma ou as outras pessoas?','O que você sente quando erra alguma coisa?','Tem alguma coisa que você evita fazer por medo de não ficar bom?','Você já deixou uma tarefa para depois porque tinha medo de não fazer perfeito?','O que é “bom o suficiente” para você?','Quando você faz algo bem, você comemora ou já pensa no próximo desafio?','Como os adultos da sua casa reagem quando você erra? E como você gostaria que reagissem?','Se a sua cobrança fosse um personagem, como ela seria?','O que você faz quando uma preocupação não vai embora?','Quando você descansa, você consegue relaxar ou fica pensando no que falta fazer?','Conta uma coisa que você aprendeu errando.','Você conhece alguém (ou um personagem) que errou muito antes de conseguir?','O que você diria para uma amiga que está se cobrando demais?',
+ ]},
+};
+const AXK=Object.keys(AX),AX_MAX=12;
+const axNew=()=>({used:{},cur:null,turn:0,done:0,mname:'',d:{},log:[]});
+const AXD=()=>({txt:'',pick:-1,m:[[],[]],rev:false,ph:0,pred:'',b:5,a:5,real:'',s0:8,s1:5,s2:2,friend:''});
+function axClean(c){
+  if(!c||typeof c!=='object')return axNew();
+  const A=v=>Array.isArray(v)?v:[],str=(v,n)=>typeof v==='string'?v.slice(0,n):'',num=(v,d)=>Number.isFinite(+v)?Math.max(0,Math.min(10,Math.round(+v))):d;
+  const used={};for(const k of AXK)used[k]=A(c.used?.[k]).filter(Number.isInteger);
+  let cur=null;if(c.cur&&AX[c.cur.t]&&Number.isInteger(c.cur.i)&&AX[c.cur.t].items[c.cur.i]!=null)cur={t:c.cur.t,i:c.cur.i,id:str(c.cur.id,12),by:c.cur.by===1?1:0};
+  const d0=c.d&&typeof c.d==='object'?c.d:{},D=AXD();
+  const d={txt:str(d0.txt,200),pick:Number.isInteger(d0.pick)?d0.pick:-1,m:[0,1].map(i=>A(A(d0.m)[i]).filter(k=>AX_TRAP[k])),rev:!!d0.rev,ph:Math.max(0,Math.min(2,d0.ph|0)),pred:str(d0.pred,200),b:num(d0.b,D.b),a:num(d0.a,D.a),real:str(d0.real,200),s0:num(d0.s0,D.s0),s1:num(d0.s1,D.s1),s2:num(d0.s2,D.s2),friend:str(d0.friend,200)};
+  return {used,cur,turn:c.turn===1?1:0,done:Math.max(0,Math.min(99,c.done|0)),mname:str(c.mname,20),d,log:A(c.log).filter(x=>x&&AX[x.t]&&typeof x.s==='string').slice(-30).map(x=>({t:x.t,s:x.s.slice(0,240)}))};
+}
+if(!S.ax)S.ax=axNew();
+const axMN=()=>S.ax.mname.trim()||'Exigente';
+const axIdle=['Hmm… será que está bom mesmo?','Confere de novo! E de novo!','Isso aí podia estar melhor…','E se der errado?'];
+let axKey='',axDoneSeen=null;
+function axFx(){const d=S.ax.done;if(axDoneSeen===null||first){axDoneSeen=d;return}if(d>axDoneSeen){const st=$('v-exig').querySelector('.ax-stage');st.classList.remove('ax-shrink');void st.offsetWidth;st.classList.add('ax-shrink')}axDoneSeen=d}
+const axSl=(k,label,v)=>`<label class="ax-sl"><span>${label}</span><input type="range" min="0" max="10" data-axf="${k}" value="${v}"><output data-axo="${k}">${v}</output></label>`;
+function axBuild(){
+  const X=S.ax,cu=X.cur,box=$('axCard');
+  if(!cu){box.className='ax-card empty';box.innerHTML=`<p>${connected?(X.turn===me?'Sua vez! Escolha um monte e tire uma carta.':'Esperando '+esc(S.players[X.turn].name)+' tirar uma carta…'):'Vez de '+esc(S.players[X.turn].name)+': escolha um monte e tire uma carta.'}</p>`;return}
+  box.className='ax-card';const T=AX[cu.t],it=T.items[cu.i],d=X.d;
+  let h=`<span class="tg" style="background:${T.c}">${T.e} ${T.n}</span><span class="who">${esc(S.players[cu.by].name)} tirou</span>`;
+  if(cu.t==='voz'){h+=`<p class="q">${esc(axMN())} diz: “${esc(it[0])}”</p><p class="hint">💛 E o que a <b>Voz Amiga</b> responderia? Escolham uma ideia ou escrevam do jeito de vocês:</p><div class="ax-chips">${it[1].map((t,i)=>`<button type="button" data-axpick="${i}">${esc(t)}</button>`).join('')}</div><textarea data-axf="txt" rows="2" maxlength="200" placeholder="A Voz Amiga diz…"></textarea>`}
+  else if(cu.t==='det'){h+=`<p class="q" style="font-size:clamp(19px,2.6vw,24px)">${esc(it[0])}</p><p class="hint">🔍 Quais armadilhas do pensamento vocês encontram aqui? Cada uma marca as suas. Pode ter mais de uma!</p><div class="ax-traps">${Object.entries(AX_TRAP).map(([k,[e,n,ds]])=>`<button type="button" class="ax-trap" data-axtrap="${k}"><span class="mk"></span><b>${e} ${n}</b>${ds}</button>`).join('')}</div>${d.rev?`<div class="ax-win">Pistas encontradas: ${it[1].map(k=>AX_TRAP[k][0]+' '+AX_TRAP[k][1]).join(', ')}. Se vocês viram outras, conversem sobre elas também!</div><p class="hint" style="margin-top:12px">Agora, como essa pessoa poderia pensar de um jeito mais gentil?</p><textarea data-axf="txt" rows="2" maxlength="200" placeholder="Ela poderia pensar…"></textarea>`:`<button class="pri" type="button" data-axact="rev">Revelar as pistas</button>`}`}
+  else if(cu.t==='exp'){h+=`<p class="q">${esc(it)}</p><div class="ax-steps">${['1. Antes','2. Fazendo','3. Depois'].map((t,i)=>`<span class="${d.ph===i?'on':''}">${t}</span>`).join('')}</div>`;
+    if(d.ph===0)h+=`<p class="hint">🔮 O que você acha que vai acontecer?</p><input type="text" data-axf="pred" maxlength="200" placeholder="Eu acho que…">${axSl('b','😰 Ansiedade agora',d.b)}<button class="pri" type="button" data-axact="ph1">Vamos fazer!</button>`;
+    else if(d.ph===1)h+=`<p class="hint" style="font-size:20px">⏳ Hora de fazer! Sem consertar, sem caprichar demais.</p><button class="pri" type="button" data-axact="ph2">Fizemos!</button>`;
+    else h+=`${axSl('a','😌 Ansiedade agora',d.a)}<p class="hint">Antes: <b>${d.b}</b> → Depois: <b data-axo2="a">${d.a}</b></p><p class="hint">Você tinha pensado: <i>${esc(d.pred)||'(não escreveu)'}</i></p><p class="hint">🧪 E o que aconteceu de verdade?</p><input type="text" data-axf="real" maxlength="200" placeholder="Na verdade…">`}
+  else if(cu.t==='lupa'){h+=`<p class="q">“${esc(it)}”</p><p class="hint">📏 Que tamanho esse problema tem?</p>${axSl('s0','Agora',d.s0)}${axSl('s1','Daqui a 1 semana',d.s1)}${axSl('s2','Daqui a 1 ano',d.s2)}<div class="ax-bars">${[['s0','Agora','#ff6b5a'],['s1','1 semana','#ffc23d'],['s2','1 ano','#36b37e']].map(([k,l,c])=>`<div><i data-axbar="${k}" style="background:${c}"></i>${l}</div>`).join('')}</div><p class="hint">💛 O que você diria para uma amiga que passou por isso?</p><input type="text" data-axf="friend" maxlength="200" placeholder="Eu diria…">`}
+  else h+=`<p class="q">${esc(it)}</p><p class="hint">Conversem com calma. Se quiser, a psicóloga também responde!</p>`;
+  const lim=X.done>=AX_MAX;
+  h+=`<div class="ax-done"><button class="pri" type="button" data-axact="ok">✔ Carta feita! Passar a vez</button><button type="button" data-axact="skip">Trocar de carta</button></div>`;
+  box.innerHTML=h;
+}
+function renderAx(){
+  const X=S.ax,cu=X.cur,mn=axMN(),t=X.turn,mine=!connected||t===me;
+  $('axNm1').textContent=mn;$('axNm2').textContent=mn;setVal($('axName'),X.mname);
+  const sc=Math.max(.3,1-X.done*.058);$('axBody').style.transform=`scale(${sc})`;$('axBar').style.width=Math.round(sc*100)+'%';
+  $('axBubble').textContent=cu&&cu.t==='voz'?'“'+AX.voz.items[cu.i][0]+'”':X.done>=AX_MAX?'Ei… eu fiquei tão pequenininho…':X.done>=6?'Hmm… acho que bom o suficiente já é bom…':axIdle[X.done%axIdle.length];
+  $('axTurn').innerHTML=`<i style="background:var(--p${t})"></i>${cu?esc(S.players[cu.by].name)+' tirou uma carta':connected?(mine?'Sua vez de tirar!':'Vez de '+esc(S.players[t].name)):'Vez de '+esc(S.players[t].name)}`;
+  $('axPiles').innerHTML=AXK.map(k=>{const T=AX[k],left=T.items.length-(X.used[k]||[]).length;return `<button type="button" class="ax-pile" data-axpile="${k}" style="background:${T.c}"${cu||!mine?' disabled':''}><span class="e">${T.e}</span><b>${T.n}</b><small>${left||T.items.length} cartas</small></button>`}).join('');
+  const key=cu?cu.id+'|'+X.d.rev+'|'+X.d.ph:'none|'+t+'|'+connected;
+  if(key!==axKey){axKey=key;axBuild()}
+  const d=X.d,card=$('axCard');
+  card.querySelectorAll('[data-axf]').forEach(el=>setVal(el,String(d[el.dataset.axf]??'')));
+  card.querySelectorAll('[data-axo]').forEach(el=>el.textContent=d[el.dataset.axo]);
+  card.querySelectorAll('[data-axo2]').forEach(el=>el.textContent=d[el.dataset.axo2]);
+  card.querySelectorAll('[data-axbar]').forEach(el=>el.style.height=(8+d[el.dataset.axbar]*9)+'%');
+  card.querySelectorAll('[data-axpick]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.axpick===d.pick));
+  if(cu&&cu.t==='det'){const it=AX.det.items[cu.i];card.querySelectorAll('[data-axtrap]').forEach(el=>{const k=el.dataset.axtrap;el.querySelector('.mk').innerHTML=[1,0].filter(p=>d.m[p].includes(k)&&(d.rev||canAct(p))).map(p=>`<i style="background:var(--p${p})" title="${esc(S.players[p].name)}"></i>`).join('');el.classList.toggle('hit',d.rev&&it[1].includes(k));el.setAttribute('aria-pressed',d.m[connected?me:0].includes(k))})}
+  $('axLog').innerHTML=X.log.length?`<h3>🎒 O que a gente já descobriu</h3><ol>${X.log.map(x=>`<li>${AX[x.t].e} ${esc(x.s)}</li>`).join('')}</ol>`:'';
+  if(X.done>=AX_MAX&&!$('axCard').querySelector('.ax-final')&&!cu)$('axCard').insertAdjacentHTML('beforeend',`<div class="ax-win ax-final">🏆 Vocês deixaram o ${esc(mn)} pequenininho! Ele não some de vez, mas agora vocês sabem como responder a ele.</div>`);
+}
+const axV=$('v-exig');
+axV.addEventListener('click',e=>{
+  const X=S.ax;let b;
+  if(b=e.target.closest('[data-axpile]')){const t=X.turn;if(X.cur||connected&&t!==me)return;const k=b.dataset.axpile,n=AX[k].items.length;let used=X.used[k]||[];let free=[...Array(n).keys()].filter(i=>!used.includes(i));if(!free.length){used=[];free=[...Array(n).keys()]}const i=pick(free);X.used[k]=used.concat(i);X.cur={t:k,i,id:rid(),by:t};X.d=AXD();sync();return}
+  if(b=e.target.closest('[data-axpick]')){const i=+b.dataset.axpick,cu=X.cur;if(!cu)return;X.d.pick=i;X.d.txt=AX.voz.items[cu.i][1][i];sync();return}
+  if(b=e.target.closest('[data-axtrap]')){const k=b.dataset.axtrap,p=connected?me:0,m=X.d.m[p];X.d.m[p]=m.includes(k)?m.filter(x=>x!==k):m.concat(k);sync();return}
+  if(b=e.target.closest('[data-axact]')){const a=b.dataset.axact,cu=X.cur;if(!cu)return;
+    if(a==='rev')X.d.rev=true;else if(a==='ph1')X.d.ph=1;else if(a==='ph2')X.d.ph=2;
+    else if(a==='skip'){X.cur=null;X.d=AXD()}
+    else if(a==='ok'){const T=AX[cu.t],it=T.items[cu.i],d=X.d;let s='';
+      if(cu.t==='voz')s=`${axMN()}: “${it[0]}” → Voz Amiga: “${d.txt||'…'}”`;
+      else if(cu.t==='det')s=`Armadilhas: ${it[1].map(k=>AX_TRAP[k][1]).join(', ')}${d.txt?' → “'+d.txt+'”':''}`;
+      else if(cu.t==='exp')s=`${it} Ansiedade: ${d.b} → ${d.a}${d.real?'. De verdade: '+d.real:''}`;
+      else if(cu.t==='lupa')s=`“${it}”: agora ${d.s0}, 1 semana ${d.s1}, 1 ano ${d.s2}${d.friend?'. Para uma amiga: '+d.friend:''}`;
+      else s=it;
+      X.log.push({t:cu.t,s:s.slice(0,240)});X.log=X.log.slice(-30);X.done++;X.turn=1-cu.by;X.cur=null;X.d=AXD()}
+    sync();return}
+});
+axV.addEventListener('input',e=>{const el=e.target,k=el.dataset.axf;if(k){const D=S.ax.d;D[k]=el.type==='range'?+el.value:el.value.slice(0,200);if(k==='txt')D.pick=-1;sync()}else if(el.id==='axName'){S.ax.mname=el.value.slice(0,20);sync()}});
 
 // ---------- Pescaria de conversas ----------
 const CV_TH={
@@ -1434,7 +1646,7 @@ $('vLinkSave').onclick=()=>{if(!S.video)return;const u=$('vLink').value.trim();
   $('vLinkSave').textContent='Salvo!';setTimeout(()=>$('vLinkSave').textContent='Salvar link',1500)};
 renderVList();
 
-function render(){selTabs();renderCt();renderCv();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();renderSelf();renderEmo();renderPhotos();renderVideo();netUI()}
+function render(){selTabs();renderCt();renderCv();renderAx();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();renderSelf();renderEmo();renderPhotos();renderVideo();netUI()}
 
 // ---------- respiração ----------
 let bT=null;
@@ -1645,7 +1857,7 @@ function bind(cn){
     if(!m||typeof m!=='object')return;if(cn===conn)lastRx=Date.now();if(m.t==='ping')return;
     if(m.t==='hello'&&role==='host'){S.players[1].name=String(m.name||'Paciente').slice(0,20);sync()}
     else if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){
-      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';if(!S.jo||!Array.isArray(S.jo.sel))S.jo=joNew();if(S.emo&&typeof S.emo!=='object')S.emo=null;if(S.video&&!VK[S.video.id])S.video=null;S.custom=Array.isArray(S.custom)?S.custom:[];S.ct=ctClean(S.ct);S.cv=cvClean(S.cv);
+      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';if(!S.jo||!Array.isArray(S.jo.sel))S.jo=joNew();if(S.emo&&typeof S.emo!=='object')S.emo=null;if(S.video&&!VK[S.video.id])S.video=null;S.custom=Array.isArray(S.custom)?S.custom:[];S.ct=ctClean(S.ct);S.cv=cvClean(S.cv);S.ax=axClean(S.ax);
       effects();render();
     }
   });
