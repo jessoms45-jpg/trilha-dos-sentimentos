@@ -102,6 +102,86 @@ main{background:var(--surf);padding:clamp(14px,2.5vw,28px) max(4vw,16px) 40px;mi
 #marks{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
 #marks li{display:flex;gap:10px;align-items:center;background:var(--surf2);border-radius:12px;padding:6px 10px}
 #marks li button{margin-left:auto;min-height:36px;padding:4px 12px}
+/* ---- Nosso combinado ---- */
+#v-contrato{gap:16px;align-content:start}
+#v-contrato [hidden]{display:none!important}
+.ct-map{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative}
+.ct-map::before{content:"";position:absolute;left:12%;right:12%;top:34px;border-top:4px dashed var(--line)}
+.ct-map button{position:relative;width:100%;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;color:var(--ink)}
+.ct-map .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:var(--surf2);border:4px solid var(--surf);box-shadow:0 0 0 3px var(--line);transition:transform .2s}
+.ct-map [aria-current=step] .ic{background:#ffc23d;box-shadow:0 0 0 4px #e09b00;transform:scale(1.12)}
+.ct-map .done .ic{background:#bff0d4;box-shadow:0 0 0 3px #36b37e}
+.ct-map .lb{font-family:"Baloo 2",Nunito,sans-serif;font-size:15px;line-height:1.1;text-align:center}
+.ct-step{display:none}.ct-step.on{display:block;animation:pop .35s}
+.ct-tip{margin:0 0 10px;font-weight:700}
+.ct-quiz{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:18px;align-items:start}
+@media (max-width:720px){.ct-quiz{grid-template-columns:1fr}.ct-qside{order:-1;display:flex;gap:12px;align-items:center}.ct-map .lb{font-size:12px}.ct-map .ic{width:50px;height:50px;font-size:25px}.ct-map::before{top:27px}}
+.ct-qcard{background:#fff8e1;color:#1d2b2e;border-radius:28px;padding:24px;border:4px solid #1d2b2e;box-shadow:8px 8px 0 #1d2b2e;min-height:260px}
+.ct-qcard .num{display:inline-block;background:#1d2b2e;color:#fff;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}
+.ct-qcard .st{font-family:"Baloo 2",Nunito,sans-serif;font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:12px 0 16px;font-weight:800}
+.ct-vote{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ct-vote .who{font-size:14px;font-weight:800;margin-bottom:6px}
+.ct-vote .bt{display:flex;gap:6px}
+.ct-vote button{flex:1;border:3px solid #1d2b2e;background:#fff;color:#1d2b2e;font-size:17px}
+.ct-vote button[aria-pressed=true].v{background:#36b37e;color:#fff}.ct-vote button[aria-pressed=true].m{background:#ff6b5a;color:#fff}
+.ct-vote .hid{border:3px dashed #1d2b2e66;border-radius:14px;min-height:44px;display:grid;place-items:center;font-weight:800;color:#1d2b2e99}
+.ct-ans{margin-top:16px;border-radius:20px;padding:14px 16px;font-size:18px;font-weight:700;animation:pop .35s}
+.ct-ans.v{background:#d4f5e2}.ct-ans.m{background:#ffe0dc}
+.ct-ans b{font-family:"Baloo 2",Nunito,sans-serif;font-size:24px;display:block}
+.ct-qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ct-mascot{font-size:72px;line-height:1;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.ct-qside p{margin:6px 0}
+.ct-dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ct-dots button{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font-size:14px}
+.ct-dots button.ok{background:#bff0d4}.ct-dots button[aria-current=true]{box-shadow:0 0 0 3px #1d2b2e}
+.ct-stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.stk{position:relative;text-align:left;background:#fff;color:#1d2b2e;border-radius:22px;padding:14px 14px 16px;border:3px dashed #c9b98f;display:flex;flex-direction:column;gap:6px;font-weight:600;min-height:150px;transition:transform .15s}
+.stk:nth-child(3n){transform:rotate(-1.2deg)}.stk:nth-child(3n+1){transform:rotate(1deg)}
+.stk:hover{transform:rotate(0) scale(1.03)}
+.stk .e{font-size:40px;line-height:1}
+.stk b{font-family:"Baloo 2",Nunito,sans-serif;font-size:20px;line-height:1.1}
+.stk .t{font-size:15px;line-height:1.35}
+.stk.in{border:3px solid #1d2b2e;box-shadow:5px 5px 0 #1d2b2e;background:var(--c,#fff3c4)}
+.stk.in::after{content:"✔ no contrato";position:absolute;top:-12px;right:10px;background:#36b37e;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.stk .flds{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.stk .flds input,.stk .flds select{width:auto;flex:1;min-width:90px;padding:6px 8px;font-size:15px;background:#fff;color:#1d2b2e}
+.stk .del{position:absolute;bottom:8px;right:8px;min-height:32px;padding:2px 10px;font-size:13px}
+.ct-new h3{font-size:22px}
+.ct-emo{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ct-emo button{font-size:24px;width:48px;padding:0;background:var(--surf)}.ct-emo button[aria-pressed=true]{box-shadow:0 0 0 3px #1d2b2e;background:#ffc23d}
+.ct-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.ct-two{grid-template-columns:1fr}}
+.ct-two h3{font-size:22px}
+.ct-in{display:flex;gap:8px;align-items:center;margin-top:8px}.ct-in span{font-size:26px}
+.prom{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-top:8px;background:var(--surf);font-weight:700}
+.prom .bx{flex:none;width:30px;height:30px;border-radius:9px;border:3px solid currentColor;display:grid;place-items:center;font-size:18px}
+.prom[aria-pressed=false]{opacity:.55}
+.ct-paper{position:relative;max-width:860px;margin:0 auto;background:#fffdf5;color:#1d2b2e;border-radius:10px;padding:clamp(20px,4vw,44px);box-shadow:0 12px 30px #0003;border:10px solid #fff;outline:3px dashed #e8c25a;outline-offset:-22px;background-image:radial-gradient(#f1e5c4 1px,transparent 1px);background-size:18px 18px}
+.ct-ribbon{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);text-align:center;color:#fff;background:#ff6b5a;margin:0 auto 10px;max-width:560px;border-radius:14px;padding:4px 18px;box-shadow:0 6px 0 #c94a3c;transform:rotate(-1deg)}
+.ct-who{text-align:center;font-size:18px;margin:12px 0 18px}
+.ct-sec{margin-top:18px}.ct-sec h3{font-size:24px;display:flex;gap:8px;align-items:center}
+.ct-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.ct-list li{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:8px 12px;border:2px solid #f0e2bb;font-size:17px}
+.ct-list .e{font-size:26px;line-height:1.1;flex:none;width:32px;text-align:center}
+.ct-sigs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+@media (max-width:640px){.ct-sigs{grid-template-columns:1fr}}
+.ct-sig{display:flex;flex-direction:column;gap:6px}
+.ct-pad{position:relative;background:#fff;border:3px solid #1d2b2e;border-radius:16px;height:150px;overflow:hidden}
+.ct-pad canvas,.ct-pad img{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.ct-pad .ph{position:absolute;inset:0;display:grid;place-items:center;color:#1d2b2e66;font-weight:800;pointer-events:none;text-align:center;padding:8px}
+.ct-pad .stamp{position:absolute;right:8px;top:4px;font-size:40px;transform:rotate(12deg);pointer-events:none}
+.ct-sig .nm{border-top:2px solid #1d2b2e;padding-top:4px;text-align:center;font-weight:800}
+.ct-sig .tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.ct-sig .tools button{min-height:36px;padding:2px 8px;font-size:20px;background:#f3e7cc;color:#1d2b2e}
+.ct-sig .tools button[aria-pressed=true]{background:#ffc23d;box-shadow:0 0 0 2px #1d2b2e}
+.ct-sig .tools .clr{font-size:14px;margin-left:auto}
+.ct-seal{text-align:center;font-family:"Baloo 2",Nunito,sans-serif;font-size:30px;font-weight:800;margin:20px 0 0;animation:pop .5s}
+.ct-nav{justify-content:space-between}
+#ctConf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+#ctConf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media print{body,main{background:#fff!important}body *{visibility:hidden!important}#ctPaper,#ctPaper *{visibility:visible!important}#ctPaper{position:absolute;left:0;top:0;width:100%;box-shadow:none}.noprint,.ct-sig .tools,.ct-pad .ph{display:none!important}}
 h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 /* humor */
 #v-humor{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
@@ -183,6 +263,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <div class="row" style="align-items:center"><button id="lead" type="button" hidden></button><button id="pill" type="button"><i></i><span id="pillTxt">Jogando nesta tela</span></button></div>
 </header>
 <nav class="tabs" role="tablist">
+  <button role="tab" data-v="contrato" aria-selected="false">Nosso combinado</button>
   <button role="tab" data-v="trilha" data-trail="eu" aria-selected="true">Trilha Quem sou eu</button>
   <button role="tab" data-v="trilha" data-trail="sent" aria-selected="false">Trilha dos Sentimentos</button>
   <button role="tab" data-v="self" aria-selected="false">Meu Self</button>
@@ -247,6 +328,68 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   </section>
 
   <section id="v-humor" class="view"></section>
+
+  <section id="v-contrato" class="view">
+    <div class="ct-head">
+      <h2 class="sec">Nosso combinado</h2>
+      <p class="lead">Vamos descobrir juntas como funciona a terapia, escolher os nossos combinados e, no final, assinar o nosso contrato.</p>
+    </div>
+    <ol class="ct-map" id="ctMap"></ol>
+
+    <div class="ct-step" data-st="0">
+      <div class="ct-quiz">
+        <div class="ct-qcard" id="ctQ"></div>
+        <aside class="ct-qside"><div class="ct-mascot" aria-hidden="true">🦉</div><p><b>Verdade ou mito?</b><br>Cada uma escolhe a sua resposta. Depois a gente revela e conversa sobre ela.</p><div id="ctQdots" class="ct-dots"></div></aside>
+      </div>
+    </div>
+
+    <div class="ct-step" data-st="1">
+      <p class="ct-tip">Toque nas figurinhas para colocar (ou tirar) do nosso contrato. Também dá para criar combinados novos lá embaixo.</p>
+      <div class="ct-stk" id="ctStk"></div>
+      <div class="ct-new card">
+        <h3>Criar um combinado nosso</h3>
+        <div class="ct-emo" id="ctEmo" role="group" aria-label="Escolher figurinha"></div>
+        <div class="row" style="margin-top:8px"><input id="ctNewTxt" maxlength="140" placeholder="Ex.: Toda sessão começa com um jogo" style="flex:1;min-width:200px"><button class="pri" id="ctNewAdd" type="button">Colocar no contrato</button></div>
+        <div id="ctCustom" class="ct-stk" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div class="ct-step" data-st="2">
+      <div class="ct-two">
+        <div class="card ct-goals">
+          <h3>🌱 O que eu quero que a terapia me ajude</h3>
+          <p class="note">Pode ser qualquer coisa: algo que eu quero entender, mudar ou aprender.</p>
+          <label class="ct-in"><span>⭐</span><input data-ctg="0" maxlength="120" placeholder="Eu quero…"></label>
+          <label class="ct-in"><span>⭐</span><input data-ctg="1" maxlength="120" placeholder="Eu também quero…"></label>
+          <label class="ct-in"><span>⭐</span><input data-ctg="2" maxlength="120" placeholder="E ainda…"></label>
+          <h3 style="margin-top:16px">🛋️ O que me ajuda a ficar à vontade aqui</h3>
+          <label class="ct-in"><span>💛</span><input data-ctg="3" maxlength="120" placeholder="Por exemplo: poder desenhar enquanto converso"></label>
+        </div>
+        <div class="card ct-prom">
+          <h3>🤲 A psicóloga se compromete a</h3>
+          <p class="note">Toque para marcar ou desmarcar.</p>
+          <div id="ctProm"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ct-step" data-st="3">
+      <div class="ct-paper" id="ctPaper">
+        <div class="ct-ribbon">✨ Nosso Combinado ✨</div>
+        <p class="ct-who" id="ctWho"></p>
+        <div id="ctPaperBody"></div>
+        <div class="ct-sigs">
+          <div class="ct-sig" data-sp="1"></div>
+          <div class="ct-sig" data-sp="0"></div>
+        </div>
+        <p class="ct-seal" id="ctSeal" hidden>🎉 Combinado assinado! 🎉</p>
+      </div>
+      <div class="row noprint" style="justify-content:center;margin-top:14px"><button id="ctPrint" type="button">🖨️ Imprimir ou salvar em PDF</button></div>
+    </div>
+
+    <div class="row ct-nav noprint"><button id="ctPrev" type="button">← Voltar</button><button class="pri" id="ctNext" type="button">Próximo →</button></div>
+    <div id="ctConf" aria-hidden="true"></div>
+  </section>
 
   <section id="v-self" class="view">
     <div class="wrow">
@@ -649,7 +792,8 @@ function face(md){
 const SENS=['Coração acelerado','Frio na barriga','Dor de barriga','Falta de ar','Aperto no peito','Mãos suadas','Tremedeira','Dor de cabeça','Músculos duros','Calor no rosto','Vontade de chorar','Tontura','Nó na garganta','Outra coisa'];
 
 // ---------- estado compartilhado ----------
-let S={trail:'eu',spin:null,emo:null,video:null,jo:joNew(),players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null};
+function ctNew(){return {step:0,q:0,qa:{},qr:{},picks:['dia','dura','sig','pais','naoq','erro','lugar'],f:{dia:'',hora:'',min:'50'},own:[],g:['','','',''],prom:[0,1,2,3,4,5],sig:[null,null],stamp:['',''],date:new Date().toLocaleDateString('pt-BR')}}
+let S={trail:'eu',spin:null,emo:null,video:null,jo:joNew(),players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null,ct:ctNew()};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('ts-name','');
 const canAct=p=>!connected||p===me;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
@@ -690,6 +834,153 @@ function walk(mv){
 function spinDie(){const d=$('die');d.classList.add('spin');let n=0;const t=setInterval(()=>{dieFace(1+Math.floor(Math.random()*6));if(++n>14){clearInterval(t);d.classList.remove('spin');dieFace(S.die);if(anim)renderSide()}},85)}
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 function dieFace(v){$('die').innerHTML=Array.from({length:9},(_,i)=>`<span class="${PIPS[v]?.includes(i)?'v':''}"></span>`).join('');$('die').setAttribute('aria-label','Dado: '+v)}
+
+// ---------- Nosso combinado (contrato terapêutico) ----------
+const CT_Q=[
+ ['Terapia é só para quem tem um problema muito grave.','m','Terapia é para qualquer pessoa que queira entender melhor o que sente e pensa. É como ter uma treinadora dos sentimentos!'],
+ ['Aqui eu posso falar de qualquer assunto, até dos que parecem bobos.','v','Qualquer assunto vale: escola, amigos, jogos, família, sonhos, medos… Nada é bobo aqui.'],
+ ['Na terapia tem resposta certa e resposta errada.','m','Aqui não tem prova nem nota. O que importa é o que você pensa e sente de verdade.'],
+ ['Brincar e jogar também fazem parte da terapia.','v','Brincando a gente também conversa, descobre coisas e aprende sobre os sentimentos.'],
+ ['A psicóloga vai contar tudo o que eu falo para os meus pais.','m','Às vezes eu converso com os seus responsáveis sobre como as coisas estão indo, mas sem contar os detalhes do que você me disse. E a gente combina juntas o que pode ser contado.'],
+ ['Tudo o que eu falo aqui fica em segredo, não importa o quê.','m','Quase sempre! O que você conta fica entre nós. A única exceção é se você ou outra pessoa estiver correndo perigo: aí eu preciso avisar um adulto que possa ajudar. E eu te conto antes.'],
+ ['Se eu não quiser falar sobre alguma coisa, eu posso dizer.','v','Pode sim! Você pode dizer “agora não”. A gente respeita o seu tempo.'],
+ ['A psicóloga vai me dar bronca se eu fizer algo errado.','m','Aqui não é lugar de bronca. É um lugar para entender o que aconteceu, sem julgamento.'],
+ ['Eu também posso fazer perguntas para a psicóloga.','v','Claro! Pode perguntar sobre a terapia, sobre as atividades e sobre por que a gente faz cada coisa.'],
+ ['Terapia online vale do mesmo jeito que a presencial.','v','Vale sim! Só precisamos de alguns cuidados, como um lugar tranquilo e reservado.'],
+];
+const CT_STK=[
+ {id:'dia',e:'📅',c:'#d6e7ff',b:'Nosso encontro',t:'A gente se encontra toda'},
+ {id:'dura',e:'⏰',c:'#ffe7c2',b:'Tempo da sessão',t:'Cada sessão dura mais ou menos'},
+ {id:'sig',e:'🔒',c:'#e8deff',b:'Segredo guardado',t:'O que eu conto aqui fica aqui. Se alguém estiver em perigo, a psicóloga precisa avisar um adulto, mas me conta antes.'},
+ {id:'pais',e:'👨‍👩‍👧',c:'#ffe0ea',b:'Conversa com a família',t:'De vez em quando a psicóloga conversa com meus responsáveis. Eu fico sabendo, e a gente combina o que pode ser contado.'},
+ {id:'naoq',e:'✋',c:'#fff1b8',b:'Posso dizer “agora não”',t:'Se eu não quiser falar ou fazer alguma atividade, posso dizer. Ninguém vai me forçar.'},
+ {id:'perg',e:'❓',c:'#d4f5e2',b:'Perguntar pode',t:'Eu posso perguntar qualquer coisa sobre a terapia e sobre o que a gente faz.'},
+ {id:'erro',e:'🌈',c:'#ffe0dc',b:'Sem certo ou errado',t:'Aqui ninguém julga. Pode errar, mudar de ideia e sentir o que sentir.'},
+ {id:'verd',e:'💬',c:'#d6f3f1',b:'Falar de verdade',t:'Eu tento contar como as coisas são de verdade, mesmo quando é difícil. A psicóloga também é sincera comigo.'},
+ {id:'resp',e:'🤝',c:'#ede3d0',b:'Respeito',t:'A gente se escuta, espera a vez de falar e cuida do nosso espaço.'},
+ {id:'lugar',e:'🎧',c:'#dfe9ff',b:'Cantinho da sessão',t:'Fico num lugar calmo e reservado, de preferência com fone, para ninguém ouvir a nossa conversa.'},
+ {id:'tela',e:'📵',c:'#f2e2ff',b:'Só a sessão na tela',t:'Durante a sessão, deixo os outros aplicativos e as notificações de lado.'},
+ {id:'falta',e:'📞',c:'#ffeccc',b:'Se não der para vir',t:'Se eu não puder vir, eu ou meus responsáveis avisamos antes.'},
+ {id:'chat',e:'😤',c:'#ffe0dc',b:'Se algo me incomodar',t:'Se alguma coisa na terapia me deixar chateada(o) ou desconfortável, eu posso contar. A gente conversa e ajusta.'},
+ {id:'brin',e:'🎲',c:'#d4f5e2',b:'Brincar faz parte',t:'Jogos, desenhos e brincadeiras também são jeitos de conversar sobre o que sentimos.'},
+ {id:'fim',e:'👋',c:'#fff1b8',b:'Fim com calma',t:'A psicóloga avisa quando a sessão estiver acabando, para a gente fechar com calma.'},
+];
+const CT_SK=Object.fromEntries(CT_STK.map(x=>[x.id,x]));
+const CT_EMO=['⭐','🌟','🦄','🚀','🐱','🐶','🌻','⚽','🎨','🎵','📚','🍕','🌈','💛','🦋','🐢'];
+const CT_STAMP=['⭐','🦄','🚀','🌻','🐱','⚽','💛','🦋'];
+const CT_DIAS=['segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const CT_PROM=['Escutar você com atenção e sem julgar','Guardar o que você conta, do jeito do nosso combinado do segredo','Explicar por que a gente faz cada atividade','Respeitar o seu tempo e o seu jeito','Ser sincera com você','Pensar junto com você em jeitos de lidar com o que for difícil'];
+const CT_STEPS=[['🧭','Como é a terapia?'],['🤝','Nossos combinados'],['🌱','O que eu quero'],['✍️','Assinar']];
+const sstr=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+function ctClean(c){
+  const d=ctNew();if(!c||typeof c!=='object')return d;
+  const A=v=>Array.isArray(v)?v:[];const O=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+  const okSig=u=>typeof u==='string'&&u.length<400000&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u)?u:null;
+  return {step:Math.max(0,Math.min(3,c.step|0)),q:Math.max(0,Math.min(CT_Q.length-1,c.q|0)),qa:O(c.qa),qr:O(c.qr),
+    picks:A(c.picks).filter(x=>typeof x==='string').slice(0,60),f:{dia:sstr(O(c.f).dia,20),hora:sstr(O(c.f).hora,12),min:sstr(O(c.f).min,4)},
+    own:A(c.own).filter(x=>x&&typeof x.t==='string').slice(0,30).map(x=>({id:sstr(x.id,12),t:x.t.slice(0,140),e:CT_EMO.includes(x.e)?x.e:'⭐'})),
+    g:[0,1,2,3].map(i=>sstr(A(c.g)[i],120)),prom:A(c.prom).filter(i=>Number.isInteger(i)&&CT_PROM[i]),
+    sig:[0,1].map(i=>okSig(A(c.sig)[i])),stamp:[0,1].map(i=>CT_STAMP.includes(A(c.stamp)[i])?A(c.stamp)[i]:''),date:sstr(c.date,12)||d.date};
+}
+const setVal=(el,v)=>{if(el&&document.activeElement!==el&&el.value!==v)el.value=v};
+let ctEmoSel='⭐',ctBuilt=false,ctDone=null;
+function stkFields(id){
+  const f=S.ct.f;
+  if(id==='dia')return `<span class="flds" data-noclick><select data-ctf="dia" aria-label="Dia"><option value="">dia…</option>${CT_DIAS.map(d=>`<option${f.dia===d?' selected':''}>${d}</option>`).join('')}</select><input data-ctf="hora" maxlength="12" placeholder="horário" aria-label="Horário"></span>`;
+  if(id==='dura')return `<span class="flds" data-noclick><input data-ctf="min" maxlength="4" inputmode="numeric" aria-label="Minutos" style="max-width:80px"><span style="align-self:center">minutos.</span></span>`;
+  return '';
+}
+const stkText=x=>x.id==='dia'?`${x.t} ${S.ct.f.dia||'___'}${S.ct.f.hora?' às '+S.ct.f.hora:''}.`:x.id==='dura'?`${x.t} ${S.ct.f.min||'___'} minutos.`:x.t;
+function buildCt(){
+  ctBuilt=true;
+  $('ctMap').innerHTML=CT_STEPS.map(([e,l],i)=>`<li><button type="button" data-ctgo="${i}"><span class="ic">${e}</span><span class="lb">${l}</span></button></li>`).join('');
+  $('ctStk').innerHTML=CT_STK.map(x=>`<div class="stk" role="button" tabindex="0" data-stk="${x.id}" style="--c:${x.c}"><span class="e">${x.e}</span><b>${x.b}</b><span class="t">${x.id==='dia'||x.id==='dura'?x.t+'…':x.t}</span>${stkFields(x.id)}</div>`).join('');
+  $('ctEmo').innerHTML=CT_EMO.map(e=>`<button type="button" data-cte="${e}" aria-pressed="${e===ctEmoSel}">${e}</button>`).join('');
+  [1,0].forEach(p=>{const box=document.querySelector(`.ct-sig[data-sp="${p}"]`);
+    box.innerHTML=`<div class="ct-pad"><canvas width="600" height="220"></canvas><img alt="" hidden><span class="ph"></span><span class="stamp"></span></div><div class="nm"></div><div class="tools">${CT_STAMP.map(e=>`<button type="button" data-stp="${e}" title="Carimbo">${e}</button>`).join('')}<button type="button" class="clr">Apagar</button></div>`;
+    padSetup(box,p)});
+}
+function padSetup(box,p){
+  const cv=box.querySelector('canvas'),x=cv.getContext('2d');let dn=false,drew=false,lp=null;
+  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  cv.addEventListener('pointerdown',e=>{if(!canAct(p))return;dn=true;lp=pt(e);cv.setPointerCapture(e.pointerId);x.lineWidth=5;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1d2b2e';x.beginPath();x.arc(lp[0],lp[1],2.5,0,7);x.fillStyle='#1d2b2e';x.fill();drew=true;box.querySelector('.ph').hidden=true;e.preventDefault()});
+  cv.addEventListener('pointermove',e=>{if(!dn)return;const q=pt(e);x.beginPath();x.moveTo(lp[0],lp[1]);x.lineTo(q[0],q[1]);x.stroke();lp=q;e.preventDefault()});
+  const up=()=>{if(!dn)return;dn=false;if(drew){S.ct.sig[p]=cv.toDataURL('image/png');sync()}};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  box.querySelector('.clr').onclick=()=>{if(!canAct(p))return;x.clearRect(0,0,cv.width,cv.height);S.ct.sig[p]=null;sync()};
+  box.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('[data-stp]');if(!b||!canAct(p))return;S.ct.stamp[p]=S.ct.stamp[p]===b.dataset.stp?'':b.dataset.stp;sync()});
+  box._cv=cv;box._x=x;
+}
+function renderCt(){
+  if(!ctBuilt)buildCt();
+  const C=S.ct;
+  document.querySelectorAll('#ctMap [data-ctgo]').forEach(b=>{const i=+b.dataset.ctgo;b.toggleAttribute('aria-current',false);if(i===C.step)b.setAttribute('aria-current','step');b.classList.toggle('done',i<C.step)});
+  document.querySelectorAll('#v-contrato .ct-step').forEach(d=>d.classList.toggle('on',+d.dataset.st===C.step));
+  $('ctPrev').hidden=C.step===0;$('ctNext').hidden=C.step===3;$('ctNext').textContent=['Vamos para os combinados →','Próximo: o que eu quero →','Ver o contrato e assinar →',''][C.step];
+  // passo 1: verdade ou mito
+  const qi=C.q,Q=CT_Q[qi],a=C.qa[qi]||[],rev=!!C.qr[qi];
+  const vb=p=>{const v=a[p],mine=canAct(p),nm=esc(S.players[p].name);
+    if(!mine&&!rev)return `<div><div class="who">${nm}</div><div class="hid">${v?'✔ já escolheu':'pensando…'}</div></div>`;
+    return `<div><div class="who">${nm}</div><div class="bt"><button type="button" class="v" data-ctv="${p}:v" aria-pressed="${v==='v'}"${mine&&!rev?'':' disabled'}>Verdade</button><button type="button" class="m" data-ctv="${p}:m" aria-pressed="${v==='m'}"${mine&&!rev?'':' disabled'}>Mito</button></div></div>`};
+  $('ctQ').innerHTML=`<span class="num">${qi+1} de ${CT_Q.length}</span><p class="st">“${Q[0]}”</p><div class="ct-vote">${vb(1)}${vb(0)}</div>${rev?`<div class="ct-ans ${Q[1]}"><b>${Q[1]==='v'?'✅ Verdade!':'❌ Mito!'}</b>${Q[2]}</div>`:''}<div class="ct-qbtns">${rev?'':`<button class="pri" type="button" data-ctq="rev">Revelar a resposta</button>`}${qi<CT_Q.length-1?`<button type="button" data-ctq="next"${rev?' class="pri"':''}>Próxima frase →</button>`:''}</div>`;
+  $('ctQdots').innerHTML=CT_Q.map((_,i)=>`<button type="button" data-ctqi="${i}" class="${C.qr[i]?'ok':''}" aria-current="${i===qi}" aria-label="Frase ${i+1}">${i+1}</button>`).join('');
+  // passo 2: figurinhas
+  document.querySelectorAll('#ctStk [data-stk]').forEach(el=>{const on=C.picks.includes(el.dataset.stk);el.classList.toggle('in',on);el.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('#ctStk [data-ctf]').forEach(el=>setVal(el,C.f[el.dataset.ctf]||''));
+  document.querySelectorAll('#ctEmo [data-cte]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cte===ctEmoSel));
+  $('ctCustom').innerHTML=C.own.map(o=>`<div class="stk in" style="--c:#fff3c4"><span class="e">${o.e}</span><span class="t" style="font-size:17px;font-weight:700">${esc(o.t)}</span><button type="button" class="del" data-ctdel="${esc(o.id)}">Tirar</button></div>`).join('');
+  // passo 3
+  document.querySelectorAll('#v-contrato [data-ctg]').forEach(el=>setVal(el,C.g[+el.dataset.ctg]||''));
+  $('ctProm').innerHTML=CT_PROM.map((t,i)=>`<button type="button" class="prom" data-ctp="${i}" aria-pressed="${C.prom.includes(i)}"><span class="bx">${C.prom.includes(i)?'✔':''}</span>${t}</button>`).join('');
+  // passo 4: o contrato
+  const pn=esc(S.players[1].name),tn=esc(S.players[0].name);
+  $('ctWho').innerHTML=`Combinado feito por <b>${pn}</b> e <b>${tn}</b> em ${esc(C.date)}.`;
+  const items=CT_STK.filter(x=>C.picks.includes(x.id)).map(x=>[x.e,`<b>${x.b}:</b> ${esc(stkText(x))}`]).concat(C.own.map(o=>[o.e,esc(o.t)]));
+  const goals=C.g.slice(0,3).filter(Boolean);
+  const li=a=>`<ul class="ct-list">${a.map(([e,t])=>`<li><span class="e">${e}</span><span>${t}</span></li>`).join('')}</ul>`;
+  $('ctPaperBody').innerHTML=
+    `<div class="ct-sec"><h3>🤝 Como funciona a nossa terapia</h3>${items.length?li(items):'<p class="note">Escolham os combinados na etapa 2.</p>'}</div>`+
+    `<div class="ct-sec"><h3>🌱 O que eu quero que a terapia me ajude</h3>${goals.length?li(goals.map(g=>['⭐',esc(g)])):'<p class="note">Escrevam na etapa 3.</p>'}${C.g[3]?li([['💛','<b>O que me ajuda a ficar à vontade:</b> '+esc(C.g[3])]]):''}</div>`+
+    `<div class="ct-sec"><h3>🤲 ${tn} se compromete a</h3>${li(CT_PROM.filter((_,i)=>C.prom.includes(i)).map(t=>['💚',t]))}</div>`;
+  [0,1].forEach(p=>{const box=document.querySelector(`.ct-sig[data-sp="${p}"]`),mine=canAct(p),sg=C.sig[p];
+    box.querySelector('.nm').textContent=S.players[p].name;
+    box.querySelector('.tools').hidden=!mine;
+    const img=box.querySelector('img'),cv=box._cv;
+    if(mine){cv.hidden=false;img.hidden=true;if(!sg)box._x.clearRect(0,0,cv.width,cv.height);else if(!cv._has||cv._has!==sg){/* redesenha se veio de fora (ex.: recarregou) */const im=new Image();im.onload=()=>{box._x.clearRect(0,0,cv.width,cv.height);box._x.drawImage(im,0,0)};im.src=sg}cv._has=sg}
+    else{cv.hidden=true;img.hidden=!sg;if(sg&&img.src!==sg)img.src=sg}
+    img.alt=sg?'Assinatura de '+S.players[p].name:'';
+    box.querySelector('.ph').hidden=!!sg;box.querySelector('.ph').textContent=mine?'✍️ Assine aqui com o dedo ou o mouse':'Esperando '+S.players[p].name+' assinar…';
+    box.querySelector('.stamp').textContent=C.stamp[p]||'';
+    box.querySelectorAll('[data-stp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stp===C.stamp[p]));
+  });
+  const done=!!(C.sig[0]&&C.sig[1]);$('ctSeal').hidden=!done;
+  if(ctDone===null)ctDone=done;else if(done&&!ctDone){ctDone=true;confetti()}else if(!done)ctDone=false;
+}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const box=$('ctConf'),cs=['#ff6b5a','#ffc23d','#36b37e','#3fa9f5','#9b7bff','#e2457a'];
+  box.innerHTML=Array.from({length:90},()=>`<i style="left:${Math.random()*100}%;background:${cs[Math.floor(Math.random()*6)]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s"></i>`).join('');setTimeout(()=>box.innerHTML='',5500)}
+const ctV=$('v-contrato');
+ctV.addEventListener('click',e=>{
+  const C=S.ct,t=e.target;let b;
+  if(b=t.closest('[data-ctgo]')){C.step=+b.dataset.ctgo;sync();return}
+  if(b=t.closest('[data-ctv]')){const [p,v]=b.dataset.ctv.split(':');if(!canAct(+p)||C.qr[C.q])return;const a=(C.qa[C.q]||[]).slice();a[+p]=a[+p]===v?undefined:v;C.qa[C.q]=a;sync();return}
+  if(b=t.closest('[data-ctq]')){if(b.dataset.ctq==='rev')C.qr[C.q]=1;else C.q=Math.min(CT_Q.length-1,C.q+1);sync();return}
+  if(b=t.closest('[data-ctqi]')){C.q=+b.dataset.ctqi;sync();return}
+  if(t.closest('[data-noclick]'))return;
+  if(b=t.closest('[data-stk]')){const id=b.dataset.stk;C.picks=C.picks.includes(id)?C.picks.filter(x=>x!==id):C.picks.concat(id);sync();return}
+  if(b=t.closest('[data-cte]')){ctEmoSel=b.dataset.cte;renderCt();return}
+  if(b=t.closest('[data-ctdel]')){C.own=C.own.filter(o=>o.id!==b.dataset.ctdel);sync();return}
+  if(b=t.closest('[data-ctp]')){const i=+b.dataset.ctp;C.prom=C.prom.includes(i)?C.prom.filter(x=>x!==i):C.prom.concat(i).sort();sync();return}
+});
+ctV.addEventListener('keydown',e=>{const b=e.target.closest('[data-stk]');if(b&&e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();b.click()}});
+ctV.addEventListener('input',e=>{const el=e.target;
+  if(el.dataset.ctf){S.ct.f[el.dataset.ctf]=el.value.slice(0,20);sync()}
+  else if(el.dataset.ctg){S.ct.g[+el.dataset.ctg]=el.value.slice(0,120);sync()}});
+ctV.addEventListener('change',e=>{if(e.target.dataset.ctf==='dia'){S.ct.f.dia=e.target.value;sync()}});
+const ctAdd=()=>{const t=$('ctNewTxt').value.trim();if(!t)return;S.ct.own.push({id:rid(),t:t.slice(0,140),e:ctEmoSel});$('ctNewTxt').value='';sync()};
+$('ctNewAdd').onclick=ctAdd;$('ctNewTxt').addEventListener('keydown',e=>{if(e.key==='Enter')ctAdd()});
+$('ctPrev').onclick=()=>{S.ct.step=Math.max(0,S.ct.step-1);sync();$('v-contrato').scrollIntoView({behavior:'smooth'})};
+$('ctNext').onclick=()=>{S.ct.step=Math.min(3,S.ct.step+1);sync();$('v-contrato').scrollIntoView({behavior:'smooth'})};
+$('ctPrint').onclick=()=>window.print();
 
 // ---------- ações ----------
 function sync(){effects();render();send()}
@@ -994,7 +1285,7 @@ $('vLinkSave').onclick=()=>{if(!S.video)return;const u=$('vLink').value.trim();
   $('vLinkSave').textContent='Salvo!';setTimeout(()=>$('vLinkSave').textContent='Salvar link',1500)};
 renderVList();
 
-function render(){selTabs();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();renderSelf();renderEmo();renderPhotos();renderVideo();netUI()}
+function render(){selTabs();renderCt();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();renderSelf();renderEmo();renderPhotos();renderVideo();netUI()}
 
 // ---------- respiração ----------
 let bT=null;
@@ -1205,7 +1496,7 @@ function bind(cn){
     if(!m||typeof m!=='object')return;if(cn===conn)lastRx=Date.now();if(m.t==='ping')return;
     if(m.t==='hello'&&role==='host'){S.players[1].name=String(m.name||'Paciente').slice(0,20);sync()}
     else if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){
-      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';if(!S.jo||!Array.isArray(S.jo.sel))S.jo=joNew();if(S.emo&&typeof S.emo!=='object')S.emo=null;if(S.video&&!VK[S.video.id])S.video=null;S.custom=Array.isArray(S.custom)?S.custom:[];
+      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';if(!S.jo||!Array.isArray(S.jo.sel))S.jo=joNew();if(S.emo&&typeof S.emo!=='object')S.emo=null;if(S.video&&!VK[S.video.id])S.video=null;S.custom=Array.isArray(S.custom)?S.custom:[];S.ct=ctClean(S.ct);
       effects();render();
     }
   });
