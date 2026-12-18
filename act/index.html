@@ -302,7 +302,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     <div class="code" id="rCode">-----</div>
     <input id="rLink" readonly style="margin-top:12px">
     <div class="row" style="margin-top:10px"><button class="pri" id="rCopy" type="button">Copiar link</button><button id="rClose" type="button">Fechar</button></div>
-    <p class="note">No tablet ou celular: depois de enviar o link, volte para esta página e deixe-a aberta até a outra pessoa entrar.</p>
+    <p class="note">Prefira enviar o <b>link</b>: ele conecta mesmo em redes que bloqueiam a ligação direta (só com o código, às vezes não dá). No tablet ou celular: depois de enviar, volte para esta página e deixe-a aberta até a outra pessoa entrar.</p>
   </div>
 </div>
 
@@ -617,12 +617,101 @@ let lastCode='',fresh=false;
 let hostTries=0,gTries=0,retryPending=false,openT=null,gMsg='',hMsg='',lastFail='',wl=null;
 const watchIce=(cn,on)=>{try{const pc=cn.peerConnection;if(pc)pc.addEventListener('iceconnectionstatechange',()=>on(pc.iceConnectionState))}catch{}};
 const wake=async()=>{try{if('wakeLock' in navigator&&!document.hidden&&role!=='solo'&&!wl)wl=await navigator.wakeLock.request('screen'),wl.addEventListener('release',()=>wl=null)}catch{}};
+// ---- caminho alternativo: quando a rede bloqueia a ligação direta, as mensagens passam cifradas por um servidor público ----
+const RELAYS=window.__RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+let roomSecret='',lastSecret='',relayHost=null,relayG=null,stuckT=null,mqttP=null;
+const mkSecret=()=>{const a='abcdefghijkmnpqrstuvwxyz23456789';return Array.from(crypto.getRandomValues(new Uint8Array(14)),x=>a[x%32]).join('')};
+const loadMqtt=()=>mqttP||(mqttP=new Promise((ok,no)=>{if(window.mqtt)return ok(window.mqtt);const s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.18.0/dist/mqtt.min.js';s.onload=()=>window.mqtt?ok(window.mqtt):(mqttP=null,no());s.onerror=()=>{mqttP=null;no()};document.head.appendChild(s)}));
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+async function relayKeys(code,sec){
+  const h=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(t)));
+  const k=await crypto.subtle.importKey('raw',await h('k|'+PFX+code+'|'+sec),'AES-GCM',false,['encrypt','decrypt']);
+  return {k,topic:'sala-cifrada/'+Array.from((await h('t|'+PFX+code+'|'+sec)).slice(0,16),x=>x.toString(16).padStart(2,'0')).join('')};
+}
+const seal=async(k,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,te.encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return b64(u)};
+const unseal=async(k,s)=>{const u=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12))))};
+// fila: cifra e envia na ordem, decifra e entrega na ordem
+const outQ=(k,cl,topic,sid)=>{let q=Promise.resolve();return x=>{q=q.then(()=>seal(k,Object.assign({sid},x))).then(s=>cl.publish(topic,s,{qos:1})).catch(()=>{})}};
+const inQ=(k,fn)=>{let q=Promise.resolve();return (_,buf)=>{q=q.then(()=>unseal(k,buf.toString())).then(fn,()=>{})}};
+function fakeConn(sendFn,closeFn){
+  const h={},c={open:false,dead:false,
+    on:(e,f)=>((h[e]=h[e]||[]).push(f),c),
+    emit:(e,a)=>(h[e]||[]).forEach(f=>{try{f(a)}catch(err){console.error(err)}}),
+    send:m=>{if(c.open)sendFn(m)},
+    end:()=>{if(c.dead)return;c.dead=true;const w=c.open;c.open=false;if(w)c.emit('close')},
+    close:()=>{if(c.dead)return;try{closeFn()}catch{}c.end()}};
+  return c;
+}
+async function hostRelay(code,sec){
+  if(relayHost&&relayHost.code===code)return;
+  if(relayHost){relayHost.stop=true;relayHost.clients.forEach(x=>{try{x.end(true)}catch{}});clearInterval(relayHost.hb)}
+  const R={code,clients:[],stop:false,sid:null,fc:null,out:null,last:0,hb:null};relayHost=R;
+  try{
+    const M=await loadMqtt(),{k,topic}=await relayKeys(code,sec);if(R.stop)return;
+    R.hb=setInterval(()=>{if(R.fc&&R.fc.open){R.out({t:'ping'});if(Date.now()-R.last>45000)R.fc.close()}},5000);
+    RELAYS.forEach(url=>{
+      const cl=M.connect(url,{reconnectPeriod:4000,connectTimeout:10000,keepalive:30});R.clients.push(cl);
+      cl.on('connect',()=>cl.subscribe(topic+'/h',{qos:1}));
+      cl.on('error',()=>{});
+      cl.on('message',inQ(k,o=>{
+        if(R.stop||relayHost!==R||!o||typeof o.sid!=='string')return;
+        if(o.t==='req'){
+          const out=outQ(k,cl,topic+'/g',o.sid);
+          if(R.fc&&R.sid===o.sid&&R.fc.open){R.last=Date.now();out({t:'ack'});return}
+          const fc=fakeConn(m=>out({t:'d',m}),()=>out({t:'bye'}));
+          Object.assign(R,{fc,sid:o.sid,out,last:Date.now()});
+          const old=conn;bind(fc);if(old&&old!==fc)try{old.close()}catch{}
+          out({t:'ack'});fc.open=true;fc.emit('open');
+        }else if(o.sid===R.sid&&R.fc){
+          R.last=Date.now();
+          if(o.t==='d')R.fc.emit('data',o.m);else if(o.t==='bye')R.fc.end();
+        }
+      }));
+    });
+  }catch{}
+}
+function stopGuestRelay(){if(!relayG)return;const g=relayG;relayG=null;g.stop=true;clearInterval(g.hb);clearInterval(g.reqT);clearTimeout(g.giveUp);try{g.fc&&g.fc.close()}catch{}try{g.cl&&g.cl.end(true)}catch{}}
+async function guestRelay(c){
+  clearTimeout(stuckT);clearTimeout(openT);
+  if(relayG||connected||role!=='guest'||!lastSecret)return false;
+  const g={stop:false};relayG=g;
+  try{peer?.destroy()}catch{}peer=null;
+  gMsg='A rede bloqueou a ligação direta. Tentando um caminho alternativo…';netUI();
+  let M,keys;try{M=await loadMqtt();keys=await relayKeys(c,lastSecret)}catch{}
+  const sid=mkSecret();
+  for(const url of (M&&keys?RELAYS:[])){
+    if(g.stop)return true;
+    const ok=await new Promise(res=>{
+      const {k,topic}=keys,cl=M.connect(url,{reconnectPeriod:4000,connectTimeout:10000,keepalive:30});g.cl=cl;
+      const out=outQ(k,cl,topic+'/h',sid);let last=Date.now(),acked=false;
+      const fc=fakeConn(m=>out({t:'d',m}),()=>{out({t:'bye'});setTimeout(()=>{try{cl.end(true)}catch{}},800)});g.fc=fc;
+      cl.on('error',()=>{});
+      cl.on('connect',()=>cl.subscribe(topic+'/g',{qos:1},()=>{if(!acked)out({t:'req'})}));
+      g.reqT=setInterval(()=>{if(!acked&&cl.connected)out({t:'req'})},3000);
+      g.giveUp=setTimeout(()=>{if(!acked){clearInterval(g.reqT);try{cl.end(true)}catch{}res(false)}},15000);
+      cl.on('message',inQ(k,o=>{
+        if(g.stop||relayG!==g||!o||o.sid!==sid)return;last=Date.now();
+        if(o.t==='ack'&&!acked){
+          acked=true;clearInterval(g.reqT);clearTimeout(g.giveUp);
+          fc.on('close',()=>{if(relayG===g){clearInterval(g.hb);relayG=null;try{cl.end(true)}catch{}}});
+          bind(fc);fc.open=true;fc.emit('open');res(true);
+          g.hb=setInterval(()=>{out({t:'ping'});if(Date.now()-last>45000)fc.close()},5000);
+        }else if(o.t==='d')fc.emit('data',o.m);
+        else if(o.t==='bye')fc.end();
+      }));
+    });
+    if(ok||g.stop)return true;
+  }
+  if(relayG===g){relayG=null;if(!connected&&role==='guest'){gTries=0;gMsg='';netErr({type:'ice'})}}
+  return true;
+}
 function startHost(code){
   role='host';me=0;S.players[0].name=myName||S.players[0].name;if(!code)roomCode='';netUI();
-  const c=code||mkCode();let opened=false;
+  const c=code||mkCode();let opened=false;if(!code)roomSecret=mkSecret();
   try{peer?.destroy()}catch{}
   const pr=peer=new Peer(PFX+c,opts());
-  pr.on('open',()=>{opened=true;hostTries=0;const isNew=!roomCode;roomCode=c;netUI();if(isNew)showRoom()});
+  pr.on('open',()=>{opened=true;hostTries=0;const isNew=!roomCode;roomCode=c;netUI();if(isNew)showRoom();hostRelay(c,roomSecret)});
   pr.on('connection',cn=>{hMsg='Alguém está entrando…';netUI();watchIce(cn,st=>{if(st==='failed'&&!connected){hMsg='Alguém tentou entrar, mas a rede bloqueou a ligação';netUI()}});const old=conn;bind(cn);if(old&&old!==cn)try{old.close()}catch{}});
   pr.on('disconnected',()=>setTimeout(()=>{if(pr===peer&&pr.disconnected&&!pr.destroyed&&!document.hidden)try{pr.reconnect()}catch{}},1500));
   pr.on('error',e=>{
@@ -637,14 +726,14 @@ function startHost(code){
   });
 }
 function startGuest(c){
-  role='guest';me=1;retryPending=false;gMsg=`Etapa 1 de 3: falando com o servidor… (${gTries+1}ª tentativa)`;netUI();
+  stopGuestRelay();clearTimeout(stuckT);role='guest';me=1;retryPending=false;gMsg=`Etapa 1 de 3: falando com o servidor… (${gTries+1}ª tentativa)`;netUI();
   try{peer?.destroy()}catch{}
   const pr=peer=new Peer(opts());
-  pr.on('open',()=>{gMsg=`Etapa 2 de 3: procurando a sala ${c}…`;netUI();const cn=pr.connect(PFX+c,{reliable:true});watchIce(cn,st=>{if(st==='checking'){gMsg='Etapa 3 de 3: sala encontrada, ligando os aparelhos…';netUI()}else if(st==='failed'){lastFail='ice';gMsg='A sala existe, mas a rede bloqueou a ligação entre os aparelhos';netUI()}});bind(cn);clearTimeout(openT);openT=setTimeout(()=>{if(!connected)retryGuest(c)},15000)});
+  pr.on('open',()=>{gMsg=`Etapa 2 de 3: procurando a sala ${c}…`;netUI();const cn=pr.connect(PFX+c,{reliable:true});watchIce(cn,st=>{if(st==='checking'){gMsg='Etapa 3 de 3: sala encontrada, ligando os aparelhos…';netUI();clearTimeout(stuckT);stuckT=setTimeout(()=>{if(!connected&&pr===peer)guestRelay(c)},7000)}else if(st==='failed'||st==='disconnected'&&!connected){lastFail='ice';if(lastSecret)guestRelay(c);else{gMsg='A sala existe, mas a rede bloqueou a ligação entre os aparelhos';netUI()}}});bind(cn);clearTimeout(openT);openT=setTimeout(()=>{if(!connected&&pr===peer){if(lastSecret)guestRelay(c);else retryGuest(c)}},15000)});
   pr.on('error',e=>{if(pr!==peer)return;lastFail=e.type==='peer-unavailable'?(lastFail==='ice'?'ice':'sala'):['network','server-error','socket-error','socket-closed'].includes(e.type)?'servidor':lastFail;if(e.type==='peer-unavailable'||['network','server-error','socket-error','socket-closed','webrtc'].includes(e.type))retryGuest(c);else netErr(e)});
 }
 function retryGuest(c){
-  clearTimeout(openT);if(connected||retryPending||role!=='guest')return;
+  clearTimeout(openT);if(connected||retryPending||relayG||role!=='guest')return;
   if(++gTries>20){gTries=0;gMsg='';netErr({type:lastFail==='ice'?'ice':lastFail==='servidor'?'network':'peer-unavailable'});return}
   retryPending=true;netUI();
   setTimeout(()=>{retryPending=false;if(!connected&&role==='guest')startGuest(c)},3000);
@@ -652,7 +741,7 @@ function retryGuest(c){
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)return;wake();
   if(role==='host'&&peer&&roomCode){if(peer.destroyed)startHost(roomCode);else if(peer.disconnected)try{peer.reconnect()}catch{}}
-  if(role==='guest'&&!connected&&lastCode&&!retryPending)startGuest(lastCode);
+  if(role==='guest'&&!connected&&lastCode&&!retryPending&&!relayG)startGuest(lastCode);
 });
 function bind(cn){
   conn=cn;let wasOpen=false;
@@ -675,7 +764,7 @@ function netErr(e){
 function showRoom(){
   $('room').hidden=false;$('rCode').textContent=roomCode;
   const local=location.protocol==='file:';
-  $('rLink').value=local?'(abra a página por um endereço da internet para ter link)':location.href.split('#')[0]+'#'+roomCode;
+  $('rLink').value=local?'(abra a página por um endereço da internet para ter link)':location.href.split('#')[0]+'#'+roomCode+'-'+roomSecret;
   $('rCopy').disabled=local;
 }
 $('rCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('rLink').value);$('rCopy').textContent='Copiado!'}catch{$('rLink').select();$('rCopy').textContent='Selecionado: Ctrl+C'}setTimeout(()=>$('rCopy').textContent='Copiar link',2000)};
@@ -689,12 +778,12 @@ const getName=()=>{myName=$('nm').value.trim().slice(0,24);if(!myName){$('nm').f
 const noPeer=()=>{if(window.Peer)return false;$('wMsg').textContent='Não consegui carregar a parte de conexão (sem internet?). Dá para usar só nesta tela, compartilhando a tela no Meet.';return true};
 $('nm').value=myName;
 $('wCreate').onclick=()=>{if(!getName()||noPeer())return;$('welcome').hidden=true;startHost();wake();render()};
-const joinWith=c=>{c=(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5){$('wMsg').textContent='O código tem 5 letras/números.';return}if(!getName()||noPeer())return;lastCode=c;$('welcome').hidden=true;startGuest(c);wake()};
+const joinWith=(c,sec)=>{lastSecret=/^[a-z0-9]{14}$/.test(sec||'')?sec:'';c=(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5){$('wMsg').textContent='O código tem 5 letras/números.';return}if(!getName()||noPeer())return;lastCode=c;$('welcome').hidden=true;startGuest(c);wake()};
 $('wJoin').onclick=()=>joinWith($('wCode').value);
 $('wCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinWith($('wCode').value)});
 $('wSolo').onclick=()=>{if(getName()){S.players[0].name=myName;$('welcome').hidden=true;role='solo';render()}};
-const hc=location.hash.slice(1).toUpperCase();
-if(/^[A-Z0-9]{5}$/.test(hc)){$('wHost').hidden=true;$('wGuest').hidden=false;$('wJoin2').textContent='Entrar na sala '+hc;$('wJoin2').onclick=()=>joinWith(hc);$('nm').value=''}
+const hm=location.hash.slice(1).match(/^([A-Za-z0-9]{5})(?:-([a-z0-9]{14}))?$/),hc=hm?hm[1].toUpperCase():'',hs=hm&&hm[2]||'';
+if(/^[A-Z0-9]{5}$/.test(hc)){$('wHost').hidden=true;$('wGuest').hidden=false;$('wJoin2').textContent='Entrar na sala '+hc;$('wJoin2').onclick=()=>joinWith(hc,hs);$('nm').value=''}
 
 effects();render();
 }
