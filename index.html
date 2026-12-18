@@ -182,6 +182,40 @@ main{background:var(--surf);padding:clamp(14px,2.5vw,28px) max(4vw,16px) 40px;mi
 .bucket .fs{display:flex;flex-wrap:wrap;gap:2px;font-size:20px}
 .bucket .ct{margin-left:auto;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:22px}
 
+/* ---- Minha alta ---- */
+#v-alta{gap:16px;align-content:start}#v-alta [hidden]{display:none!important}
+#alMap{grid-template-columns:repeat(5,1fr)}#alMap::before{left:10%;right:10%}
+.al-step{display:none}.al-step.on{display:block;animation:pop .35s}
+#v-alta .card h3{font-size:22px}
+.al-wxp{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.al-wxp button{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 8px;min-width:64px;background:var(--surf)}
+.al-wxp button span{font-size:32px;line-height:1.1}.al-wxp button small{font-size:11px}
+.al-wxp button[aria-pressed=true]{background:#ffc23d;color:#2a1d00;box-shadow:0 0 0 3px #1d2b2e}
+.al-l{display:flex;flex-direction:column;gap:4px;font-weight:800}
+.al-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.al-tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;color:#1d2b2e;border:3px dashed #c9b98f;border-radius:20px;padding:12px;font-weight:600}
+.al-tool .e{font-size:34px;line-height:1}.al-tool b{font-family:"Baloo 2",Nunito,sans-serif;font-size:18px;line-height:1.1}.al-tool .t{font-size:14px;line-height:1.3}
+.al-tool[aria-pressed=true]{border:3px solid #1d2b2e;background:#fff3c4;box-shadow:4px 4px 0 #1d2b2e}
+.al-tool[aria-pressed=true]::after{content:"🧰 na caixa";position:absolute;top:-11px;right:8px;background:#36b37e;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px}
+.al-owns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.al-own{background:#fff3c4;color:#1d2b2e;border-radius:999px;padding:4px 10px;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.al-own button{min-height:24px;width:24px;padding:0;border-radius:50%;font-size:12px}
+.al-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.al-chip{display:inline-flex;gap:8px;align-items:center;background:#fff;color:#1d2b2e;border:2px solid #d9cba6;border-radius:16px;padding:8px 12px;font-weight:700;text-align:left;cursor:pointer}
+.al-chip .e{font-size:22px}
+.al-chip[aria-pressed=true]{background:#d4f5e2;border-color:#1d2b2e;box-shadow:3px 3px 0 #1d2b2e}
+.al-combs .al-chip{width:100%}.al-combf input{width:auto;flex:0 1 140px;padding:4px 8px;background:#fff;color:#1d2b2e}
+.al-paper .ct-ribbon{background:#36b37e;box-shadow:0 6px 0 #23845a}
+.al-cover{text-align:center}.al-medal{font-size:64px;line-height:1}
+.al-cert{font-size:19px;max-width:560px;margin:14px auto 4px}
+.al-wx{display:flex;justify-content:center;align-items:center;gap:18px;margin:8px 0}.al-wx>div{display:flex;flex-direction:column;align-items:center}.al-wxbig{font-size:46px;line-height:1.1}.al-arrow{font-size:30px}
+.al-p{margin:8px 0;font-size:17px}
+.al-msg{background:#fff;border:2px solid #f0e2bb;border-radius:14px;padding:10px 14px;margin-top:8px;font-size:17px}.al-msg.k{border-color:#bfe3f5}
+.al-dsigs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}.al-dsl{height:90px;display:flex;align-items:flex-end;justify-content:center}.al-dsl img{max-height:90px;max-width:100%}.al-dsig .nm{border-top:2px solid #1d2b2e;text-align:center;font-weight:800;padding-top:4px}
+.al-pdfwrap{position:fixed;left:-10000px;top:0;width:780px}
+.al-pdfwrap .al-paper{box-shadow:none;border:0;outline:0;background:#fffdf5;padding:10px 24px}
+.al-pdfwrap .al-blk{padding:6px 0}
+@media print{#alPaper,#alPaper *{visibility:visible!important}#alPaper{position:absolute;left:0;top:0;width:100%;box-shadow:none}.al-sig .clr,.al-sig .ph{display:none!important}}
 /* ---- Nosso combinado ---- */
 #v-contrato{gap:16px;align-content:start}
 #v-contrato [hidden]{display:none!important}
@@ -353,6 +387,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button role="tab" data-v="video" aria-selected="false">Vídeos</button>
   <button role="tab" data-v="corpo" aria-selected="false">Mapa do corpo</button>
   <button role="tab" data-v="humor" aria-selected="false">Como estou</button>
+  <button role="tab" data-v="alta" aria-selected="false">Minha alta</button>
   <button role="tab" data-v="cartas" aria-selected="false">Cartas</button>
 </nav>
 <section id="lockBox" class="lockbox" aria-live="polite"><div class="lockin">
@@ -469,6 +504,52 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
       <div class="cv-card" id="cvCard" hidden></div>
     </div>
     <div class="cv-buckets" id="cvBuckets"></div>
+  </section>
+
+  <section id="v-alta" class="view">
+    <div><h2 class="sec">Minha alta</h2>
+    <p class="lead" style="margin:0">Chegou a hora de olhar para tudo o que a gente construiu! Vamos lembrar da jornada, montar a caixa de ferramentas, combinar o que fazer daqui para frente e, no final, assinar o certificado.</p></div>
+    <ol class="ct-map al-map" id="alMap"></ol>
+    <div class="al-step" data-st="0">
+      <div class="ct-two">
+        <div class="card"><h3>🌦️ Como eu estava quando cheguei na terapia?</h3><div class="al-wxp" id="alWb"></div>
+          <label class="al-l">Quando cheguei, eu…<input data-alf="antes" maxlength="160" placeholder="ficava muito preocupado(a) com…"></label></div>
+        <div class="card"><h3>☀️ E como eu estou agora?</h3><div class="al-wxp" id="alWa"></div>
+          <label class="al-l">Hoje eu…<input data-alf="agora" maxlength="160" placeholder="consigo…"></label></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h3>🏆 Uma coisa de que eu me orgulho</h3><input data-alf="orgulho" maxlength="160" placeholder="Eu me orgulho de…" style="margin-top:8px"></div>
+    </div>
+    <div class="al-step" data-st="1">
+      <p class="ct-tip">Toque nas ferramentas que você aprendeu e quer levar com você. <b id="alToolN"></b></p>
+      <div class="al-tools" id="alTools"></div>
+      <div class="ct-new card" style="margin-top:14px"><h3>Criar uma ferramenta minha</h3><div class="ct-emo" id="alEmo"></div>
+        <div class="row" style="margin-top:8px"><input id="alNewTxt" maxlength="100" placeholder="Ex.: Abraçar o meu cachorro" style="flex:1;min-width:200px"><button class="pri" id="alNewAdd" type="button">Colocar na caixa</button></div>
+        <div id="alOwn" class="al-owns"></div></div>
+    </div>
+    <div class="al-step" data-st="2">
+      <div class="card"><h3>🚦 Sinais de que eu preciso me cuidar</h3><p class="note">Marque os sinais que costumam aparecer quando a ansiedade ou um sentimento difícil chega.</p><div class="al-chips" id="alWarn"></div></div>
+      <div class="ct-two" style="margin-top:14px">
+        <div class="card"><h3>🧰 O que eu faço</h3><div class="al-owns" id="alMyTools"></div><textarea data-alf="faz" rows="2" maxlength="160" placeholder="Primeiro eu… depois eu…" style="margin-top:8px"></textarea></div>
+        <div class="card"><h3>🙋 Com quem eu posso falar</h3><input data-alf="p0" maxlength="60" placeholder="Pessoa 1"><input data-alf="p1" maxlength="60" placeholder="Pessoa 2" style="margin-top:6px"><input data-alf="p2" maxlength="60" placeholder="Pessoa 3" style="margin-top:6px"></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h3>📞 Quando pedir ajuda de novo</h3><textarea data-alf="help" rows="2" maxlength="400" style="margin-top:8px"></textarea></div>
+    </div>
+    <div class="al-step" data-st="3">
+      <p class="ct-tip">Toque para colocar ou tirar os combinados para depois da alta.</p>
+      <div class="al-chips al-combs" id="alComb"></div>
+      <div class="ct-two" style="margin-top:14px">
+        <div class="card"><h3>💌 Recado da psicóloga</h3><textarea data-alf="msgT" rows="4" maxlength="400" placeholder="Um recado especial…"></textarea></div>
+        <div class="card"><h3>💌 O que eu quero dizer</h3><textarea data-alf="msgK" rows="4" maxlength="400" placeholder="Para a psicóloga, ou para mim no futuro…"></textarea></div>
+      </div>
+    </div>
+    <div class="al-step" data-st="4">
+      <div class="ct-paper al-paper" id="alPaper"><div id="alDoc"></div>
+        <div class="ct-sigs"><div class="al-sig ct-sig" data-asp="1"></div><div class="al-sig ct-sig" data-asp="0"></div></div>
+        <p class="ct-seal" id="alSeal" hidden>🎉 Parabéns pela sua jornada! 🎉</p></div>
+      <div class="row noprint" style="justify-content:center;margin-top:14px"><button class="pri" id="alPdf" type="button">📄 Baixar PDF</button><button id="alPrint" type="button">🖨️ Imprimir</button></div>
+      <p class="note noprint" style="text-align:center">O PDF é gerado neste aparelho. Nada fica salvo no site: baixe o PDF antes de fechar a página.</p>
+    </div>
+    <div class="row ct-nav noprint"><button id="alPrev" type="button">← Voltar</button><button class="pri" id="alNext" type="button">Próximo →</button></div>
   </section>
 
   <section id="v-contrato" class="view">
@@ -935,7 +1016,7 @@ const SENS=['Coração acelerado','Frio na barriga','Dor de barriga','Falta de a
 
 // ---------- estado compartilhado ----------
 function ctNew(){return {step:0,q:0,qa:{},qr:{},picks:['dia','dura','sig','pais','naoq','erro','lugar'],f:{dia:'',hora:'',min:'50'},own:[],g:['','','',''],prom:[0,1,2,3,4,5],sig:[null,null],stamp:['',''],date:new Date().toLocaleDateString('pt-BR')}}
-let S={trail:'eu',spin:null,emo:null,video:null,jo:joNew(),players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null,ct:ctNew(),cv:null,ax:null};
+let S={trail:'eu',spin:null,emo:null,video:null,jo:joNew(),players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null,ct:ctNew(),cv:null,ax:null,al:null};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('ts-name','');
 const canAct=p=>!connected||p===me;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
@@ -1195,6 +1276,151 @@ function cvFishClick(el){
 }
 function cvFx(){const cu=S.cv&&S.cv.cur;if(first||cvSeen===null){cvSeen=cu?cu.id:'';return}if(cu&&cu.id!==cvSeen){cvSeen=cu.id;cvCatchAnim(cu)}else if(!cu)cvSeen=''}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='conversa'&&!cvRAF)cvRAF=requestAnimationFrame(cvLoop)});
+
+// ---------- Minha alta (alta terapêutica) ----------
+const AL_TOOLS=[
+ ['resp','🌬️','Respiração da calma','Puxar o ar contando até 4 e soltar bem devagar.'],
+ ['nome','🏷️','Dar nome ao que sinto','Descobrir e dizer qual emoção está aparecendo.'],
+ ['corpo','🫀','Escutar o corpo','Perceber onde a emoção aparece no meu corpo.'],
+ ['amiga','💛','Voz Amiga','Responder à Voz Exigente com gentileza.'],
+ ['detet','🔍','Detetive dos pensamentos','Desconfiar das armadilhas do pensamento.'],
+ ['bom','⭐','Bom o suficiente','Fazer o meu melhor, sem precisar ser perfeito(a).'],
+ ['ajuda','🙋','Pedir ajuda','Contar para alguém de confiança quando algo pesa.'],
+ ['falar','💬','Falar o que sinto','Usar palavras para mostrar o que acontece dentro de mim.'],
+ ['pausa','⏸️','Fazer uma pausa','Parar, contar até 10 e só depois decidir o que fazer.'],
+ ['lugar','🏝️','Meu lugar calmo','Imaginar um lugar tranquilo e seguro.'],
+ ['mexer','⚽','Mexer o corpo','Correr, dançar ou brincar para soltar a tensão.'],
+ ['desen','🎨','Desenhar ou escrever','Colocar no papel o que estou sentindo.'],
+ ['nao','✋','Dizer “agora não”','Respeitar os meus limites.'],
+ ['tam','📏','Medir o tamanho do problema','Lembrar que, com o tempo, ele fica menor.'],
+ ['exper','🧪','Experimentar mesmo com medo','Testar se o medo estava certo.'],
+ ['onda','🌊','Surfar a onda','A ansiedade sobe, mas depois desce.'],
+];
+const AL_WARN=[['barriga','🤢','Dor de barriga ou enjoo'],['cora','💓','Coração acelerado'],['sono','😴','Dificuldade para dormir'],['escola','🏫','Não querer ir à escola'],['choro','😢','Chorar mais que o normal'],['irrit','😠','Ficar irritado(a) com tudo'],['preoc','🌀','Preocupação que não sai da cabeça'],['evitar','🙈','Evitar coisas de que eu gostava'],['exig','📋','A Voz Exigente falando muito alto'],['sozin','🚪','Querer ficar sozinho(a) o tempo todo']];
+const AL_COMB=[['caixa','🧰','Continuar usando a minha caixa de ferramentas.'],['voltar','🚪','A porta da terapia fica aberta: posso voltar quando precisar.'],['conq','🏆','Lembrar das minhas conquistas.'],['gentil','💛','Ser gentil comigo quando eu errar.'],['contar','🗣️','Contar para um adulto de confiança quando algo me preocupar.'],['cuidar','🌱','Cuidar de mim: dormir, comer bem, brincar e descansar.'],['acomp','📅','Encontro de acompanhamento em']];
+const AL_WX=[['⛈️','Tempestade'],['🌧️','Chuva'],['⛅','Nublado'],['🌤️','Sol aparecendo'],['☀️','Sol']];
+const AL_STEPS=[['🗺️','Minha jornada'],['🧰','Caixa de ferramentas'],['🚦','Se voltar…'],['🤝','Combinados'],['🏅','Certificado']];
+const AL_F=['antes','agora','orgulho','faz','p0','p1','p2','help','follow','msgT','msgK'];
+const AL_HELP='Se esses sinais durarem muitos dias ou atrapalharem a escola, o sono ou as brincadeiras, eu peço para os meus responsáveis falarem com a psicóloga.';
+const alNew=()=>({step:0,wb:-1,wa:-1,f:{antes:'',agora:'',orgulho:'',faz:'',p0:'',p1:'',p2:'',help:AL_HELP,follow:'',msgT:'',msgK:''},tools:[],own:[],warn:[],comb:['caixa','voltar','conq','gentil','contar'],sig:[null,null],date:new Date().toLocaleDateString('pt-BR')});
+function alClean(c){
+  const d=alNew();if(!c||typeof c!=='object')return d;
+  const A=v=>Array.isArray(v)?v:[],str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+  const ids=a=>new Set(a.map(x=>x[0]));const T=ids(AL_TOOLS),W=ids(AL_WARN),C=ids(AL_COMB);
+  const okSig=u=>typeof u==='string'&&u.length<400000&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u)?u:null;
+  const f={};for(const k of AL_F)f[k]=str(c.f?.[k],k==='help'||k.startsWith('msg')?400:160);
+  const wx=v=>Number.isInteger(v)&&AL_WX[v]?v:-1;
+  return {step:Math.max(0,Math.min(4,c.step|0)),wb:wx(c.wb),wa:wx(c.wa),f,tools:A(c.tools).filter(x=>T.has(x)),own:A(c.own).filter(x=>x&&typeof x.t==='string').slice(0,12).map(x=>({id:str(x.id,12),t:x.t.slice(0,100),e:CT_EMO.includes(x.e)?x.e:'⭐'})),warn:A(c.warn).filter(x=>W.has(x)),comb:A(c.comb).filter(x=>C.has(x)),sig:[0,1].map(i=>okSig(A(c.sig)[i])),date:str(c.date,12)||d.date};
+}
+if(!S.al)S.al=alNew();
+let alBuilt=false,alEmo='⭐',alDone=null;
+const alChip=(attr,[id,e,t],on)=>`<button type="button" class="al-chip" data-${attr}="${id}" aria-pressed="${on}"><span class="e">${e}</span><span>${t}</span></button>`;
+function alBuild(){
+  alBuilt=true;
+  $('alMap').innerHTML=AL_STEPS.map(([e,l],i)=>`<li><button type="button" data-algo="${i}"><span class="ic">${e}</span><span class="lb">${l}</span></button></li>`).join('');
+  $('alWb').innerHTML=AL_WX.map(([e,l],i)=>`<button type="button" data-alwb="${i}" title="${l}"><span>${e}</span><small>${l}</small></button>`).join('');
+  $('alWa').innerHTML=AL_WX.map(([e,l],i)=>`<button type="button" data-alwa="${i}" title="${l}"><span>${e}</span><small>${l}</small></button>`).join('');
+  $('alTools').innerHTML=AL_TOOLS.map(([id,e,n,ds])=>`<button type="button" class="al-tool" data-altool="${id}"><span class="e">${e}</span><b>${n}</b><span class="t">${ds}</span></button>`).join('');
+  $('alEmo').innerHTML=CT_EMO.map(e=>`<button type="button" data-alemo="${e}">${e}</button>`).join('');
+  $('alWarn').innerHTML=AL_WARN.map(x=>alChip('alwarn',x,false)).join('');
+  $('alComb').innerHTML=AL_COMB.map(x=>x[0]==='acomp'?`<div class="al-chip al-combf" data-alcomb="acomp" role="button" tabindex="0"><span class="e">${x[1]}</span><span>${x[2]}</span><input data-alf="follow" maxlength="40" placeholder="ex.: 3 meses" data-noclick></div>`:alChip('alcomb',x,false)).join('');
+  [1,0].forEach(p=>{const box=document.querySelector(`.al-sig[data-asp="${p}"]`);
+    box.innerHTML=`<div class="ct-pad"><canvas width="600" height="220"></canvas><img alt="" hidden><span class="ph"></span></div><div class="nm"></div><button type="button" class="clr">Apagar</button>`;
+    const cv=box.querySelector('canvas'),x=cv.getContext('2d');let dn=false,lp=null;
+    const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+    cv.addEventListener('pointerdown',e=>{if(!canAct(p))return;dn=true;lp=pt(e);cv.setPointerCapture(e.pointerId);Object.assign(x,{lineWidth:5,lineCap:'round',lineJoin:'round',strokeStyle:'#1d2b2e',fillStyle:'#1d2b2e'});x.beginPath();x.arc(lp[0],lp[1],2.5,0,7);x.fill();box.querySelector('.ph').hidden=true;e.preventDefault()});
+    cv.addEventListener('pointermove',e=>{if(!dn)return;const q=pt(e);x.beginPath();x.moveTo(lp[0],lp[1]);x.lineTo(q[0],q[1]);x.stroke();lp=q;e.preventDefault()});
+    const up=()=>{if(!dn)return;dn=false;S.al.sig[p]=cv.toDataURL('image/png');cv._has=S.al.sig[p];sync()};
+    cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    box.querySelector('.clr').onclick=()=>{if(!canAct(p))return;x.clearRect(0,0,cv.width,cv.height);S.al.sig[p]=null;sync()};
+    box._cv=cv;box._x=x});
+}
+function alDocHTML(forPdf){
+  const A=S.al,f=A.f,pn=esc(S.players[1].name),tn=esc(S.players[0].name);
+  const tools=AL_TOOLS.filter(t=>A.tools.includes(t[0])).map(t=>[t[1],`<b>${t[2]}:</b> ${t[3]}`]).concat(A.own.map(o=>[o.e,esc(o.t)]));
+  const warn=AL_WARN.filter(w=>A.warn.includes(w[0])).map(w=>w[1]+' '+w[2]);
+  const comb=AL_COMB.filter(c=>A.comb.includes(c[0])).map(c=>[c[1],c[0]==='acomp'?`${c[2]} ${esc(f.follow)||'___'}.`:c[2]]);
+  const ppl=[f.p0,f.p1,f.p2].filter(Boolean).map(esc);
+  const li=a=>`<ul class="ct-list">${a.map(([e,t])=>`<li><span class="e">${e}</span><span>${t}</span></li>`).join('')}</ul>`;
+  const wx=i=>i>=0?`<span class="al-wxbig">${AL_WX[i][0]}</span><small>${AL_WX[i][1]}</small>`:'<span class="al-wxbig">❔</span>';
+  const sig=p=>{const s=A.sig[p];return `<div class="al-dsig"><div class="al-dsl">${s?`<img src="${s}" alt="Assinatura">`:''}</div><div class="nm">${esc(S.players[p].name)}</div></div>`};
+  const blk=(h,c)=>`<div class="al-blk"><div class="ct-sec"><h3>${h}</h3>${c}</div></div>`;
+  return `<div class="al-blk al-cover"><div class="al-medal">🏅</div><div class="ct-ribbon">Certificado de Jornada</div><p class="al-cert">Este certificado celebra que <b>${pn}</b> concluiu a sua jornada na terapia, com coragem, dedicação e muitas descobertas!</p><p class="ct-who">Acompanhado(a) por <b>${tn}</b> · ${esc(A.date)}</p><div class="al-wx"><div><b>Quando cheguei</b>${wx(A.wb)}</div><div class="al-arrow">➜</div><div><b>Agora</b>${wx(A.wa)}</div></div></div>`+
+   blk('🗺️ Minha jornada',li([['🌱','<b>Quando cheguei, eu…</b> '+(esc(f.antes)||'…')],['🌻','<b>Hoje eu…</b> '+(esc(f.agora)||'…')],['🏆','<b>Eu me orgulho de…</b> '+(esc(f.orgulho)||'…')]]))+
+   blk('🧰 Minha caixa de ferramentas',tools.length?li(tools):'<p class="note">Escolham as ferramentas na etapa 2.</p>')+
+   blk('🚦 Se a ansiedade ou um sentimento difícil voltar',`${warn.length?`<p class="al-p"><b>Sinais de que preciso me cuidar:</b> ${warn.join(' · ')}</p>`:''}${f.faz?`<p class="al-p"><b>O que eu faço:</b> ${esc(f.faz)}</p>`:''}${ppl.length?`<p class="al-p"><b>Com quem eu posso falar:</b> ${ppl.join(', ')}</p>`:''}<p class="al-p"><b>Quando pedir ajuda:</b> ${esc(f.help)}</p>`)+
+   blk('🤝 Nossos combinados para depois',comb.length?li(comb):'<p class="note">Escolham na etapa 4.</p>')+
+   ((f.msgT||f.msgK)?blk('💌 Recados',`${f.msgT?`<div class="al-msg"><b>De ${tn} para ${pn}:</b><br>${esc(f.msgT)}</div>`:''}${f.msgK?`<div class="al-msg k"><b>De ${pn}:</b><br>${esc(f.msgK)}</div>`:''}`):'')+
+   (forPdf?`<div class="al-blk"><div class="al-dsigs">${sig(1)}${sig(0)}</div></div>`:'');
+}
+function renderAl(){
+  if(!alBuilt)alBuild();
+  const A=S.al,f=A.f;
+  document.querySelectorAll('#alMap [data-algo]').forEach(b=>{const i=+b.dataset.algo;b.removeAttribute('aria-current');if(i===A.step)b.setAttribute('aria-current','step');b.classList.toggle('done',i<A.step)});
+  document.querySelectorAll('#v-alta .al-step').forEach(d=>d.classList.toggle('on',+d.dataset.st===A.step));
+  $('alPrev').hidden=A.step===0;$('alNext').hidden=A.step===4;$('alNext').textContent=['Próximo: caixa de ferramentas →','Próximo: se voltar… →','Próximo: combinados →','Ver o certificado →',''][A.step];
+  document.querySelectorAll('[data-alwb]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.alwb===A.wb));
+  document.querySelectorAll('[data-alwa]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.alwa===A.wa));
+  document.querySelectorAll('[data-altool]').forEach(b=>b.setAttribute('aria-pressed',A.tools.includes(b.dataset.altool)));
+  document.querySelectorAll('[data-alemo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.alemo===alEmo));
+  document.querySelectorAll('[data-alwarn]').forEach(b=>b.setAttribute('aria-pressed',A.warn.includes(b.dataset.alwarn)));
+  document.querySelectorAll('[data-alcomb]').forEach(b=>b.setAttribute('aria-pressed',A.comb.includes(b.dataset.alcomb)));
+  document.querySelectorAll('#v-alta [data-alf]').forEach(el=>setVal(el,f[el.dataset.alf]||''));
+  $('alOwn').innerHTML=A.own.map(o=>`<span class="al-own">${o.e} ${esc(o.t)} <button type="button" data-aldel="${esc(o.id)}" aria-label="Tirar">✕</button></span>`).join('');
+  const mt=A.tools.length+A.own.length;$('alToolN').textContent=mt?`${mt} ferramenta${mt>1?'s':''} na caixa`:'A caixa está vazia';
+  $('alMyTools').innerHTML=AL_TOOLS.filter(t=>A.tools.includes(t[0])).map(t=>`<span class="al-own">${t[1]} ${t[2]}</span>`).join('')+A.own.map(o=>`<span class="al-own">${o.e} ${esc(o.t)}</span>`).join('')||'<span class="note">(escolha na etapa 2)</span>';
+  if(A.step===4)$('alDoc').innerHTML=alDocHTML(false);
+  [0,1].forEach(p=>{const box=document.querySelector(`.al-sig[data-asp="${p}"]`),mine=canAct(p),sg=A.sig[p],cv=box._cv,img=box.querySelector('img');
+    box.querySelector('.nm').textContent=S.players[p].name;box.querySelector('.clr').hidden=!mine;
+    if(mine){cv.hidden=false;img.hidden=true;if(!sg){box._x.clearRect(0,0,cv.width,cv.height);cv._has=null}else if(cv._has!==sg){const im=new Image();im.onload=()=>{box._x.clearRect(0,0,cv.width,cv.height);box._x.drawImage(im,0,0)};im.src=sg;cv._has=sg}}
+    else{cv.hidden=true;img.hidden=!sg;if(sg&&img.src!==sg)img.src=sg}
+    box.querySelector('.ph').hidden=!!sg;box.querySelector('.ph').textContent=mine?'✍️ Assine aqui':'Esperando '+S.players[p].name+' assinar…'});
+  const done=!!(A.sig[0]&&A.sig[1]);$('alSeal').hidden=!done;
+  if(alDone===null)alDone=done;else if(done&&!alDone){alDone=true;confetti()}else if(!done)alDone=false;
+}
+const alV=$('v-alta');
+alV.addEventListener('click',e=>{
+  const A=S.al,t=e.target;let b;
+  if(t.closest('[data-noclick]'))return;
+  if(b=t.closest('[data-algo]')){A.step=+b.dataset.algo;sync();return}
+  if(b=t.closest('[data-alwb]')){A.wb=+b.dataset.alwb;sync();return}
+  if(b=t.closest('[data-alwa]')){A.wa=+b.dataset.alwa;sync();return}
+  const tg=(arr,id)=>arr.includes(id)?arr.filter(x=>x!==id):arr.concat(id);
+  if(b=t.closest('[data-altool]')){A.tools=tg(A.tools,b.dataset.altool);sync();return}
+  if(b=t.closest('[data-alwarn]')){A.warn=tg(A.warn,b.dataset.alwarn);sync();return}
+  if(b=t.closest('[data-alcomb]')){A.comb=tg(A.comb,b.dataset.alcomb);sync();return}
+  if(b=t.closest('[data-alemo]')){alEmo=b.dataset.alemo;renderAl();return}
+  if(b=t.closest('[data-aldel]')){A.own=A.own.filter(o=>o.id!==b.dataset.aldel);sync();return}
+});
+alV.addEventListener('keydown',e=>{const b=e.target.closest('.al-combf');if(b&&e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();b.click()}});
+alV.addEventListener('input',e=>{const k=e.target.dataset.alf;if(k){S.al.f[k]=e.target.value.slice(0,k==='help'||k.startsWith('msg')?400:160);sync()}});
+const alAdd=()=>{const t=$('alNewTxt').value.trim();if(!t)return;S.al.own.push({id:rid(),t:t.slice(0,100),e:alEmo});$('alNewTxt').value='';sync()};
+$('alNewAdd').onclick=alAdd;$('alNewTxt').addEventListener('keydown',e=>{if(e.key==='Enter')alAdd()});
+$('alPrev').onclick=()=>{S.al.step=Math.max(0,S.al.step-1);sync();alV.scrollIntoView({behavior:'smooth'})};
+$('alNext').onclick=()=>{S.al.step=Math.min(4,S.al.step+1);sync();alV.scrollIntoView({behavior:'smooth'})};
+const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function alPdf(){
+  const btn=$('alPdf'),old=btn.textContent;btn.disabled=true;btn.textContent='Gerando o PDF…';
+  let wrap=null;
+  try{
+    if(!window.html2canvas)await loadJs('https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js');
+    if(!window.jspdf)await loadJs('https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js');
+    wrap=document.createElement('div');wrap.className='al-pdfwrap';wrap.innerHTML=`<div class="ct-paper al-paper">${alDocHTML(true)}</div>`;document.body.appendChild(wrap);
+    await new Promise(r=>setTimeout(r,120));
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),PW=210,PH=297,M=12,W=PW-2*M;let y=M,first=true;
+    const bg=()=>{pdf.setFillColor(255,253,245);pdf.rect(0,0,PW,PH,'F')};bg();
+    for(const el of wrap.querySelectorAll('.al-blk')){
+      const cv=await html2canvas(el,{scale:2,backgroundColor:'#fffdf5',logging:false});
+      let w=W,h=cv.height*w/cv.width;if(h>PH-2*M){h=PH-2*M;w=cv.width*h/cv.height}
+      if(y+h>PH-M&&!first){pdf.addPage();bg();y=M}
+      pdf.addImage(cv.toDataURL('image/jpeg',.85),'JPEG',M+(W-w)/2,y,w,h);y+=h+4;first=false;
+    }
+    const nm=(S.players[1].name||'paciente').normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
+    pdf.save(`minha-alta-${nm||'paciente'}.pdf`);
+  }catch(err){alert('Não consegui gerar o PDF aqui. Vou abrir a impressão: escolha “Salvar como PDF”.');window.print()}
+  finally{wrap&&wrap.remove();btn.disabled=false;btn.textContent=old}
+}
+$('alPdf').onclick=alPdf;$('alPrint').onclick=()=>window.print();
 
 // ---------- Nosso combinado (contrato terapêutico) ----------
 const CT_Q=[
@@ -1646,7 +1872,7 @@ $('vLinkSave').onclick=()=>{if(!S.video)return;const u=$('vLink').value.trim();
   $('vLinkSave').textContent='Salvo!';setTimeout(()=>$('vLinkSave').textContent='Salvar link',1500)};
 renderVList();
 
-function render(){selTabs();renderCt();renderCv();renderAx();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();renderSelf();renderEmo();renderPhotos();renderVideo();netUI()}
+function render(){selTabs();renderCt();renderAl();renderCv();renderAx();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();renderSelf();renderEmo();renderPhotos();renderVideo();netUI()}
 
 // ---------- respiração ----------
 let bT=null;
@@ -1857,7 +2083,7 @@ function bind(cn){
     if(!m||typeof m!=='object')return;if(cn===conn)lastRx=Date.now();if(m.t==='ping')return;
     if(m.t==='hello'&&role==='host'){S.players[1].name=String(m.name||'Paciente').slice(0,20);sync()}
     else if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){
-      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';if(!S.jo||!Array.isArray(S.jo.sel))S.jo=joNew();if(S.emo&&typeof S.emo!=='object')S.emo=null;if(S.video&&!VK[S.video.id])S.video=null;S.custom=Array.isArray(S.custom)?S.custom:[];S.ct=ctClean(S.ct);S.cv=cvClean(S.cv);S.ax=axClean(S.ax);
+      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';if(!S.jo||!Array.isArray(S.jo.sel))S.jo=joNew();if(S.emo&&typeof S.emo!=='object')S.emo=null;if(S.video&&!VK[S.video.id])S.video=null;S.custom=Array.isArray(S.custom)?S.custom:[];S.ct=ctClean(S.ct);S.cv=cvClean(S.cv);S.ax=axClean(S.ax);S.al=alClean(S.al);
       effects();render();
     }
   });
