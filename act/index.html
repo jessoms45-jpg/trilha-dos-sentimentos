@@ -603,7 +603,7 @@ function mkCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({l
 function send(){if(role==='host')S.view=view;if(conn&&conn.open)try{conn.send({t:'state',s:S})}catch{}}
 function netUI(){
   $('pill').className=connected?'on':role==='solo'?'':'wait';
-  $('pillTxt').textContent=connected?`Conectado com ${S.players[1-me].name}`:role==='host'?(roomCode?`Sala ${roomCode} · esperando`:'Criando sala…'):role==='guest'?(gMsg||'Conectando…'):'Usando nesta tela';
+  $('pillTxt').textContent=connected?`Conectado com ${S.players[1-me].name}`:role==='host'?(roomCode?(peer&&peer.disconnected?`Sala ${roomCode} · reconectando ao servidor…`:hMsg?`Sala ${roomCode} · ${hMsg}`:`Sala ${roomCode} · esperando`):'Criando sala…'):role==='guest'?(gMsg||'Conectando…'):'Usando nesta tela';
 }
 function clean(s){
   const A=v=>Array.isArray(v)?v:[];
@@ -614,7 +614,8 @@ function clean(s){
   return s;
 }
 let lastCode='',fresh=false;
-let hostTries=0,gTries=0,retryPending=false,openT=null,gMsg='',wl=null;
+let hostTries=0,gTries=0,retryPending=false,openT=null,gMsg='',hMsg='',lastFail='',wl=null;
+const watchIce=(cn,on)=>{try{const pc=cn.peerConnection;if(pc)pc.addEventListener('iceconnectionstatechange',()=>on(pc.iceConnectionState))}catch{}};
 const wake=async()=>{try{if('wakeLock' in navigator&&!document.hidden&&role!=='solo'&&!wl)wl=await navigator.wakeLock.request('screen'),wl.addEventListener('release',()=>wl=null)}catch{}};
 function startHost(code){
   role='host';me=0;S.players[0].name=myName||S.players[0].name;if(!code)roomCode='';netUI();
@@ -622,7 +623,7 @@ function startHost(code){
   try{peer?.destroy()}catch{}
   const pr=peer=new Peer(PFX+c,opts());
   pr.on('open',()=>{opened=true;hostTries=0;const isNew=!roomCode;roomCode=c;netUI();if(isNew)showRoom()});
-  pr.on('connection',cn=>{const old=conn;bind(cn);if(old&&old!==cn)try{old.close()}catch{}});
+  pr.on('connection',cn=>{hMsg='Alguém está entrando…';netUI();watchIce(cn,st=>{if(st==='failed'&&!connected){hMsg='Alguém tentou entrar, mas a rede bloqueou a ligação';netUI()}});const old=conn;bind(cn);if(old&&old!==cn)try{old.close()}catch{}});
   pr.on('disconnected',()=>setTimeout(()=>{if(pr===peer&&pr.disconnected&&!pr.destroyed&&!document.hidden)try{pr.reconnect()}catch{}},1500));
   pr.on('error',e=>{
     if(pr!==peer)return;
@@ -636,16 +637,16 @@ function startHost(code){
   });
 }
 function startGuest(c){
-  role='guest';me=1;netUI();retryPending=false;
+  role='guest';me=1;retryPending=false;gMsg=`Etapa 1 de 3: falando com o servidor… (${gTries+1}ª tentativa)`;netUI();
   try{peer?.destroy()}catch{}
   const pr=peer=new Peer(opts());
-  pr.on('open',()=>{bind(pr.connect(PFX+c,{reliable:true}));clearTimeout(openT);openT=setTimeout(()=>{if(!connected)retryGuest(c)},15000)});
-  pr.on('error',e=>{if(pr!==peer)return;if(e.type==='peer-unavailable'||['network','server-error','socket-error','socket-closed','webrtc'].includes(e.type))retryGuest(c);else netErr(e)});
+  pr.on('open',()=>{gMsg=`Etapa 2 de 3: procurando a sala ${c}…`;netUI();const cn=pr.connect(PFX+c,{reliable:true});watchIce(cn,st=>{if(st==='checking'){gMsg='Etapa 3 de 3: sala encontrada, ligando os aparelhos…';netUI()}else if(st==='failed'){lastFail='ice';gMsg='A sala existe, mas a rede bloqueou a ligação entre os aparelhos';netUI()}});bind(cn);clearTimeout(openT);openT=setTimeout(()=>{if(!connected)retryGuest(c)},15000)});
+  pr.on('error',e=>{if(pr!==peer)return;lastFail=e.type==='peer-unavailable'?(lastFail==='ice'?'ice':'sala'):['network','server-error','socket-error','socket-closed'].includes(e.type)?'servidor':lastFail;if(e.type==='peer-unavailable'||['network','server-error','socket-error','socket-closed','webrtc'].includes(e.type))retryGuest(c);else netErr(e)});
 }
 function retryGuest(c){
   clearTimeout(openT);if(connected||retryPending||role!=='guest')return;
-  if(++gTries>20){gTries=0;gMsg='';netErr({type:'peer-unavailable'});return}
-  retryPending=true;gMsg='Procurando a sala…';netUI();
+  if(++gTries>20){gTries=0;gMsg='';netErr({type:lastFail==='ice'?'ice':lastFail==='servidor'?'network':'peer-unavailable'});return}
+  retryPending=true;netUI();
   setTimeout(()=>{retryPending=false;if(!connected&&role==='guest')startGuest(c)},3000);
 }
 document.addEventListener('visibilitychange',()=>{
@@ -654,8 +655,8 @@ document.addEventListener('visibilitychange',()=>{
   if(role==='guest'&&!connected&&lastCode&&!retryPending)startGuest(lastCode);
 });
 function bind(cn){
-  conn=cn;
-  cn.on('open',()=>{connected=true;gTries=0;gMsg='';clearTimeout(openT);if(role==='guest'){fresh=true;cn.send({t:'hello',name:myName})}else send();render()});
+  conn=cn;let wasOpen=false;
+  cn.on('open',()=>{wasOpen=true;connected=true;gTries=0;gMsg='';hMsg='';lastFail='';clearTimeout(openT);if(role==='guest'){fresh=true;cn.send({t:'hello',name:myName})}else send();render()});
   cn.on('data',m=>{
     if(!m||typeof m!=='object')return;
     if(m.t==='hello'&&role==='host'){S.players[1].name=String(m.name||'Paciente').slice(0,24);sync()}
@@ -664,11 +665,11 @@ function bind(cn){
       effects();render();
     }
   });
-  cn.on('close',()=>{if(conn!==cn)return;connected=false;conn=null;render();if(role==='guest'&&lastCode){gTries=0;retryGuest(lastCode)}});
+  cn.on('close',()=>{if(conn!==cn||!wasOpen)return;connected=false;conn=null;render();if(role==='guest'&&lastCode){gTries=0;retryGuest(lastCode)}});
   cn.on('error',()=>{});
 }
 function netErr(e){
-  const msg=e.type==='peer-unavailable'?'Sala não encontrada. Confira o código, se a página de quem criou a sala continua aberta e se vocês estão no mesmo site (o das crianças ou o Espaço ACT).':['network','server-error','socket-error'].includes(e.type)?'Sem conexão com a internet ou servidor de conexão fora do ar. Tente de novo em instantes.':'Não foi possível conectar ('+e.type+').';
+  const msg=e.type==='ice'?'A sala foi encontrada, mas a rede de um dos aparelhos bloqueou a ligação entre eles. Tente os dois no mesmo Wi-Fi, ou troque o celular do 4G para o Wi-Fi.':e.type==='peer-unavailable'?'Sala não encontrada. Confira o código, se a página de quem criou a sala continua aberta e se vocês estão no mesmo site (o das crianças ou o Espaço ACT).':['network','server-error','socket-error'].includes(e.type)?'Sem conexão com a internet ou servidor de conexão fora do ar. Tente de novo em instantes.':'Não foi possível conectar ('+e.type+').';
   role='solo';connected=false;netUI();$('welcome').hidden=false;$('wMsg').textContent=msg;
 }
 function showRoom(){
