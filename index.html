@@ -31,6 +31,10 @@ input,select,textarea{border:2px solid var(--line);border-radius:12px;padding:10
 #pill{background:#ffffff1f;color:#fff;border-radius:999px;display:flex;gap:8px;align-items:center}
 #pill i{width:12px;height:12px;border-radius:50%;background:#bbb;display:inline-block}
 #pill.on i{background:#4ade80}#pill.wait i{background:#ffc23d}
+.lockbox{display:none}
+body.locked .lockbox{display:grid;place-items:center;background:var(--surf);min-height:calc(100vh - 120px);padding:32px max(4vw,16px);text-align:center}
+.lockin{max-width:460px}.lockin h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:10px}
+body.locked main,body.locked .tabs,body.locked #lead{display:none!important}
 .tabs{display:flex;flex-wrap:wrap;gap:6px 4px;padding:0 max(4vw,16px)}
 .tabs button{background:transparent;color:#ffffffc0;border-radius:14px 14px 0 0;flex:none}
 .tabs button[aria-selected=true]{background:var(--surf);color:var(--ink)}
@@ -188,6 +192,11 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button role="tab" data-v="humor" aria-selected="false">Como estou</button>
   <button role="tab" data-v="cartas" aria-selected="false">Cartas</button>
 </nav>
+<section id="lockBox" class="lockbox" aria-live="polite"><div class="lockin">
+  <h2>Este espaço abre durante a sessão</h2>
+  <p id="lockMsg">Use o link ou o código da sala que a sua terapeuta enviar.</p>
+  <button class="pri" id="lockRetry" type="button">Entrar na sala</button>
+</div></section>
 <main>
   <section id="v-trilha" class="view show">
     <div><h2 class="sec" id="trailName" style="margin-bottom:12px">Quem sou eu</h2><div id="board" aria-label="Tabuleiro"></div></div>
@@ -324,7 +333,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
       <button id="wSolo" type="button">Jogar só nesta tela</button>
     </div>
     <div id="wGuest" hidden style="margin-top:16px">
-      <button class="pri" id="wJoin2" type="button" style="width:100%">Entrar na sala</button><button id="wSolo2" type="button" style="width:100%;margin-top:10px">Jogar só nesta tela (sem sala)</button>
+      <button class="pri" id="wJoin2" type="button" style="width:100%">Entrar na sala</button>
     </div>
     <p class="note" id="wMsg">Nada fica salvo em servidor: as jogadas vão direto de um navegador para o outro.</p>
   </div>
@@ -1049,7 +1058,11 @@ const PFX='trilha-sentimentos-v1-';
 const opts=()=>Object.assign({debug:0},window.__PEER_OPTS||{});
 function mkCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({length:5},()=>a[Math.floor(Math.random()*a.length)]).join('')}
 function send(){if(role==='host')S.view=view;if(conn&&conn.open)try{conn.send({t:'state',s:S})}catch{}}
-function netUI(){
+function lockUI(){
+  const L=!TERA&&!(role==='guest'&&connected);document.body.classList.toggle('locked',L);if(!L)return;
+  $('lockMsg').textContent=role==='guest'?'A ligação com a sua terapeuta caiu. Tentando reconectar…':'Use o link ou o código da sala que a sua terapeuta enviar.';
+}
+function netUI(){lockUI();
   const p=$('pill');p.className=connected?'on':role==='solo'?'':'wait';
   $('pillTxt').textContent=connected?`Jogando com ${S.players[1-me].name}`:role==='host'?(roomCode?(peer&&peer.disconnected?`Sala ${roomCode} · reconectando ao servidor…`:hMsg?`Sala ${roomCode} · ${hMsg}`:`Sala ${roomCode} · esperando`):'Criando sala…'):role==='guest'?(gMsg||'Conectando…'):'Jogando nesta tela';
 }
@@ -1182,11 +1195,14 @@ document.addEventListener('visibilitychange',()=>{
   if(role==='host'&&peer&&roomCode){if(peer.destroyed)startHost(roomCode);else if(peer.disconnected)try{peer.reconnect()}catch{}}
   if(role==='guest'&&!connected&&lastCode&&!retryPending&&!relayG)startGuest(lastCode);
 });
+let lastRx=0;
+setInterval(()=>{if(!conn||!connected)return;try{conn.send({t:'ping'})}catch{}
+  if(Date.now()-lastRx>45000){const c=conn;try{c.close()}catch{}if(conn===c){connected=false;conn=null;render();if(role==='guest'&&lastCode){gTries=0;retryGuest(lastCode)}}}},5000);
 function bind(cn){
   conn=cn;let wasOpen=false;
-  cn.on('open',()=>{wasOpen=true;connected=true;gTries=0;gMsg='';hMsg='';lastFail='';clearTimeout(openT);if(role==='guest')fresh=true;if(role==='guest')cn.send({t:'hello',name:myName});else send();render()});
+  cn.on('open',()=>{wasOpen=true;lastRx=Date.now();connected=true;gTries=0;gMsg='';hMsg='';lastFail='';clearTimeout(openT);if(role==='guest')fresh=true;if(role==='guest')cn.send({t:'hello',name:myName});else send();render()});
   cn.on('data',m=>{
-    if(!m||typeof m!=='object')return;
+    if(!m||typeof m!=='object')return;if(cn===conn)lastRx=Date.now();if(m.t==='ping')return;
     if(m.t==='hello'&&role==='host'){S.players[1].name=String(m.name||'Paciente').slice(0,20);sync()}
     else if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){
       const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';if(!S.jo||!Array.isArray(S.jo.sel))S.jo=joNew();if(S.emo&&typeof S.emo!=='object')S.emo=null;if(S.video&&!VK[S.video.id])S.video=null;S.custom=Array.isArray(S.custom)?S.custom:[];
@@ -1198,7 +1214,7 @@ function bind(cn){
 }
 function netErr(e){
   const msg=e.type==='ice'?'A sala foi encontrada, mas a rede de um dos aparelhos bloqueou a ligação entre eles. Tente os dois no mesmo Wi-Fi, ou troque o celular do 4G para o Wi-Fi.':e.type==='peer-unavailable'?'Sala não encontrada. Confira o código, se a página de quem criou a sala continua aberta e se vocês estão no mesmo site (o das crianças ou o Espaço ACT).':e.type==='network'||e.type==='server-error'||e.type==='socket-error'?'Sem conexão com a internet ou servidor de conexão fora do ar. Tente de novo em instantes.':'Não foi possível conectar ('+e.type+').';
-  role='solo';connected=false;netUI();$('welcome').hidden=false;$('wHost').hidden=false;$('wMsg').textContent=msg;
+  role='solo';connected=false;netUI();$('welcome').hidden=false;$('wMsg').textContent=msg;
 }
 function showRoom(){
   $('room').hidden=false;$('rCode').textContent=roomCode;
@@ -1214,16 +1230,19 @@ $('pill').onclick=()=>{
   else if(role==='guest'&&!connected&&lastCode){try{peer?.destroy()}catch{}startGuest(lastCode)}
   else if(role==='solo'){$('welcome').hidden=false;$('wMsg').textContent='Crie uma sala para jogarem juntos, cada um no seu computador.'}
 };
-let lastCode='',fresh=false;
+let lastCode='',fresh=false,TERA=store.get('ts-tera',false)===true;
 const getName=()=>{myName=$('nm').value.trim().slice(0,20);if(!myName){$('nm').focus();$('wMsg').textContent='Escreva seu nome para começar.';return false}store.set('ts-name',myName);return true};
 const noPeer=()=>{if(window.Peer)return false;$('wMsg').textContent='Não consegui carregar a parte de conexão (sem internet?). Dá para jogar só nesta tela, compartilhando a tela no Meet.';return true};
 $('nm').value=myName;
-$('wCreate').onclick=()=>{if(!getName()||noPeer())return;$('welcome').hidden=true;startHost();wake();render()};
+$('wCreate').onclick=()=>{if(!TERA)return;if(!getName()||noPeer())return;$('welcome').hidden=true;startHost();wake();render()};
 const joinWith=(c,sec)=>{lastSecret=/^[a-z0-9]{14}$/.test(sec||'')?sec:'';c=(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5){$('wMsg').textContent='O código tem 5 letras/números.';return}if(!getName()||noPeer())return;lastCode=c;$('welcome').hidden=true;startGuest(c);wake()};
 $('wJoin').onclick=()=>joinWith($('wCode').value);
 $('wCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinWith($('wCode').value)});
-$('wSolo').onclick=()=>{if(getName()){S.players[0].name=myName;$('welcome').hidden=true;role='solo';render()}};
-$('wSolo2').onclick=()=>$('wSolo').onclick();
+$('wSolo').onclick=()=>{if(!TERA)return;if(getName()){S.players[0].name=myName;$('welcome').hidden=true;role='solo';render()}};
+if(/^#terapeuta$/i.test(location.hash)){store.set('ts-tera',true);TERA=true;history.replaceState(null,'',location.pathname)}
+if(/^#bloquear$/i.test(location.hash)){store.set('ts-tera',false);TERA=false;history.replaceState(null,'',location.pathname)}
+if(!TERA){$('wCreate').hidden=true;$('wSolo').hidden=true;$('lead')&&($('lead').hidden=true)}
+$('lockRetry').onclick=()=>{if(lastCode){try{peer?.destroy()}catch{}gTries=0;startGuest(lastCode)}else $('welcome').hidden=false};
 const hm=location.hash.slice(1).match(/^([A-Za-z0-9]{5})(?:-([a-z0-9]{14}))?$/),hc=hm?hm[1].toUpperCase():'',hs=hm&&hm[2]||'';
 if(/^[A-Z0-9]{5}$/.test(hc)){$('wHost').hidden=true;$('wGuest').hidden=false;$('wJoin2').textContent='Entrar na sala '+hc;$('wJoin2').onclick=()=>joinWith(hc,hs);$('nm').value='';}
 
