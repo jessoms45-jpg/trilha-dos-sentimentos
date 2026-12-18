@@ -165,8 +165,9 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
       </svg>
       <div>
         <h2 class="sec">Roleta do Hexaflex</h2>
-        <p class="lead">Gire para sortear um processo da ACT, ou escolha direto de qual processo tirar a carta.</p>
+        <p class="lead">Cada um gira na sua vez para sortear um processo da ACT. Para escolher direto de qual processo tirar a carta, clique no nome dele.</p>
         <div class="row" style="margin-top:14px"><button class="pri" id="spin" type="button" style="font-size:19px;padding:12px 24px">Girar a roleta</button><button id="bAnchor" type="button">Exercício: ancorar</button></div>
+        <p id="spinTurn" aria-live="polite" style="margin:10px 0 0;font-weight:700"></p>
         <div class="pick" id="pick"></div>
         <div id="spinCard"></div>
       </div>
@@ -432,7 +433,7 @@ const VIDS=[
 const VT={pres:'Presente',acei:'Aceitação',desf:'Desfusão',self:'Self',val:'Valores',acao:'Ação'};
 
 // ---------- estado ----------
-let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa'};
+let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('act-name',''),view='hexa',first=true;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
 const nm=i=>esc(S.players[i]?.name||'');
@@ -456,14 +457,18 @@ function turnWheel(i,animate){
   setTimeout(()=>{spinning=false;renderHexa()},matchMedia('(prefers-reduced-motion:reduce)').matches?200:3700);
 }
 function renderHexa(){
-  $('spin').disabled=spinning;
+  const t=S.hturn===1?1:0,mine=!connected||t===me,nm=S.players[t].name;
+  $('spin').disabled=spinning||!mine;
+  $('spin').textContent=spinning?'Girando…':connected&&!mine?`Vez de ${nm} girar`:'Girar a roleta';
+  $('spinTurn').textContent=spinning?'':connected?(mine?'Sua vez de girar!':`Aguarde: agora é a vez de ${nm}.`):`Vez de ${nm} girar.`;
   const c=S.spin,box=$('spinCard');
   if(!c||!P[c.cat]){box.innerHTML='';return}
   if(spinning&&c.spun){box.innerHTML='<p class="note" style="margin-top:16px">Girando…</p>';return}
   const p=P[c.cat];
-  box.innerHTML=`<div class="ccard"><div class="chead" style="background:${p.hex}"><h3>${p.n}</h3><p>${p.d}</p></div><div class="cbody"><p class="qtext">${esc(c.text)}</p></div></div>`;
+  const who=c.spun&&S.players[c.by]?`<p style="margin:0 0 6px;font-size:14px;opacity:.85">${esc(S.players[c.by].name)} girou a roleta</p>`:'';
+  box.innerHTML=`<div class="ccard"><div class="chead" style="background:${p.hex}">${who}<h3>${p.n}</h3><p>${p.d}</p></div><div class="cbody"><p class="qtext">${esc(c.text)}</p></div></div>`;
 }
-$('spin').onclick=()=>{if(spinning)return;const i=Math.floor(Math.random()*6);S.spin=Object.assign(draw(PK[i]),{i,spun:true});sync()};
+$('spin').onclick=()=>{const t=S.hturn===1?1:0;if(spinning||connected&&t!==me)return;const i=Math.floor(Math.random()*6);S.spin=Object.assign(draw(PK[i]),{i,spun:true,by:t});S.hturn=1-t;sync()};
 $('pick').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b||spinning)return;const i=PK.indexOf(b.dataset.pk);S.spin=Object.assign(draw(b.dataset.pk),{i,spun:false});sync()});
 
 // ---------- ancorar ----------
@@ -610,7 +615,7 @@ function clean(s){
   s.players=A(s.players).slice(0,2);while(s.players.length<2)s.players.push({name:'Paciente'});
   s.custom=A(s.custom);s.leaves=A(s.leaves);s.mx=A(s.mx);s.marks=A(s.marks);
   if(!s.vals||typeof s.vals!=='object')s.vals={bin:{},aim:{}};s.vals.bin=s.vals.bin||{};s.vals.aim=s.vals.aim||{};
-  if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;
+  if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;s.hturn=s.hturn===1?1:0;if(s.spin)s.spin.by=s.spin.by===1?1:0;
   return s;
 }
 let lastCode='',fresh=false;
