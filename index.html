@@ -324,7 +324,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
       <button id="wSolo" type="button">Jogar só nesta tela</button>
     </div>
     <div id="wGuest" hidden style="margin-top:16px">
-      <button class="pri" id="wJoin2" type="button" style="width:100%">Entrar na sala</button>
+      <button class="pri" id="wJoin2" type="button" style="width:100%">Entrar na sala</button><button id="wSolo2" type="button" style="width:100%;margin-top:10px">Jogar só nesta tela (sem sala)</button>
     </div>
     <p class="note" id="wMsg">Nada fica salvo em servidor: as jogadas vão direto de um navegador para o outro.</p>
   </div>
@@ -1198,7 +1198,7 @@ function bind(cn){
 }
 function netErr(e){
   const msg=e.type==='ice'?'A sala foi encontrada, mas a rede de um dos aparelhos bloqueou a ligação entre eles. Tente os dois no mesmo Wi-Fi, ou troque o celular do 4G para o Wi-Fi.':e.type==='peer-unavailable'?'Sala não encontrada. Confira o código, se a página de quem criou a sala continua aberta e se vocês estão no mesmo site (o das crianças ou o Espaço ACT).':e.type==='network'||e.type==='server-error'||e.type==='socket-error'?'Sem conexão com a internet ou servidor de conexão fora do ar. Tente de novo em instantes.':'Não foi possível conectar ('+e.type+').';
-  role='solo';connected=false;netUI();$('welcome').hidden=false;$('wMsg').textContent=msg;
+  role='solo';connected=false;netUI();$('welcome').hidden=false;$('wHost').hidden=false;$('wMsg').textContent=msg;
 }
 function showRoom(){
   $('room').hidden=false;$('rCode').textContent=roomCode;
@@ -1223,6 +1223,7 @@ const joinWith=(c,sec)=>{lastSecret=/^[a-z0-9]{14}$/.test(sec||'')?sec:'';c=(c||
 $('wJoin').onclick=()=>joinWith($('wCode').value);
 $('wCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinWith($('wCode').value)});
 $('wSolo').onclick=()=>{if(getName()){S.players[0].name=myName;$('welcome').hidden=true;role='solo';render()}};
+$('wSolo2').onclick=()=>$('wSolo').onclick();
 const hm=location.hash.slice(1).match(/^([A-Za-z0-9]{5})(?:-([a-z0-9]{14}))?$/),hc=hm?hm[1].toUpperCase():'',hs=hm&&hm[2]||'';
 if(/^[A-Z0-9]{5}$/.test(hc)){$('wHost').hidden=true;$('wGuest').hidden=false;$('wJoin2').textContent='Entrar na sala '+hc;$('wJoin2').onclick=()=>joinWith(hc,hs);$('nm').value='';}
 
