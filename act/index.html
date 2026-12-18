@@ -161,8 +161,26 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .aa-pad canvas,.aa-pad img{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .aa-pad .ph{position:absolute;inset:0;display:grid;place-items:center;color:#1b242266;font-weight:700;pointer-events:none;text-align:center;padding:8px}
 .aa-dsigs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px}.aa-dsl{height:80px;display:flex;align-items:flex-end;justify-content:center}.aa-dsl img{max-height:80px;max-width:100%}.aa-dsig .nm{border-top:2px solid #1b2422;text-align:center;font-weight:800;padding-top:4px}
+#v-seg{gap:18px}#v-seg [hidden]{display:none!important}
+.sp-step{display:none}.sp-step.on{display:block}
+#v-seg .card h3{font-size:21px}#v-seg h4{margin:16px 0 6px;font-size:17px}#v-seg h4 small{font-weight:600;color:var(--soft)}
+.sp-map .ct{font-size:12px;color:var(--soft);font-weight:700}
+.sp-q{font-weight:700;margin:4px 0 8px}
+.sp-tip{background:var(--surf3);border-left:4px solid #3fa9f5;border-radius:8px;padding:8px 12px;font-size:15px;margin:8px 0}
+.sp-in{margin:6px 0;padding-left:28px;display:grid;gap:6px}.sp-in li::marker{font-weight:800}.sp-in input{width:100%}
+.sp-exs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.sp-ex{font-size:13px;min-height:32px;padding:4px 10px;border-radius:999px;background:var(--surf3);font-weight:600}.sp-ex.full{background:#fde7c7}
+.sp-done{display:flex;gap:8px;align-items:center;margin-top:14px;font-weight:800}.sp-done input{width:22px;height:22px;accent-color:#5cc08a}
+.sp-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin:10px 0}.sp-g3{grid-template-columns:auto 1.3fr 1fr 1fr}.sp-lab{font-weight:800}
+@media (max-width:640px){.sp-grid,.sp-g3{grid-template-columns:1fr}.sp-lab{margin-top:6px}}
+.sp-fixed{background:#e6f6ec;color:#10251b;border-radius:10px;padding:10px 14px;margin:10px 0}
+.sp-mgr{border:2px dashed var(--line)}.sp-mgr-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:baseline}.sp-mgr-h h3{margin:0}
+.sp-nome{display:flex;gap:10px;align-items:center;font-weight:800;margin:10px 0}.sp-nome input{flex:1}
+.sp-saved{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:6px}.sp-saved li{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--surf3);border-radius:10px;padding:6px 10px;flex-wrap:wrap}.sp-saved li.cur{box-shadow:inset 0 0 0 2px #5cc08a}.sp-saved button{min-height:34px;font-size:14px;margin-left:6px}
+.sp-paper{border-top-color:#3fa9f5}.sp-paper h4{margin:10px 0 4px;font-size:16px}.sp-use{font-weight:700;background:#eef6fd;border-radius:10px;padding:8px 12px}
+.sp-ol{margin:4px 0;padding-left:26px}.sp-ol li{padding:5px 0;font-size:16px;border-bottom:1px solid #eee}.sp-row{font-size:16px}.sp-row .sp-ln{width:45%}.sp-fix{background:#e6f6ec;border-radius:8px;padding:8px 12px}
+.sp-ln{display:inline-block;width:70%;max-width:420px;border-bottom:1.5px solid #9aa5a1;height:1em;vertical-align:bottom}
 .aa-pdfwrap{position:fixed;left:-10000px;top:0;width:760px}.aa-pdfwrap .aa-paper{box-shadow:none;border-radius:0;border-top:0;padding:6px 20px}
-@media print{body,main{background:#fff!important}body *{visibility:hidden!important}#aaPaper,#aaPaper *{visibility:visible!important}#aaPaper{position:absolute;left:0;top:0;width:100%;box-shadow:none}.aa-sig .clr,.aa-pad .ph{display:none!important}}
+@media print{body,main{background:#fff!important}body *{visibility:hidden!important}#aaPaper,#aaPaper *,#spPaper,#spPaper *{visibility:visible!important}#aaPaper,#spPaper{position:absolute;left:0;top:0;width:100%;box-shadow:none}.aa-sig .clr,.aa-pad .ph{display:none!important}}
 .ccard{border-radius:24px;overflow:hidden;background:var(--surf3);box-shadow:0 10px 30px #0000001a;margin-top:18px}
 .chead{padding:16px 20px;color:#1b2422}
 .chead h3{font-size:24px}.chead p{margin:2px 0 0;font-size:15px;font-weight:600}
@@ -263,6 +281,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button role="tab" data-v="mx" aria-selected="false">Matriz ACT</button>
   <button role="tab" data-v="corpo" aria-selected="false">No corpo</button>
   <button role="tab" data-v="video" aria-selected="false">Vídeos</button>
+  <button role="tab" data-v="seg" aria-selected="false">Plano de segurança</button>
   <button role="tab" data-v="alta" aria-selected="false">Alta</button>
   <button role="tab" data-v="cartas" aria-selected="false">Cartas</button>
 </nav>
@@ -329,6 +348,43 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
       <div><div class="pf-piles" id="pfPiles"></div><div class="pf-card" id="pfCard"></div></div>
     </div>
     <div id="pfLog"></div>
+  </section>
+  <section id="v-seg" class="view">
+    <div><h2 class="sec">Plano de segurança</h2>
+    <p class="lead">Um plano construído aos poucos, ao longo das sessões, para usar nos momentos de crise. Vocês preenchem juntos, parte por parte; ele fica salvo no aparelho da terapeuta e, quando estiver pronto, vira um PDF para a pessoa guardar.</p></div>
+    <div class="card sp-mgr" id="spMgr" hidden>
+      <div class="sp-mgr-h"><h3>📁 Planos salvos neste aparelho</h3><span class="note" id="spSaveInfo"></span></div>
+      <label class="sp-nome"><span>Plano de</span><input id="spNome" data-spf="nome" maxlength="80" placeholder="Nome da pessoa"></label>
+      <ul class="sp-saved" id="spSaved"></ul>
+      <div class="row"><button type="button" id="spNew">＋ Novo plano</button><button type="button" id="spExport">⬇️ Baixar arquivo do plano</button><button type="button" id="spImport">⬆️ Abrir arquivo</button><input type="file" id="spFile" accept=".json,application/json" hidden></div>
+      <p class="note">Só você vê este quadro. O plano fica guardado apenas no navegador deste aparelho, não vai para a internet. Para continuar em outro aparelho (do tablet para o computador, por exemplo), baixe o arquivo aqui e abra lá. Prefira um aparelho protegido por senha.</p>
+    </div>
+    <ol class="aa-map sp-map" id="spMap"></ol>
+    <div class="sp-step" data-st="0"><div class="card">
+      <h3>1. Sinais de alerta</h3><p class="sp-q">Quais são as situações, as emoções ou os pensamentos que podem levar à ideação suicida?</p>
+      <p class="sp-tip">Para conversar: pense na última vez em que a crise apareceu. O que estava acontecendo antes? Onde você estava, o que sentiu, o que passou pela sua cabeça, o que notou no corpo?</p>
+      <ol class="sp-in"><li><input data-spf="w0" maxlength="200" placeholder="Situação, emoção ou pensamento"></li><li><input data-spf="w1" maxlength="200" placeholder="Situação, emoção ou pensamento"></li><li><input data-spf="w2" maxlength="200" placeholder="Situação, emoção ou pensamento"></li><li><input data-spf="w3" maxlength="200" placeholder="Situação, emoção ou pensamento"></li><li><input data-spf="w4" maxlength="200" placeholder="Situação, emoção ou pensamento"></li><li><input data-spf="w5" maxlength="200" placeholder="Situação, emoção ou pensamento"></li></ol><p class="note">Exemplos (toque para usar, depois ajuste com as palavras da pessoa):</p><div class="sp-exs" id="spExW"></div><label class="sp-done"><input type="checkbox" data-spdone="0"> Esta parte está pronta</label></div></div>
+    <div class="sp-step" data-st="1"><div class="card">
+      <h3>2. Estratégias de enfrentamento</h3><p class="sp-q">Entre 5 e 10 estratégias que possam ser usadas rapidamente para lidar com os pensamentos ou aliviar a crise.</p>
+      <h4>A. Quando estiver sozinho(a) <small>(recursos internos)</small></h4><ol class="sp-in"><li><input data-spf="a0" maxlength="200" placeholder="Algo que posso fazer sozinho(a)"></li><li><input data-spf="a1" maxlength="200" placeholder="Algo que posso fazer sozinho(a)"></li><li><input data-spf="a2" maxlength="200" placeholder="Algo que posso fazer sozinho(a)"></li><li><input data-spf="a3" maxlength="200" placeholder="Algo que posso fazer sozinho(a)"></li><li><input data-spf="a4" maxlength="200" placeholder="Algo que posso fazer sozinho(a)"></li></ol><div class="sp-exs" id="spExA"></div>
+      <h4>B. Quando envolver outras pessoas <small>(recursos sociais)</small></h4><ol class="sp-in" start="6"><li><input data-spf="b0" maxlength="200" placeholder="Algo que envolve outras pessoas ou lugares"></li><li><input data-spf="b1" maxlength="200" placeholder="Algo que envolve outras pessoas ou lugares"></li><li><input data-spf="b2" maxlength="200" placeholder="Algo que envolve outras pessoas ou lugares"></li><li><input data-spf="b3" maxlength="200" placeholder="Algo que envolve outras pessoas ou lugares"></li><li><input data-spf="b4" maxlength="200" placeholder="Algo que envolve outras pessoas ou lugares"></li></ol><div class="sp-exs" id="spExB"></div>
+      <p class="sp-tip">Para conversar: o que já ajudou antes, mesmo que um pouco? É algo que dá para fazer em poucos minutos, de dia ou de noite? O que poderia atrapalhar?</p><label class="sp-done"><input type="checkbox" data-spdone="1"> Esta parte está pronta</label></div></div>
+    <div class="sp-step" data-st="2"><div class="card">
+      <h3>3. Contatar outras pessoas</h3><p class="sp-tip">Para conversar: com quem você se sente à vontade para falar? Essa pessoa sabe que pode ser procurada? O telefone já está salvo no seu celular?</p>
+      <div class="sp-grid"><span class="sp-lab">Amigo(a)</span><input data-spf="frN" maxlength="80" placeholder="Nome"><input data-spf="frT" maxlength="40" placeholder="Telefone"><span class="sp-lab">Familiar</span><input data-spf="faN" maxlength="80" placeholder="Nome"><input data-spf="faT" maxlength="40" placeholder="Telefone"></div>
+      <p class="sp-fixed">💚 <b>CVV: 188</b>, ligação gratuita, 24 horas (também por chat em cvv.org.br)</p><label class="sp-done"><input type="checkbox" data-spdone="2"> Esta parte está pronta</label></div></div>
+    <div class="sp-step" data-st="3"><div class="card">
+      <h3>4. Contatar profissionais da saúde</h3>
+      <div class="sp-grid sp-g3"><span class="sp-lab">Psiquiatra</span><input data-spf="psqN" maxlength="80" placeholder="Nome"><input data-spf="psqT" maxlength="40" placeholder="Telefone"><input data-spf="psqH" maxlength="60" placeholder="Horário"><span class="sp-lab">Psicólogo(a)</span><input data-spf="psiN" maxlength="80" placeholder="Nome"><input data-spf="psiT" maxlength="40" placeholder="Telefone"><input data-spf="psiH" maxlength="60" placeholder="Horário"></div>
+      <label class="aa-f"><span>Telefone de emergência psiquiátrica</span><input data-spf="emg" maxlength="200" placeholder="Telefone ou serviço"></label>
+      <label class="aa-f"><span>Internações disponíveis na cidade</span><input data-spf="int" maxlength="200" placeholder="Hospitais ou serviços verificados"></label>
+      <p class="sp-fixed">🚑 <b>SAMU: 192</b> · ou ir ao pronto-socorro mais próximo</p><label class="sp-done"><input type="checkbox" data-spdone="3"> Esta parte está pronta</label></div></div>
+    <div class="sp-step" data-st="4">
+      <div class="aa-paper sp-paper" id="spPaper"><div id="spDoc"></div></div>
+      <div class="row aa-noprint" style="justify-content:center;margin-top:14px"><button class="pri" id="spPdf" type="button">📄 Baixar PDF</button><button id="spPrint" type="button">🖨️ Imprimir</button></div>
+      <p class="note aa-noprint" style="text-align:center">As linhas em branco aparecem no PDF para completar depois, à mão.</p>
+    </div>
+    <div class="row aa-nav aa-noprint"><button id="spPrev" type="button">← Voltar</button><button class="pri" id="spNext" type="button">Próximo →</button></div>
   </section>
   <section id="v-alta" class="view">
     <div><h2 class="sec">Alta terapêutica</h2>
@@ -637,7 +693,7 @@ const VIDS=[
 const VT={pres:'Presente',acei:'Aceitação',desf:'Desfusão',self:'Self',val:'Valores',acao:'Ação'};
 
 // ---------- estado ----------
-let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,bar:{k:'',order:[],cur:null,hist:[]}};
+let S={players:[{name:'Terapeuta'},{name:'Paciente'}],spin:null,used:{},custom:store.get('act-custom',[]),vals:{bin:{},aim:{}},leaves:[],mx:[],marks:[],video:null,anchor:'',lead:true,view:'hexa',hturn:0,pf:null,aa:null,sp:null,bar:{k:'',order:[],cur:null,hist:[]}};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('act-name',''),view='hexa',first=true;
 const pcol=p=>p?'var(--p1)':'var(--p0)';
 const nm=i=>esc(S.players[i]?.name||'');
@@ -1031,12 +1087,12 @@ $('aaNewAdd').onclick=aaAdd;$('aaNewTxt').addEventListener('keydown',e=>{if(e.ke
 $('aaPrev').onclick=()=>{S.aa.step=Math.max(0,S.aa.step-1);sync();aaV.scrollIntoView({behavior:'smooth'})};
 $('aaNext').onclick=()=>{S.aa.step=Math.min(4,S.aa.step+1);sync();aaV.scrollIntoView({behavior:'smooth'})};
 const aaLoad=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-async function aaPdf(){
-  const btn=$('aaPdf'),old=btn.textContent;btn.disabled=true;btn.textContent='Gerando o PDF…';let wrap=null;
+async function docPdf(btn,html,fname){
+  const old=btn.textContent;btn.disabled=true;btn.textContent='Gerando o PDF…';let wrap=null;
   try{
     if(!window.html2canvas)await aaLoad('https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js');
     if(!window.jspdf)await aaLoad('https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js');
-    wrap=document.createElement('div');wrap.className='aa-pdfwrap';wrap.innerHTML=`<div class="aa-paper">${aaDocHTML(true)}</div>`;document.body.appendChild(wrap);
+    wrap=document.createElement('div');wrap.className='aa-pdfwrap';wrap.innerHTML=`<div class="aa-paper">${html}</div>`;document.body.appendChild(wrap);
     await new Promise(r=>setTimeout(r,120));
     const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),PW=210,PH=297,M=14,W=PW-2*M;let y=M,first=true;
     for(const el of wrap.querySelectorAll('.aa-blk')){
@@ -1045,12 +1101,91 @@ async function aaPdf(){
       if(y+h>PH-M&&!first){pdf.addPage();y=M}
       pdf.addImage(cv.toDataURL('image/jpeg',.88),'JPEG',M+(W-w)/2,y,w,h);y+=h+4;first=false;
     }
-    const nm=(S.players[1].name||'paciente').normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
-    pdf.save(`plano-de-alta-${nm||'paciente'}.pdf`);
+    pdf.save(fname);
   }catch(err){alert('Não consegui gerar o PDF aqui. Vou abrir a impressão: escolha “Salvar como PDF”.');window.print()}
   finally{wrap&&wrap.remove();btn.disabled=false;btn.textContent=old}
 }
+const slug=t=>(t||'paciente').normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'paciente';
+const aaPdf=()=>docPdf($('aaPdf'),aaDocHTML(true),`plano-de-alta-${slug(S.players[1].name)}.pdf`);
 $('aaPdf').onclick=aaPdf;$('aaPrint').onclick=()=>window.print();
+
+// ---------- Plano de segurança ----------
+const SP_STEPS=[['⚠️','Sinais de alerta'],['🛟','Enfrentamento'],['📞','Pessoas'],['🏥','Profissionais'],['📄','Meu plano']];
+const SP_F=['nome','w0','w1','w2','w3','w4','w5','a0','a1','a2','a3','a4','b0','b1','b2','b3','b4','frN','frT','faN','faT','psqN','psqT','psqH','psiN','psiT','psiH','emg','int'];
+const SP_SEC=[['w0','w1','w2','w3','w4','w5'],['a0','a1','a2','a3','a4','b0','b1','b2','b3','b4'],['frN','frT','faN','faT'],['psqN','psqT','psiN','psiT','emg','int']];
+const SP_EXA=['Tomar um banho demorado','Sair para caminhar','Ouvir uma playlist que me acalma','Respirar devagar e ancorar no presente','Escrever o que estou sentindo','Assistir algo leve','Cuidar do meu animal','Rezar ou meditar','Segurar gelo ou lavar o rosto com água fria','Ler as minhas razões para viver'];
+const SP_EXB=['Ir a um lugar com pessoas (praça, café, shopping)','Ligar para alguém só para conversar','Visitar um(a) amigo(a)','Ficar perto de alguém da família','Participar de um grupo ou atividade','Mandar mensagem para alguém de confiança'];
+const SP_EXW=['Ficar sozinho(a) à noite','Brigas ou conflitos','Sentir que sou um peso','Desesperança','Vergonha intensa','Não conseguir dormir','Isolamento','Uso de álcool ou outras substâncias','Pensar que nada vai mudar','Datas difíceis'];
+const spNew=()=>({id:rid(),step:0,f:Object.assign(Object.fromEntries(SP_F.map(k=>[k,''])),{psqH:'horário comercial',psiH:'horário comercial'}),done:[false,false,false,false],date:new Date().toLocaleDateString('pt-BR')});
+function spClean(c){
+  const d=spNew();if(!c||typeof c!=='object')return d;
+  const f={};for(const k of SP_F){const v=c.f?.[k];f[k]=typeof v==='string'?v.slice(0,200):d.f[k]}
+  return {id:typeof c.id==='string'&&/^[\w-]{1,20}$/.test(c.id)?c.id:d.id,step:Math.max(0,Math.min(4,c.step|0)),f,done:[0,1,2,3].map(i=>!!(Array.isArray(c.done)&&c.done[i])),date:typeof c.date==='string'?c.date.slice(0,12):d.date};
+}
+if(!S.sp)S.sp=spNew();
+let spBuilt=false,spTimer=null,spSavedAt='';
+const spIsTera=()=>TERA&&me!==1;
+const spDB=()=>{const o=store.get('act-sp',{});return o&&typeof o==='object'?o:{}};
+const spHas=P=>SP_F.some(k=>k!=='nome'&&k!=='psqH'&&k!=='psiH'&&P.f[k].trim());
+function spSave(){
+  if(!spIsTera()||!spHas(S.sp))return;
+  const db=spDB(),P=S.sp;db[P.id]={nome:P.f.nome||S.players[1].name||'Sem nome',upd:Date.now(),d:P};store.set('act-sp',db);
+  spSavedAt=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});spList();
+}
+function spList(){
+  const box=$('spSaved');if(!box)return;
+  const db=spDB(),ids=Object.keys(db).sort((a,b)=>db[b].upd-db[a].upd);
+  $('spSaveInfo').textContent=spSavedAt?`✓ Salvo neste aparelho às ${spSavedAt}`:'O plano é salvo automaticamente neste aparelho enquanto vocês preenchem.';
+  box.innerHTML=ids.length?ids.map(id=>{const e=db[id],cur=id===S.sp.id;return `<li${cur?' class="cur"':''}><span><b>${esc(String(e.nome||'Sem nome'))}</b> · ${new Date(e.upd).toLocaleDateString('pt-BR')}${cur?' · <em>aberto agora</em>':''}</span><span>${cur?'':`<button type="button" data-spopen="${esc(id)}">Abrir</button>`}<button type="button" data-spdel="${esc(id)}" aria-label="Apagar">🗑️</button></span></li>`}).join(''):'<li class="note">Nenhum plano salvo ainda.</li>';
+}
+function spBuild(){
+  spBuilt=true;
+  $('spMap').innerHTML=SP_STEPS.map(([e,l],i)=>`<li><button type="button" data-spgo="${i}"><span class="ic">${e}</span><span class="lb">${l}</span><span class="ct"></span></button></li>`).join('');
+  const chips=(arr,tgt)=>arr.map(t=>`<button type="button" class="sp-ex" data-spex="${tgt}">${esc(t)}</button>`).join('');
+  $('spExW').innerHTML=chips(SP_EXW,'w');$('spExA').innerHTML=chips(SP_EXA,'a');$('spExB').innerHTML=chips(SP_EXB,'b');
+}
+function spBlank(v){return v?esc(v):'<span class="sp-ln"></span>'}
+function spDocHTML(){
+  const f=S.sp.f,nome=esc(f.nome||S.players[1].name||'');
+  const ol=(ks,start)=>`<ol class="sp-ol" start="${start}">${ks.map(k=>`<li>${spBlank(f[k])}</li>`).join('')}</ol>`;
+  const row=(lab,v)=>`<p class="sp-row"><b>${lab}</b> ${spBlank(v)}</p>`;
+  return `<div class="aa-blk aa-cover"><div class="aa-logo">🛟</div><h2>Meu plano de segurança</h2>${nome?`<p><b>${nome}</b></p>`:''}<p class="aa-meta">Construído em psicoterapia · ${esc(S.sp.date)}</p><p class="sp-use">Use este plano passo a passo, na ordem. Se um passo não ajudar, siga para o próximo.</p></div>`+
+  `<div class="aa-blk"><h3>1. Sinais de alerta</h3><p class="note">Situações, emoções ou pensamentos que podem levar à ideação suicida.</p>${ol(SP_SEC[0],1)}</div>`+
+  `<div class="aa-blk"><h3>2. Estratégias de enfrentamento</h3><p class="note">O que posso fazer rapidamente para lidar com os pensamentos ou aliviar a crise.</p><h4>A. Quando estiver sozinho(a) (recursos internos)</h4>${ol(['a0','a1','a2','a3','a4'],1)}</div><div class="aa-blk"><h4>B. Quando envolver outras pessoas (recursos sociais)</h4>${ol(['b0','b1','b2','b3','b4'],6)}</div>`+
+  `<div class="aa-blk"><h3>3. Contatar outras pessoas</h3>${row('Amigo(a):',[f.frN,f.frT].filter(Boolean).join(' · '))}${row('Familiar:',[f.faN,f.faT].filter(Boolean).join(' · '))}<p class="sp-row sp-fix"><b>CVV (Centro de Valorização da Vida):</b> 188 · ligação gratuita, 24 horas · também por chat em cvv.org.br</p></div>`+
+  `<div class="aa-blk"><h3>4. Contatar profissionais da saúde</h3>${row('Psiquiatra:',[f.psqN,f.psqT,f.psqT&&f.psqH?`(${f.psqH})`:''].filter(Boolean).join(' · '))}${row('Psicólogo(a):',[f.psiN,f.psiT,f.psiT&&f.psiH?`(${f.psiH})`:''].filter(Boolean).join(' · '))}${row('Emergência psiquiátrica:',f.emg)}${row('Internações disponíveis na cidade:',f.int)}<p class="sp-row sp-fix"><b>Emergência:</b> SAMU 192 · ou ir ao pronto-socorro mais próximo</p></div>`;
+}
+function renderSp(){
+  if(!spBuilt)spBuild();
+  const P=S.sp,f=P.f;
+  document.querySelectorAll('#spMap [data-spgo]').forEach(b=>{const i=+b.dataset.spgo;b.removeAttribute('aria-current');if(i===P.step)b.setAttribute('aria-current','step');
+    b.classList.toggle('done',i<4&&P.done[i]);const ct=b.querySelector('.ct');if(i<4){const ks=SP_SEC[i];ct.textContent=P.done[i]?'pronto ✓':`${ks.filter(k=>f[k].trim()).length}/${ks.length}`}else ct.textContent=''});
+  document.querySelectorAll('#v-seg .sp-step').forEach(d=>d.classList.toggle('on',+d.dataset.st===P.step));
+  document.querySelectorAll('#v-seg [data-spf]').forEach(el=>aaSet(el,f[el.dataset.spf]));
+  document.querySelectorAll('#v-seg [data-spdone]').forEach(el=>el.checked=P.done[+el.dataset.spdone]);
+  $('spPrev').hidden=P.step===0;$('spNext').hidden=P.step===4;
+  if(P.step===4)$('spDoc').innerHTML=spDocHTML();
+  $('spMgr').hidden=!spIsTera();
+  if(spIsTera()){if(!f.nome&&connected&&S.players[1].name&&S.players[1].name!=='Paciente'){f.nome=S.players[1].name;aaSet($('spNome'),f.nome)}clearTimeout(spTimer);spTimer=setTimeout(spSave,700);if(!spList._d){spList._d=1;spList()}}
+}
+const spV=$('v-seg');
+spV.addEventListener('click',e=>{
+  const P=S.sp,t=e.target;let b;
+  if(b=t.closest('[data-spgo]')){P.step=+b.dataset.spgo;sync();return}
+  if(b=t.closest('[data-spex]')){const g=b.dataset.spex,ks=g==='w'?SP_SEC[0]:g==='a'?['a0','a1','a2','a3','a4']:['b0','b1','b2','b3','b4'],tx=b.textContent;
+    if(ks.some(k=>P.f[k]===tx))return;const k=ks.find(k=>!P.f[k].trim());if(!k){b.classList.add('full');setTimeout(()=>b.classList.remove('full'),600);return}P.f[k]=tx;sync();return}
+  if(b=t.closest('[data-spopen]')){const d=spDB()[b.dataset.spopen];if(!d)return;spSave();S.sp=spClean(d.d);spSavedAt='';sync();spList();return}
+  if(b=t.closest('[data-spdel]')){const db=spDB(),id=b.dataset.spdel;if(!db[id]||!confirm(`Apagar o plano de ${db[id].nome} deste aparelho? Isso não pode ser desfeito.`))return;delete db[id];store.set('act-sp',db);if(id===S.sp.id){S.sp=spNew();spSavedAt='';sync()}spList();return}
+});
+spV.addEventListener('input',e=>{const el=e.target;if(el.dataset.spf){S.sp.f[el.dataset.spf]=el.value.slice(0,200);sync()}else if(el.dataset.spdone){S.sp.done[+el.dataset.spdone]=el.checked;sync()}});
+$('spPrev').onclick=()=>{S.sp.step=Math.max(0,S.sp.step-1);sync();spV.scrollIntoView({behavior:'smooth'})};
+$('spNext').onclick=()=>{S.sp.step=Math.min(4,S.sp.step+1);sync();spV.scrollIntoView({behavior:'smooth'})};
+$('spNew').onclick=()=>{if(spHas(S.sp))spSave();S.sp=spNew();spSavedAt='';sync();spList()};
+$('spExport').onclick=()=>{const P=S.sp,blob=new Blob([JSON.stringify({tipo:'plano-de-seguranca',v:1,plano:P},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`plano-de-seguranca-${slug(P.f.nome||S.players[1].name)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+$('spImport').onclick=()=>$('spFile').click();
+$('spFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const j=JSON.parse(await file.text());if(!j||j.tipo!=='plano-de-seguranca')throw 0;if(spHas(S.sp))spSave();S.sp=spClean(j.plano);spSavedAt='';sync();spSave()}catch{alert('Esse arquivo não parece ser um plano de segurança salvo por este site.')}};
+$('spPdf').onclick=()=>docPdf($('spPdf'),spDocHTML(),`plano-de-seguranca-${slug(S.sp.f.nome||S.players[1].name)}.pdf`);
+$('spPrint').onclick=()=>window.print();
 
 // ---------- Baralho ----------
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1091,7 +1226,7 @@ function effects(){
   if(S.anchor&&S.anchor!==seen.anchor){seen.anchor=S.anchor;showAnchor()}
   if(S.bar.cur&&S.bar.cur.id!==seen.bar){seen.bar=S.bar.cur.id;barAnim=S.bar.cur.id}
 }
-function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
+function render(){selTabs();renderHexa();renderBar();renderPf();renderAa();renderSp();renderVals();renderLeaves();renderMx();renderBody();renderVideo();renderCards();netUI()}
 function sync(){effects();render();send()}
 
 // ---------- conexão (PeerJS, direta entre navegadores) ----------
@@ -1113,7 +1248,7 @@ function clean(s){
   s.custom=A(s.custom);s.leaves=A(s.leaves);s.mx=A(s.mx);s.marks=A(s.marks);
   if(!s.vals||typeof s.vals!=='object')s.vals={bin:{},aim:{}};s.vals.bin=s.vals.bin||{};s.vals.aim=s.vals.aim||{};
   if(s.video&&!VK[s.video.id])s.video=null;if(s.spin&&!P[s.spin.cat])s.spin=null;s.hturn=s.hturn===1?1:0;{const b=s.bar&&typeof s.bar==='object'?s.bar:{};s.bar={k:b.k==='mix'||P[b.k]?b.k:'',order:A(b.order).filter(x=>Array.isArray(x)&&P[x[0]]),cur:b.cur&&typeof b.cur==='object'&&P[b.cur.cat]&&typeof b.cur.text==='string'?b.cur:null,hist:A(b.hist).filter(x=>x&&P[x.cat]&&typeof x.text==='string').slice(-40)}}if(s.spin)s.spin.by=s.spin.by===1?1:0;
-  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);
+  s.pf=pfClean(s.pf);s.aa=aaClean(s.aa);s.sp=spClean(s.sp);
   return s;
 }
 let lastCode='',fresh=false,TERA=store.get('act-tera',false)===true;
