@@ -107,6 +107,9 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .pf-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pf-three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media (max-width:640px){.pf-two,.pf-three{grid-template-columns:1fr}}
 .pf-f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;margin:6px 0}
+.pf-cfg{background:#fff8e1;border:2px dashed #e0b030;border-radius:14px;padding:8px 12px;margin-bottom:10px;color:#2b2b2b}.pf-cfg summary{cursor:pointer;font-weight:800}.pf-cfg small{font-weight:700;color:#8a6d1a}
+.pf-cfgl{display:flex;flex-wrap:wrap;gap:6px}.pf-cfgl .chip{min-height:36px;padding:4px 12px;font-size:14px;background:#fff;border:2px solid #d8d0b0;opacity:.55;text-decoration:line-through;border-radius:999px;color:#2b2b2b}.pf-cfgl .chip[aria-pressed=true]{opacity:1;text-decoration:none;border-color:#36b37e;background:#e8f8ef}
+[hidden].pf-cfg{display:none}
 .pf-piles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 @media (max-width:900px){.pf-piles{grid-template-columns:repeat(3,1fr)}}
 .pf-pile{border-radius:14px;min-height:104px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#1b2422;font-size:13px;line-height:1.15;text-align:center;box-shadow:3px 3px 0 #1b242233,6px 6px 0 #fff,8px 8px 0 #1b242233;margin:0 8px 8px 0}
@@ -553,7 +556,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
         <p id="pfMsg" class="pf-msg"></p>
         <div class="pf-one"><label class="pf-f"><span>Nome para a voz crítica</span><input id="pfName" maxlength="24" placeholder="Crítico"></label><label class="pf-f"><span>Em direção a… (valor)</span><input id="pfDest" maxlength="60" placeholder="Ex.: viver com mais leveza"></label></div>
       </div>
-      <div><div class="pf-piles" id="pfPiles"></div><div class="pf-card" id="pfCard"></div></div>
+      <div><details class="pf-cfg" id="pfCfg"><summary>⚙️ Montes desta sessão <small>(só você vê)</small></summary><p class="note" style="margin:4px 0 8px">Toque para mostrar ou esconder um monte para o paciente.</p><div class="pf-cfgl" id="pfCfgL"></div></details><div class="pf-piles" id="pfPiles"></div><div class="pf-card" id="pfCard"></div></div>
     </div>
     <div id="pfLog"></div>
   </section>
@@ -1348,7 +1351,7 @@ const PF={
  refl:{n:'Reflexão',e:'💬',c:'#ffc2d6',items:['Quando você aprendeu que errar não era permitido? Quem ensinou isso?','O que você teme que aconteça se baixar seus padrões em 10%?','O seu valor como pessoa depende do seu desempenho? De onde vem essa ideia?','Quais são os custos do perfeccionismo hoje: sono, saúde, relações, prazer?','O que o perfeccionismo te dá? Do que ele tenta te proteger?','Você adia tarefas importantes? O que acontece um pouco antes de adiar?','Como você trata os seus erros? E os erros de quem você ama?','Como você comemora as suas conquistas, se comemora?','Onde a ansiedade aparece no seu corpo quando sente que precisa ser perfeito(a)?','O que seria “bom o suficiente” numa área importante da sua vida?','Se a sua voz crítica fosse uma pessoa, quem seria? Como ela fala com você?','O que você faria diferente se não tivesse medo de errar?','Você consegue descansar sem culpa? O que a culpa diz quando você para?','Quem você seria sem as suas conquistas?','Que regras você segue que talvez já não te sirvam?','O que você diria ao seu eu mais jovem sobre errar?','Pare um minuto: o que você nota agora com os cinco sentidos, enquanto a voz crítica fala?','Você é os seus pensamentos ou quem percebe os pensamentos? O que muda ao notar isso?','Que tipo de pessoa você quer ser diante dos próprios erros?','Quando foi a última vez que você fez algo importante mesmo sem se sentir pronto(a)?']},
 };
 const PFK=Object.keys(PF),PF_STEPS=12;
-const pfNew=()=>({used:{},cur:null,done:0,cname:'',dest:'',d:{},log:[],fx:null});
+const pfNew=()=>({off:[],used:{},cur:null,done:0,cname:'',dest:'',d:{},log:[],fx:null});
 const PFD=()=>({mode:'act',serve:'',appr:5,wv:'',feel:'',notice:'',ctrl:'',ctrlc:'',body:'',space:'',ev1:'',ev2:'',alt:'',b0:8,b1:5,story:'',f0:8,f1:4,tech:-1,friend:'',kind:'',m:[[],[]],rev:false,ph:0,pred:'',pb:7,anx0:6,when:'',real:'',anx1:4,learn:'',val:'',does:'',cost:5,step:'',s0:8,s1:5,s2:2,worst:'',best:'',likely:'',cope:'',will:5});
 const PF_TXT=['serve','wv','feel','notice','ctrl','ctrlc','body','space','ev1','ev2','alt','story','friend','kind','pred','when','real','learn','val','does','step','worst','best','likely','cope'],PF_NUM=['appr','b0','b1','f0','f1','pb','anx0','anx1','cost','s0','s1','s2','will'];
 function pfClean(c){
@@ -1361,7 +1364,8 @@ function pfClean(c){
   for(const k of PF_NUM)if(Number.isFinite(+d0[k]))d[k]=Math.max(0,Math.min(10,Math.round(+d0[k])));
   d.mode=['act','work','auto'].includes(d0.mode)?d0.mode:'act';d.tech=Number.isInteger(d0.tech)&&PF_TECH[d0.tech]?d0.tech:-1;
   d.m=[0,1].map(i=>A(A(d0.m)[i]).filter(k=>PF_DIST[k]));d.rev=!!d0.rev;d.ph=d0.ph===1?1:0;
-  return {used,cur,done:Math.max(0,Math.min(999,c.done|0)),cname:str(c.cname,24),dest:str(c.dest,60),d,log:A(c.log).filter(x=>x&&PF[x.t]&&typeof x.s==='string').slice(-30).map(x=>({t:x.t,s:x.s.slice(0,300)})),fx:c.fx&&['thx','toon'].includes(c.fx.k)?{k:c.fx.k,id:str(c.fx.id,12)}:null};
+  const off=A(c.off).filter(k=>PFK.includes(k));
+  return {off:off.length<PFK.length?off:[],used,cur,done:Math.max(0,Math.min(999,c.done|0)),cname:str(c.cname,24),dest:str(c.dest,60),d,log:A(c.log).filter(x=>x&&PF[x.t]&&typeof x.s==='string').slice(-30).map(x=>({t:x.t,s:x.s.slice(0,300)})),fx:c.fx&&['thx','toon'].includes(c.fx.k)?{k:c.fx.k,id:str(c.fx.id,12)}:null};
 }
 if(!S.pf)S.pf=pfNew();
 const pfCN=()=>S.pf.cname.trim()||'Crítico';
@@ -1415,7 +1419,9 @@ function renderPf(){
   $('pmMouth').setAttribute('d',{angry:'M-16 20 Q0 8 16 20',neutral:'M-14 17 L14 17',relaxed:'M-16 14 Q0 26 16 14'}[st]);
   $('pfSay').textContent=pmOver&&Date.now()<pmOver.until?pmOver.t:say;$('pfSay').parentNode.classList.toggle('toon',!!(pmOver&&Date.now()<pmOver.until&&pmOver.toon));
   $('pfMsg').textContent=X.done>=PF_STEPS?`Chegamos! A voz “${cn}” veio junto o caminho todo, e mesmo assim deu para andar.`:X.done?`${X.done} passo${X.done>1?'s':''}. A voz “${cn}” continua falando, e você continua andando.`:`Você não precisa calar a voz “${cn}” para seguir na direção do que importa.`;
-  $('pfPiles').innerHTML=PFK.map(k=>{const T=PF[k],left=T.items.length-(X.used[k]||[]).length;return `<button type="button" class="pf-pile" data-pfpile="${k}" style="background:${T.c}"${cu?' disabled':''}><span class="e">${T.e}</span><b>${T.n}</b><small>${left||T.items.length} cartas</small></button>`}).join('');
+  if(!Array.isArray(X.off))X.off=[];const cfg=$('pfCfg');cfg.hidden=role==='guest';
+  if(!cfg.hidden)$('pfCfgL').innerHTML=PFK.map(k=>`<button type="button" class="chip" data-pfoff="${k}" aria-pressed="${!X.off.includes(k)}">${PF[k].e} ${PF[k].n}</button>`).join('');
+  $('pfPiles').innerHTML=PFK.filter(k=>!X.off.includes(k)).map(k=>{const T=PF[k],left=T.items.length-(X.used[k]||[]).length;return `<button type="button" class="pf-pile" data-pfpile="${k}" style="background:${T.c}"${cu?' disabled':''}><span class="e">${T.e}</span><b>${T.n}</b><small>${left||T.items.length} cartas</small></button>`}).join('');
   const key=cu?cu.id+'|'+X.d.rev+'|'+X.d.ph+'|'+X.d.mode:'none';
   if(key!==pfKey){pfKey=key;pfBuild()}
   const d=X.d,box=$('pfCard');
@@ -1430,7 +1436,8 @@ const pfV=$('v-perf');
 pfV.addEventListener('click',e=>{
   const X=S.pf;let b;
   if(b=e.target.closest('[data-pmfx]')){X.fx={k:b.dataset.pmfx,id:rid()};sync();return}
-  if(b=e.target.closest('[data-pfpile]')){if(X.cur)return;const k=b.dataset.pfpile,n=PF[k].items.length;let used=X.used[k]||[];let free=[...Array(n).keys()].filter(i=>!used.includes(i));if(!free.length){used=[];free=[...Array(n).keys()]}const i=pick(free);X.used[k]=used.concat(i);X.cur={t:k,i,id:rid(),by:connected?me:0};X.d=PFD();sync();return}
+  if(b=e.target.closest('[data-pfoff]')){if(role==='guest')return;const k=b.dataset.pfoff,o=X.off||[];if(o.includes(k))X.off=o.filter(x=>x!==k);else if(PFK.length-o.length>1)X.off=o.concat(k);sync();return}
+  if(b=e.target.closest('[data-pfpile]')){if(X.cur||(X.off||[]).includes(b.dataset.pfpile))return;const k=b.dataset.pfpile,n=PF[k].items.length;let used=X.used[k]||[];let free=[...Array(n).keys()].filter(i=>!used.includes(i));if(!free.length){used=[];free=[...Array(n).keys()]}const i=pick(free);X.used[k]=used.concat(i);X.cur={t:k,i,id:rid(),by:connected?me:0};X.d=PFD();sync();return}
   if(b=e.target.closest('[data-pfmode]')){X.d.mode=b.dataset.pfmode;sync();return}
   if(b=e.target.closest('[data-pftech]')){const i=+b.dataset.pftech;X.d.tech=X.d.tech===i?-1:i;sync();return}
   if(b=e.target.closest('[data-pftrap]')){const k=b.dataset.pftrap,p=connected?me:0,m=X.d.m[p];X.d.m[p]=m.includes(k)?m.filter(x=>x!==k):m.concat(k);sync();return}

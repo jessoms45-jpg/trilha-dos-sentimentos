@@ -226,6 +226,8 @@ body.teen .al-chip[aria-pressed=true]{background:#eef0ff;border-color:#5b5fd6;bo
 body.teen .al-own{background:#e9e8fb}
 body.teen .al-wxp button[aria-pressed=true]{background:#e3e4fb;box-shadow:0 0 0 2px #5b5fd6;color:#16181d}
 body.teen .prom .bx{border-width:2px;border-radius:6px}
+.ax-cfg{background:#fff8e1;border:2px dashed #e0b030;border-radius:14px;padding:8px 12px;margin-bottom:10px}.ax-cfg summary{cursor:pointer;font-weight:800}.ax-cfg small{font-weight:700;color:#8a6d1a}
+.ax-cfgl{display:flex;flex-wrap:wrap;gap:6px}.ax-cfgl .chip{color:#1d2b2e!important;min-height:36px;padding:4px 12px;font-size:14px;background:#fff;border:2px solid #d8d0b0;opacity:.55;text-decoration:line-through}.ax-cfgl .chip[aria-pressed=true]{opacity:1;text-decoration:none;border-color:#36b37e;background:#e8f8ef}
 #v-cm{gap:14px;align-content:start}#v-cm [hidden]{display:none!important}
 .cm-pick{display:flex;flex-wrap:wrap;gap:8px}.cm-pick button{border-radius:999px;min-height:44px;font-weight:800;color:#1d2b2e;background:var(--surf2);border:0;padding:6px 16px}.cm-pick button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
 .cm-table{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start}@media (max-width:700px){.cm-table{grid-template-columns:minmax(0,1fr)}}
@@ -477,6 +479,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button role="tab" data-v="trilha" data-trail="teen" aria-selected="false">Trilha Papo Reto (16+)</button>
   <button role="tab" data-v="cm" aria-selected="false">Cartas na mesa (16+)</button>
   <button role="tab" data-v="exig" aria-selected="false">Bom o suficiente</button>
+  <button role="tab" data-v="exig" data-var="teen" aria-selected="false">Bom o suficiente (15+)</button>
   <button role="tab" data-v="self" aria-selected="false">Meu Self</button>
   <button role="tab" data-v="emo" aria-selected="false">Que emoção é essa?</button>
   <button role="tab" data-v="video" aria-selected="false">Vídeos</button>
@@ -544,7 +547,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 
   <section id="v-exig" class="view">
     <div class="ax-top"><div><h2 class="sec">Bom o suficiente</h2>
-      <p class="lead" style="margin:0">Dentro da gente às vezes mora uma voz que cobra tudo perfeito: o <b id="axNm1">Exigente</b>. Cada carta que vocês trabalham faz ele ficar um pouquinho menor.</p></div>
+      <p class="lead" style="margin:0" data-tt="Às vezes mora dentro da gente uma voz que cobra perfeição em tudo: nota, vestibular, aparência, redes sociais. É o <b id=&quot;axNm1&quot;>Exigente</b>. Cada carta que vocês trabalham deixa essa voz um pouco menor.">Dentro da gente às vezes mora uma voz que cobra tudo perfeito: o <b id="axNm1">Exigente</b>. Cada carta que vocês trabalham faz ele ficar um pouquinho menor.</p></div>
       <div class="cv-turn" id="axTurn" aria-live="polite"></div></div>
     <div class="ax-grid">
       <div class="ax-stage">
@@ -567,6 +570,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
         <div class="ax-meter"><span>Tamanho do <b id="axNm2">Exigente</b></span><div class="bar"><i id="axBar"></i></div></div>
       </div>
       <div class="ax-right">
+        <details class="ax-cfg" id="axCfg"><summary>⚙️ Montes desta sessão <small>(só você vê)</small></summary><p class="note" style="margin:4px 0 8px">Toque para mostrar ou esconder um monte para o paciente.</p><div class="ax-cfgl" id="axCfgL"></div></details>
         <div class="ax-piles" id="axPiles"></div>
         <div class="ax-card" id="axCard"></div>
       </div>
@@ -1310,7 +1314,7 @@ const AX_TRAP={
  comp:['🪞','Comparação','Mede o próprio valor olhando para os outros.'],
  rotulo:['🏷️','Rótulo','Cola uma etiqueta: “sou burro(a)”, “sou um fracasso”.'],
 };
-const AX={
+const AX_K={
  voz:{n:'Voz Exigente',e:'🗣️',c:'#c9bbff',items:[
   ['Se eu não tirar 10, é porque eu não sou inteligente.',['Uma nota mostra como foi uma prova, não quem eu sou.','Eu me esforcei, e isso já conta muito.','Tirar 8 também é aprender bastante.']],
   ['Errei na frente da turma. Todo mundo vai lembrar disso para sempre.',['A maioria das pessoas está pensando nas próprias coisas.','Todo mundo erra na frente dos outros às vezes.','Amanhã já vai ter outra novidade.']],
@@ -1357,17 +1361,66 @@ const AX={
   'O que é ansiedade para você? Onde ela aparece no seu corpo?','O que acontece no seu corpo antes de uma prova ou de uma apresentação?','Quem te cobra mais: você mesmo(a) ou as outras pessoas?','O que você sente quando erra alguma coisa?','Tem alguma coisa que você evita fazer por medo de não ficar bom?','Você já deixou uma tarefa para depois porque tinha medo de não fazer perfeito?','O que é “bom o suficiente” para você?','Quando você faz algo bem, você comemora ou já pensa no próximo desafio?','Como os adultos da sua casa reagem quando você erra? E como você gostaria que reagissem?','Se a sua cobrança fosse um personagem, como ela seria?','O que você faz quando uma preocupação não vai embora?','Quando você descansa, você consegue relaxar ou fica pensando no que falta fazer?','Conta uma coisa que você aprendeu errando.','Você conhece alguém (ou um personagem) que errou muito antes de conseguir?','O que você diria para um(a) amigo(a) que está se cobrando demais?',
  ]},
 };
-const AXK=Object.keys(AX),AX_MAX=12;
-const axNew=()=>({used:{},cur:null,turn:0,done:0,mname:'',d:{},log:[]});
+const AX_T={
+ voz:{n:'Voz Exigente',e:'🗣️',c:'#c9bbff',items:[
+  ['Se eu não passar no vestibular de primeira, minha vida acabou.',['Muita gente entra na faculdade na segunda ou terceira tentativa.','Um caminho mais longo ainda é um caminho.','A minha vida é bem maior do que uma prova.']],
+  ['Postei uma foto e teve pouca curtida. Ninguém gosta de mim.',['Curtida mede algoritmo, não o meu valor.','Quem gosta de mim mostra isso de outros jeitos.','Posso postar porque eu gosto, não para ser aprovado(a).']],
+  ['Se eu não tirar nota máxima, vou decepcionar todo mundo.',['Quem gosta de mim não gosta por causa das minhas notas.','Posso conversar sobre o que esperam de mim.','Fazer o meu possível já é muito.']],
+  ['Eu tenho que ser bom(boa) em tudo: escola, esporte, aparência, redes sociais.',['Ninguém dá conta de tudo ao mesmo tempo.','Posso escolher o que é mais importante agora.','Ser gente não é ser uma máquina de resultados.']],
+  ['Todo mundo já sabe o que quer da vida, menos eu.',['Muita gente só parece ter certeza.','Não saber ainda faz parte dessa idade.','Posso experimentar coisas e descobrir aos poucos.']],
+  ['A pessoa visualizou e não respondeu. Com certeza eu fiz alguma coisa errada.',['Talvez ela só esteja ocupada.','Estou tentando adivinhar o que ela pensa.','Posso esperar, ou perguntar, em vez de adivinhar.']],
+  ['Não vou entregar o trabalho porque ainda não está perfeito.',['Entregar bem feito é melhor do que não entregar.','Perfeito não existe; pronto existe.','Posso receber um retorno e melhorar depois.']],
+  ['Se eu falar na aula e errar, vão me zoar para sempre.',['As pessoas esquecem bem mais rápido do que eu imagino.','Quem zoa o erro dos outros também erra.','Arriscar falar é um jeito de crescer.']],
+  ['Fiz uma coisa errada, então eu sou uma pessoa ruim.',['Um erro é uma atitude, não quem eu sou.','Posso reparar e aprender com isso.','Pessoas boas também erram.']],
+  ['Não posso parar de estudar nem no fim de semana.',['Descansar também faz parte de render bem.','O cérebro precisa de pausa para guardar o que aprendeu.','Tenho direito a ter vida fora da escola.']],
+  ['O meu corpo tinha que ser igual ao das pessoas que eu sigo.',['As fotos da internet são escolhidas, editadas e com filtro.','O meu corpo merece cuidado, não cobrança.','Posso seguir perfis que me fazem bem.']],
+  ['Se eu pedir ajuda, vão perceber que eu não dou conta.',['Pedir ajuda é uma habilidade, não um defeito.','Todo mundo que chega longe teve ajuda.','Não dar conta de tudo sozinho(a) é normal.']],
+ ]},
+ det:{n:'Detetive',e:'🔍',c:'#9fd8ff',items:[
+  ['A Júlia viu nos stories que os amigos saíram sem ela e pensou: “Ninguém gosta de mim. Vou ficar sozinha para sempre.”',['mente','catas','tudo']],
+  ['O Rafa tirou 8,5 no simulado e pensou: “Com essa nota eu nunca vou passar em nada.”',['bola','catas','esconde']],
+  ['A Lara foi elogiada pela apresentação e pensou: “Foi sorte. Na próxima vão descobrir que eu não sei nada.”',['esconde','bola']],
+  ['O Caio pensou: “Eu tenho que estudar 8 horas por dia, senão sou um preguiçoso.”',['tenho','rotulo']],
+  ['A Manu viu que uma colega passou em Medicina e pensou: “Ela é muito melhor do que eu. Eu não vou ser ninguém.”',['comp','catas']],
+  ['O Enzo errou um passe no jogo e pensou: “Estraguei o campeonato inteiro.”',['lupa','catas']],
+  ['A amiga da Bruna visualizou a mensagem e não respondeu. A Bruna pensou: “Ela está brava comigo.”',['mente']],
+  ['O Leo pensou: “Ou eu passo na federal, ou é melhor nem fazer faculdade.”',['tudo']],
+  ['A Carol deixou uma questão em branco e pensou: “Eu sou muito burra.”',['rotulo','lupa']],
+  ['O Igor pensou: “Se eu não for o melhor da turma, os meus pais vão se arrepender de investir em mim.”',['bola','mente','tenho']],
+ ]},
+ exp:{n:'Experimento do imperfeito',e:'🧪',c:'#b8f0c8',items:[
+  'Mande uma mensagem simples para alguém (tipo “lembrei de você”) sem reler antes de enviar.',
+  'Escreva um parágrafo sobre o seu dia em 2 minutos, sem apagar nada.',
+  'Faça um desenho em 20 segundos e mostre do jeito que ficou.',
+  'Tire uma selfie sem filtro, sem repetir, e mostre para a psicóloga.',
+  'Responda a uma pergunta de conhecimentos gerais só no chute.',
+  'Diga em voz alta uma opinião sua, sem explicar nem justificar.',
+  'Deixe uma notificação do celular sem abrir até o fim da sessão.',
+  'Fale uma frase em inglês (ou outra língua) do jeito que sair, sem se preocupar com os erros.',
+  'Diga “não sei” para uma pergunta da psicóloga, de propósito.',
+  'Faça uma lista de 3 coisas para esta semana e marque uma delas como “se der, deu”.',
+ ]},
+ lupa:{n:'Tamanho do problema',e:'📏',c:'#ffd39a',items:[
+  'Tirei uma nota baixa no simulado.','Esqueci uma parte da apresentação do trabalho.','Alguém me deixou no vácuo.','Postei uma coisa e me arrependi.','Não fui chamado(a) para um rolê.','Errei uma questão fácil na prova.','Falei uma coisa sem noção no grupo da sala.','Não passei numa seleção ou num teste.','Perdi o prazo de um trabalho.',
+ ]},
+ conv:{n:'Conversa',e:'💬',c:'#ffc2d6',items:[
+  'Quem te cobra mais hoje: você, a escola, a família ou a internet?','Onde a ansiedade aparece no seu corpo antes de uma prova ou de um momento importante?','Como o vestibular ou o futuro aparecem nos seus pensamentos?','Quando se comparar com as pessoas nas redes te faz mal?','O que é “bom o suficiente” numa prova? E em outras partes da sua vida?','Tem alguma coisa que você evita começar por medo de não ficar bom?','Como você reage quando alguém te elogia?','O que você faz quando uma preocupação não sai da cabeça à noite?','Você consegue descansar sem culpa?','Qual expectativa dos outros pesa mais em você?','Se a sua autocobrança tivesse um perfil nas redes, o que ela postaria?','Conta um erro que te ensinou alguma coisa importante.','O que você diria para um(a) amigo(a) que estivesse se cobrando como você?','Quem você admira e errou muito no caminho?','O que mudaria na sua semana se você se cobrasse 20% menos?',
+ ]},
+};
+let AX=AX_K,axTeen=false;
+function axVar(teen){teen=!!teen;if(teen===axTeen)return;axTeen=teen;AX=teen?AX_T:AX_K;axKey='';varTexts($('v-exig'),teen)}
+const AXK=Object.keys(AX_K),AX_MAX=12;
+const axNew=v=>({v:v==='teen'?'teen':'',off:[],used:{},cur:null,turn:0,done:0,mname:'',d:{},log:[]});
 const AXD=()=>({txt:'',pick:-1,m:[[],[]],rev:false,ph:0,pred:'',b:5,a:5,real:'',s0:8,s1:5,s2:2,friend:''});
 function axClean(c){
   if(!c||typeof c!=='object')return axNew();
+  axVar(c.v==='teen');
   const A=v=>Array.isArray(v)?v:[],str=(v,n)=>typeof v==='string'?v.slice(0,n):'',num=(v,d)=>Number.isFinite(+v)?Math.max(0,Math.min(10,Math.round(+v))):d;
   const used={};for(const k of AXK)used[k]=A(c.used?.[k]).filter(Number.isInteger);
   let cur=null;if(c.cur&&AX[c.cur.t]&&Number.isInteger(c.cur.i)&&AX[c.cur.t].items[c.cur.i]!=null)cur={t:c.cur.t,i:c.cur.i,id:str(c.cur.id,12),by:c.cur.by===1?1:0};
   const d0=c.d&&typeof c.d==='object'?c.d:{},D=AXD();
   const d={txt:str(d0.txt,200),pick:Number.isInteger(d0.pick)?d0.pick:-1,m:[0,1].map(i=>A(A(d0.m)[i]).filter(k=>AX_TRAP[k])),rev:!!d0.rev,ph:Math.max(0,Math.min(2,d0.ph|0)),pred:str(d0.pred,200),b:num(d0.b,D.b),a:num(d0.a,D.a),real:str(d0.real,200),s0:num(d0.s0,D.s0),s1:num(d0.s1,D.s1),s2:num(d0.s2,D.s2),friend:str(d0.friend,200)};
-  return {used,cur,turn:c.turn===1?1:0,done:Math.max(0,Math.min(99,c.done|0)),mname:str(c.mname,20),d,log:A(c.log).filter(x=>x&&AX[x.t]&&typeof x.s==='string').slice(-30).map(x=>({t:x.t,s:x.s.slice(0,240)}))};
+  const off=A(c.off).filter(k=>AXK.includes(k));return {v:c.v==='teen'?'teen':'',off:off.length<AXK.length?off:[],used,cur,turn:c.turn===1?1:0,done:Math.max(0,Math.min(99,c.done|0)),mname:str(c.mname,20),d,log:A(c.log).filter(x=>x&&AX[x.t]&&typeof x.s==='string').slice(-30).map(x=>({t:x.t,s:x.s.slice(0,240)}))};
 }
 if(!S.ax)S.ax=axNew();
 const axMN=()=>S.ax.mname.trim()||'Exigente';
@@ -1393,12 +1446,15 @@ function axBuild(){
   box.innerHTML=h;
 }
 function renderAx(){
+  axVar(S.ax.v==='teen');
   const X=S.ax,cu=X.cur,mn=axMN(),t=X.turn,mine=!connected||t===me;
   $('axNm1').textContent=mn;$('axNm2').textContent=mn;setVal($('axName'),X.mname);
   const sc=Math.max(.3,1-X.done*.058);$('axBody').style.transform=`scale(${sc})`;$('axBar').style.width=Math.round(sc*100)+'%';
   $('axBubble').textContent=cu&&cu.t==='voz'?'“'+AX.voz.items[cu.i][0]+'”':X.done>=AX_MAX?'Ei… eu fiquei tão pequenininho…':X.done>=6?'Hmm… acho que bom o suficiente já é bom…':axIdle[X.done%axIdle.length];
   $('axTurn').innerHTML=`<i style="background:var(--p${t})"></i>${cu?esc(S.players[cu.by].name)+' tirou uma carta':connected?(mine?'Sua vez de tirar!':'Vez de '+esc(S.players[t].name)):'Vez de '+esc(S.players[t].name)}`;
-  $('axPiles').innerHTML=AXK.map(k=>{const T=AX[k],left=T.items.length-(X.used[k]||[]).length;return `<button type="button" class="ax-pile" data-axpile="${k}" style="background:${T.c}"${cu||!mine?' disabled':''}><span class="e">${T.e}</span><b>${T.n}</b><small>${left||T.items.length} cartas</small></button>`}).join('');
+  const cfg=$('axCfg');cfg.hidden=role==='guest';
+  if(!cfg.hidden)$('axCfgL').innerHTML=AXK.map(k=>`<button type="button" class="chip" data-axoff="${k}" aria-pressed="${!X.off.includes(k)}">${AX[k].e} ${AX[k].n}</button>`).join('');
+  $('axPiles').innerHTML=AXK.filter(k=>!X.off.includes(k)).map(k=>{const T=AX[k],left=T.items.length-(X.used[k]||[]).length;return `<button type="button" class="ax-pile" data-axpile="${k}" style="background:${T.c}"${cu||!mine?' disabled':''}><span class="e">${T.e}</span><b>${T.n}</b><small>${left||T.items.length} cartas</small></button>`}).join('');
   const key=cu?cu.id+'|'+X.d.rev+'|'+X.d.ph:'none|'+t+'|'+connected;
   if(key!==axKey){axKey=key;axBuild()}
   const d=X.d,card=$('axCard');
@@ -1414,7 +1470,8 @@ function renderAx(){
 const axV=$('v-exig');
 axV.addEventListener('click',e=>{
   const X=S.ax;let b;
-  if(b=e.target.closest('[data-axpile]')){const t=X.turn;if(X.cur||connected&&t!==me)return;const k=b.dataset.axpile,n=AX[k].items.length;let used=X.used[k]||[];let free=[...Array(n).keys()].filter(i=>!used.includes(i));if(!free.length){used=[];free=[...Array(n).keys()]}const i=pick(free);X.used[k]=used.concat(i);X.cur={t:k,i,id:rid(),by:t};X.d=AXD();sync();return}
+  if(b=e.target.closest('[data-axoff]')){if(role==='guest')return;const k=b.dataset.axoff,o=X.off;if(o.includes(k))X.off=o.filter(x=>x!==k);else if(AXK.length-o.length>1)X.off=o.concat(k);sync();return}
+  if(b=e.target.closest('[data-axpile]')){if(X.off.includes(b.dataset.axpile))return;const t=X.turn;if(X.cur||connected&&t!==me)return;const k=b.dataset.axpile,n=AX[k].items.length;let used=X.used[k]||[];let free=[...Array(n).keys()].filter(i=>!used.includes(i));if(!free.length){used=[];free=[...Array(n).keys()]}const i=pick(free);X.used[k]=used.concat(i);X.cur={t:k,i,id:rid(),by:t};X.d=AXD();sync();return}
   if(b=e.target.closest('[data-axpick]')){const i=+b.dataset.axpick,cu=X.cur;if(!cu)return;X.d.pick=i;X.d.txt=AX.voz.items[cu.i][1][i];sync();return}
   if(b=e.target.closest('[data-axtrap]')){const k=b.dataset.axtrap,p=connected?me:0,m=X.d.m[p];X.d.m[p]=m.includes(k)?m.filter(x=>x!==k):m.concat(k);sync();return}
   if(b=e.target.closest('[data-axact]')){const a=b.dataset.axact,cu=X.cur;if(!cu)return;
@@ -2312,9 +2369,9 @@ $('bBreath').onclick=()=>{S.breath=rid();sync()};
 const follows=()=>role==='guest'&&connected&&S.lead!==false;
 function selTabs(){
   if(follows()&&S.view&&$('v-'+S.view)&&view!==S.view){view=S.view;window.scrollTo(0,0)}
-  {const t=view==='cm'||view==='trilha'&&S.trail==='teen'||view==='contrato'&&S.ct?.v==='teen'||view==='alta'&&S.al?.v==='teen';document.body.classList.toggle('teen',t);$('brandT').textContent=t?'Papo Reto':'Trilha dos Sentimentos'}
+  {const t=view==='cm'||view==='trilha'&&S.trail==='teen'||view==='contrato'&&S.ct?.v==='teen'||view==='alta'&&S.al?.v==='teen'||view==='exig'&&S.ax?.v==='teen';document.body.classList.toggle('teen',t);$('brandT').textContent=t?'Papo Reto':'Trilha dos Sentimentos'}
   const f=follows();
-  document.querySelectorAll('.tabs button').forEach(x=>{const on=x.dataset.v===view&&(!x.dataset.trail||x.dataset.trail===(S.trail||'eu'))&&(!['contrato','alta'].includes(x.dataset.v)||(x.dataset.var||'')===((x.dataset.v==='contrato'?S.ct:S.al)?.v||''));x.setAttribute('aria-selected',on);x.hidden=f&&!on});
+  document.querySelectorAll('.tabs button').forEach(x=>{const on=x.dataset.v===view&&(!x.dataset.trail||x.dataset.trail===(S.trail||'eu'))&&(!['contrato','alta','exig'].includes(x.dataset.v)||(x.dataset.var||'')===((x.dataset.v==='contrato'?S.ct:x.dataset.v==='alta'?S.al:S.ax)?.v||''));x.setAttribute('aria-selected',on);x.hidden=f&&!on});
   const L=$('lead');L.hidden=role!=='host';
   if(role==='host'){const on=S.lead!==false,nm=connected?S.players[1].name:'Paciente';L.setAttribute('aria-pressed',on);L.textContent=on?`${nm} vê só a sua aba`:`${nm} navega sozinho(a)`;L.title='Clique para trocar'}
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id==='v-'+view));
@@ -2323,6 +2380,8 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   if(follows())return;
   if(b.dataset.v==='contrato'||b.dataset.v==='alta'){const k=b.dataset.v==='contrato'?'ct':'al',want=b.dataset.var==='teen'?'teen':'',cur=S[k];
     if((cur?.v||'')!==want){const busy=cur&&(cur.step>0||cur.sig?.some(Boolean));if(busy&&!confirm(`Abrir a versão ${want?'16+':'infantil'}? O que foi preenchido na outra versão será apagado.`))return;view=b.dataset.v;S[k]=k==='ct'?ctNew(want):alNew(want);sync();return}}
+  if(b.dataset.v==='exig'){const want=b.dataset.var==='teen'?'teen':'',cur=S.ax;
+    if((cur?.v||'')!==want){if(cur&&(cur.done>0||cur.cur)&&!confirm(`Abrir a versão ${want?'15+':'infantil'}? O jogo atual do Bom o suficiente vai recomeçar.`))return;view='exig';const off=cur?.off||[];S.ax=axNew(want);S.ax.off=off;axVar(!!want);sync();return}}
   view=b.dataset.v;
   if(b.dataset.trail&&b.dataset.trail!==S.trail){S.trail=b.dataset.trail;restart()}else if(role==='host')sync();else selTabs();
 });
