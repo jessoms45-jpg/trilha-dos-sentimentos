@@ -150,6 +150,21 @@ main{background:var(--surf);padding:clamp(14px,2.5vw,28px) max(4vw,16px) 40px;mi
 #axLog h3{font-size:20px}#axLog ol{margin:6px 0 0;padding-left:22px;display:grid;gap:4px}#axLog li{background:var(--surf2);border-radius:12px;padding:6px 10px}
 
 /* ---- Pescaria de conversas ---- */
+#v-cm{gap:14px;align-content:start}#v-cm [hidden]{display:none!important}
+.cm-pick{display:flex;flex-wrap:wrap;gap:8px}.cm-pick button{border-radius:999px;min-height:44px;font-weight:800;color:#1d2b2e;background:var(--surf2);border:0;padding:6px 16px}.cm-pick button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.cm-table{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start}@media (max-width:700px){.cm-table{grid-template-columns:minmax(0,1fr)}}
+.cm-left{display:grid;justify-items:center;gap:8px}
+.cm-deck{position:relative;width:200px;height:280px;padding:0;border:0;background:transparent;border-radius:20px;cursor:pointer}
+.cm-deck .bk{position:absolute;inset:0;border-radius:20px;border:3px solid #fff;box-shadow:0 6px 16px #00000030;display:grid;place-items:center;transition:transform .2s;overflow:hidden}
+.cm-deck:not(:disabled):hover .bk:last-child{transform:translate(-3px,-5px) rotate(-1deg)!important}
+.cm-deck .lg{display:grid;justify-items:center;gap:6px;font-size:46px;background:#ffffffd9;border-radius:16px;padding:12px 14px}.cm-deck .lg b{font-family:"Baloo 2",Nunito,sans-serif;font-size:20px;color:#1d2b2e}
+.cm-deck.empty{cursor:default}.cm-deck.empty .bk{background:var(--surf2);border:3px dashed var(--line);box-shadow:none;color:var(--soft);font-weight:800;padding:16px;text-align:center}
+.cm-card{background:var(--surf);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #00000026;border:3px solid #fff}
+.cm-card.flip{animation:cmFlip .55s ease}@keyframes cmFlip{from{transform:perspective(900px) rotateY(80deg) scale(.9);opacity:0}}
+.cm-card .hd{padding:14px 20px;color:#1d2b2e}.cm-card .hd h3{margin:0;font-size:24px}.cm-card .hd p{margin:2px 0 0;font-weight:700}.cm-card .who{font-size:14px!important;opacity:.85;margin:0 0 4px!important}
+.cm-card .bd{padding:20px}
+.cm-empty{border:3px dashed var(--line);border-radius:24px;padding:40px 20px;text-align:center;color:var(--soft);font-weight:700}
+.cm-hist ol{margin:0;padding-left:22px;display:grid;gap:6px}.cm-hist .bg{display:inline-block;border-radius:8px;padding:0 6px;margin-right:4px}
 #v-conversa{gap:14px;align-content:start}
 #v-conversa [hidden]{display:none!important}
 .cv-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
@@ -381,6 +396,8 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button role="tab" data-v="trilha" data-trail="eu" aria-selected="true">Trilha Quem sou eu</button>
   <button role="tab" data-v="conversa" aria-selected="false">Pescaria de conversas</button>
   <button role="tab" data-v="trilha" data-trail="sent" aria-selected="false">Trilha dos Sentimentos</button>
+  <button role="tab" data-v="trilha" data-trail="teen" aria-selected="false">Trilha Papo Reto (16+)</button>
+  <button role="tab" data-v="cm" aria-selected="false">Cartas na mesa (16+)</button>
   <button role="tab" data-v="exig" aria-selected="false">Bom o suficiente</button>
   <button role="tab" data-v="self" aria-selected="false">Meu Self</button>
   <button role="tab" data-v="emo" aria-selected="false">Que emoção é essa?</button>
@@ -476,6 +493,18 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
       </div>
     </div>
     <div id="axLog"></div>
+  </section>
+
+  <section id="v-cm" class="view">
+    <div><h2 class="sec">Cartas na mesa</h2>
+    <p class="lead" style="margin:0">Um baralho de conversas para a gente jogar junto. Tem papo leve, situações da vida real, conversas mais profundas, dilemas e cartas sobre mente e escolhas. Escolham um baralho e tirem uma carta por vez.</p></div>
+    <div class="cm-pick" id="cmPick" role="group" aria-label="Escolher baralho"></div>
+    <div class="cm-table">
+      <div class="cm-left"><button type="button" class="cm-deck" id="cmDeck" aria-label="Tirar uma carta"></button><p class="note" id="cmLeft"></p>
+        <div class="row" style="justify-content:center"><button class="pri" id="cmDraw" type="button">Tirar uma carta</button><button id="cmPass" type="button">Passar esta carta</button><button id="cmShuf" type="button">↺ Embaralhar</button></div></div>
+      <div id="cmCard" class="cm-cardbox" aria-live="polite"></div>
+    </div>
+    <div id="cmHist" class="cm-hist"></div>
   </section>
 
   <section id="v-conversa" class="view">
@@ -975,14 +1004,105 @@ gentileza:{n:'Gentileza comigo',sq:'Gentileza',c:'#5ed39a',cards:[
 const WHEEL=['espelho','selfie','meucorpo','elogios','outros','gentileza'];
 const QUAL=['Engraçado(a)','Criativo(a)','Corajoso(a)','Gentil','Inteligente','Curioso(a)','Bom amigo(a)','Calmo(a)','Animado(a)','Organizado(a)','Esforçado(a)','Carinhoso(a)','Divertido(a)','Paciente','Honesto(a)','Bom/boa ouvinte','Prestativo(a)','Determinado(a)','Sensível','Responsável','Imaginativo(a)','Educado(a)','Generoso(a)','Alegre','Persistente','Esportista','Artista','Bom/boa em jogos','Protetor(a)','Estiloso(a)'];
 const joNew=()=>({sel:[{self:[],other:[]},{self:[],other:[]}],ready:[false,false],shown:false});
+// ---------- Trilha Papo Reto (16+) ----------
+ICON.familia=ICON.pessoas;ICON.euvejo=ICON.quemsou;ICON.curto=ICON.gostos;ICON.emocoes=ICON.sentir;ICON.perguntet=ICON.pergunte;
+ICON.mundo='<circle cx="12" cy="12" r="9.3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M2.8 12h18.4M12 2.7c-3 3-3 15.6 0 18.6M12 2.7c3 3 3 15.6 0 18.6" stroke="currentColor" stroke-width="2" fill="none"/>';
+ICON.relacoes='<circle cx="8" cy="7.5" r="3.2" fill="currentColor"/><circle cx="16.5" cy="8.5" r="2.8" fill="currentColor"/><path d="M2 20c0-4.4 2.7-7 6-7s6 2.6 6 7zM13.5 20c.2-2.4-.4-4.6-1.6-6.1 1.2-.9 2.6-1.4 4.6-1.4 3 0 5.5 2.4 5.5 7.5z" fill="currentColor"/>';
+Object.assign(CAT,{
+familia:{n:'Família',sq:'Família',c:'#ff9f5a',cards:[
+'Como é o clima na sua casa num dia comum?',
+'O que a sua família faz bem? E o que poderia ser diferente?',
+'Com quem da família você consegue conversar de verdade? O que essa pessoa faz de diferente?',
+'Que regra da sua casa você acha justa? E qual acha injusta?',
+'O que os seus pais (ou responsáveis) esperam de você? Você concorda com isso?',
+'O que da sua família você quer levar para a sua vida? E o que quer fazer diferente?',
+'Como costumam começar as brigas na sua casa? E como elas terminam?',
+'O que você gostaria que a sua família soubesse sobre você e ainda não sabe?',
+'Qual lembrança boa de família vem à sua cabeça agora?',
+'Em que momentos você se sente parte da família? E quando se sente de fora?',
+'Como é a sua relação com irmãos, primos ou outras pessoas que moram com você?',
+'Se você pudesse mudar uma coisa na rotina da sua casa, o que seria?']},
+euvejo:{n:'Como eu me vejo',sq:'Eu me vejo',c:'#b28cff',cards:[
+'Três palavras que descrevem você hoje. Seriam as mesmas há dois anos?',
+'Do que você se orgulha em você, mesmo que ninguém tenha notado?',
+'O que você mais cobra de si mesmo(a)?',
+'Você é a mesma pessoa nas redes sociais e fora delas? O que muda?',
+'O que as pessoas costumam entender errado sobre você?',
+'Quando você erra, como você fala consigo mesmo(a)? Falaria assim com um amigo?',
+'Uma qualidade sua que você demorou para perceber.',
+'O que faz você se sentir confiante? E o que tira essa confiança?',
+'Como você imagina você mesmo(a) aos 25 anos?',
+'Que parte de você você ainda está descobrindo?',
+'Se um(a) amigo(a) te descrevesse, o que diria? Você concordaria?',
+'O que você gostaria de aceitar mais em você?']},
+mundo:{n:'Como eu vejo o mundo',sq:'O mundo',c:'#3fa9f5',cards:[
+'O que te deixa indignado(a) no mundo hoje?',
+'Se você pudesse mudar uma coisa na sua escola, qual seria?',
+'Você acha que o mundo vai estar melhor ou pior daqui a 20 anos? Por quê?',
+'O que você acha que os adultos não entendem sobre a sua geração?',
+'Que causa ou assunto faz você ter vontade de agir?',
+'Em quem você se inspira? O que admira nessa pessoa?',
+'O que é ter sucesso para você? E para a sua família? É a mesma coisa?',
+'Como as redes sociais influenciam o jeito que você vê as coisas (e você mesmo(a))?',
+'Uma opinião sua que mudou nos últimos tempos. O que te fez mudar?',
+'O que é justo e o que é injusto para você?',
+'Que tipo de adulto você não quer ser?',
+'Se você pudesse morar em qualquer lugar do mundo, onde seria? Por quê?']},
+relacoes:{n:'Eu e os outros',sq:'Os outros',c:'#36b37e',cards:[
+'O que faz alguém ser um amigo de verdade para você?',
+'Como você lida quando discorda de um(a) amigo(a)?',
+'Já se afastou de alguém importante? Como foi?',
+'Você costuma dizer “sim” quando queria dizer “não”? Em que situações?',
+'Como você sabe que pode confiar em alguém?',
+'O que você pensa sobre ficar e namorar nessa fase da vida?',
+'Já sentiu pressão do grupo para fazer alguma coisa? O que você fez?',
+'Com quem você se sente mais à vontade para ser você mesmo(a)?',
+'O que mais te magoa numa amizade?',
+'Como você pede desculpas? E como recebe um pedido de desculpas?',
+'Você prefere poucos amigos próximos ou muitos conhecidos? Por quê?',
+'Como você demonstra que gosta de alguém?']},
+curto:{n:'O que eu curto (e o que não curto)',sq:'Curto',c:'#ffc23d',cards:[
+'Uma música que diz algo sobre o momento que você está vivendo.',
+'O que você conseguiria fazer por horas sem ver o tempo passar?',
+'Uma série, filme ou livro que mexeu com você. Por quê?',
+'Algo que todo mundo adora e você não suporta.',
+'Como seria um fim de semana perfeito para você?',
+'Uma coisa de que você gostava muito e deixou de gostar.',
+'Um lugar onde você se sente bem.',
+'Algo que você tem vontade de aprender.',
+'O que mais te irrita no dia a dia?',
+'Um talento ou hobby seu que pouca gente conhece.',
+'Uma comida que te lembra alguém ou algum lugar.',
+'Você é mais da noite ou da manhã? Do agito ou da calma?']},
+emocoes:{n:'Emoções',sq:'Emoções',c:'#ff6b5a',cards:[
+'Que emoção você tem sentido com mais frequência ultimamente?',
+'Qual emoção você tem mais dificuldade de mostrar para os outros?',
+'Em que lugar do corpo você sente a ansiedade? E a raiva?',
+'O que você faz quando está triste e não quer que ninguém perceba?',
+'Quando foi a última vez que você chorou de rir?',
+'Tem alguma emoção que você acha que “não deveria” sentir? Por quê?',
+'O que te acalma de verdade (e não só te distrai)?',
+'Como as pessoas da sua casa lidam com as emoções? Parecido com você?',
+'Uma vez em que você explodiu. O que estava por trás daquilo?',
+'Uma vez em que você guardou tudo para si. Como foi?',
+'Se a sua semana fosse uma previsão do tempo, como estaria?',
+'Quem você procura quando não está bem?']},
+perguntet:{n:'Sua vez de perguntar!',sq:'Pergunte!',c:'#63cfc6',cards:[
+'Faça uma pergunta para o outro jogador sobre qualquer assunto que te dê curiosidade.',
+'Invente um “você prefere…?” bem difícil para o outro jogador responder.',
+'Pergunte ao outro jogador algo que você acha que ele(a) nunca te contou.',
+'Faça uma pergunta e tente adivinhar a resposta antes. Acertou?',
+'Escolha uma carta que já saiu no jogo e faça a mesma pergunta para o outro jogador.']}
+});
 const TRAIL={eu:{n:'Quem sou eu',cats:['favoritos','personagens','quemsou','pessoas','imagina'],spec:'pergunte'},
-sent:{n:'Trilha dos Sentimentos',cats:['sentir','gostos','corpo','mito','desafio'],spec:'respira'}};
+sent:{n:'Trilha dos Sentimentos',cats:['sentir','gostos','corpo','mito','desafio'],spec:'respira'},
+teen:{n:'Trilha Papo Reto',cats:['familia','euvejo','relacoes','emocoes','mundo','curto'],spec:'perguntet'}};
 const CATS=Object.keys(CAT);
 const SQN={respira:{sq:'Respira',c:'var(--respira)'},avanca:{sq:'Avance 2',c:'var(--avanca)'},inicio:{sq:'Início',c:'#fff'},chegada:{sq:'Chegada',c:'#ffd76a'}};
 
 const N=30,LAST=N-1,COLS=6;
 const mkSQ=tr=>{const T=TRAIL[tr],a=[];let k=0;for(let i=0;i<N;i++)a.push(i==0?'inicio':i==LAST?'chegada':[7,15,23].includes(i)?T.spec:[11,19].includes(i)?'avanca':T.cats[k++%T.cats.length]);return a};
-const SQS={eu:mkSQ('eu'),sent:mkSQ('sent')};
+const SQS={eu:mkSQ('eu'),sent:mkSQ('sent'),teen:mkSQ('teen')};
 const SQ_=()=>SQS[S.trail]||SQS.eu;
 
 const MOODS=[
@@ -1037,7 +1157,7 @@ function draw(cat,p){
 // ---------- animação local ----------
 let disp=[0,0],anim=false,seen={move:'',roll:'',breath:''},first=true;
 function effects(){
-  cvFx();axFx();
+  cvFx();axFx();cmFx();
   if(first){first=false;seen={move:S.move?.id||'',roll:S.roll,breath:S.breath,spin:S.spin?.id||''};disp=S.players.map(p=>p.pos);if(S.spin)turnWheel(S.spin.i,false);return}
   if(S.spin&&S.spin.id!==seen.spin){seen.spin=S.spin.id;turnWheel(S.spin.i,true)}
   if(S.roll!==seen.roll){seen.roll=S.roll;spinDie()}
@@ -1189,6 +1309,88 @@ axV.addEventListener('click',e=>{
     sync();return}
 });
 axV.addEventListener('input',e=>{const el=e.target,k=el.dataset.axf;if(k){const D=S.ax.d;D[k]=el.type==='range'?+el.value:el.value.slice(0,200);if(k==='txt')D.pick=-1;sync()}else if(el.id==='axName'){S.ax.mname=el.value.slice(0,20);sync()}});
+
+// ---------- Cartas na mesa (16+) ----------
+const CM_D={
+leve:{n:'Papo leve',e:'☀️',c:'#ffc23d',d:'Para aquecer e dar risada',q:[
+'Qual app você mais usa no celular? E qual apagaria se pudesse?','Uma música que você nunca pula.','Qual foi a última coisa que te fez rir muito?',
+'Se você pudesse jantar com qualquer pessoa (real ou personagem), quem seria?','Praia ou montanha? Cidade grande ou interior?','Qual é a sua comida de conforto?',
+'Uma série que você recomendaria para qualquer pessoa.','Qual seria o trabalho dos seus sonhos se dinheiro não importasse?','Uma mania sua que pouca gente sabe.',
+'Se ganhasse uma viagem amanhã, para onde iria?','Qual foi o melhor dia das últimas semanas?','Um emoji que resume a sua semana.',
+'Uma habilidade inútil que você tem (ou gostaria de ter).','Qual a coisa mais aleatória que você já pesquisou na internet?']},
+vida:{n:'Vida real',e:'🎒',c:'#5aa8ff',d:'Situações do dia a dia',q:[
+'Seu grupo marca algo e não te chama. Você descobre pelos stories. O que passa pela sua cabeça? O que você faz?',
+'Você tirou uma nota bem abaixo do que esperava. Como conta (ou não conta) em casa?',
+'Um(a) amigo(a) te conta um segredo que te preocupa de verdade. O que você faz?',
+'Numa festa, todo mundo está fazendo algo que você não quer fazer. Como você sai dessa?',
+'Os adultos da casa brigam e você escuta tudo do quarto. O que você sente? O que costuma fazer?',
+'Alguém posta uma foto sua que você odiou. Como você reage?',
+'Você precisa escolher um curso ou profissão e não tem certeza de nada. Por onde começar?',
+'Você mandou mensagem e a pessoa visualizou e não respondeu. Que histórias a sua mente cria?',
+'Você percebe que um(a) colega está sendo excluído(a) na turma. O que você faz?',
+'Você quer muito uma coisa e os seus pais dizem não. Como você negocia?',
+'Você passou o dia inteiro no celular e, no fim do dia, se sente mal. O que aconteceu ali?',
+'Um(a) amigo(a) começou a namorar e sumiu. Como você se sente? Fala com ele(a)?',
+'Véspera de prova ou apresentação, e a ansiedade aparece. O que você costuma fazer?']},
+fundo:{n:'Papo profundo',e:'🌊',c:'#8a7bff',d:'Conversas importantes',q:[
+'O que você precisa ouvir hoje e ninguém está dizendo?','O que te dá medo quando você pensa no futuro?',
+'Tem algo que você carrega sozinho(a) e gostaria de dividir com alguém?','Quando foi a última vez que você se sentiu realmente compreendido(a)?',
+'O que você gostaria de dizer para alguém e ainda não conseguiu?','Em que momentos você sente que precisa ser forte o tempo todo?',
+'O que significa, para você, se sentir em casa?','Já sentiu que não se encaixava em lugar nenhum? Como foi?',
+'O que você gostaria que fosse diferente na sua vida daqui a um ano?','Quem é você quando ninguém está olhando?',
+'Tem alguma perda (de uma pessoa, de um lugar, de uma fase) que ainda dói?','O que faz a sua vida ter sentido?',
+'Que pergunta você gostaria que alguém te fizesse?']},
+mente:{n:'Mente e escolhas',e:'🧭',c:'#36b37e',d:'Pensamentos, emoções e o que importa',q:[
+'Complete: “Minha mente vive me dizendo que eu…”. Essa história é antiga? Ela te ajuda ou te atrapalha?',
+'Dê um nome para a voz crítica da sua cabeça, como se fosse um personagem. O que ela costuma dizer?',
+'Pense num pensamento difícil e diga em voz alta: “Estou tendo o pensamento de que…”. Muda alguma coisa?',
+'O que você faz para fugir de uma emoção desconfortável? Funciona a longo prazo?',
+'Se a ansiedade não fosse um problema, o que você faria amanhã?',
+'Que tipo de amigo(a) você quer ser, mesmo nos dias ruins?',
+'O que é importante para você de verdade, e não só porque esperam isso de você?',
+'Pare por 30 segundos e repare: 3 coisas que você vê, 2 que ouve e 1 que sente no corpo agora.',
+'Que emoção você poderia deixar estar aqui, sem brigar com ela, por um minuto?',
+'Um passo pequeno que você poderia dar nesta semana em direção a algo que importa para você.',
+'Você já fez algo importante mesmo com medo? O que te ajudou?',
+'Você é os seus pensamentos? Ou é quem percebe os pensamentos?',
+'O que você deixa de viver tentando evitar se sentir mal?',
+'Se a sua vida fosse um filme, que tipo de protagonista você gostaria de ser?']},
+dilema:{n:'E se fosse você?',e:'⚖️',c:'#ff8a5c',d:'Dilemas para pensar junto',q:[
+'Você prefere saber uma verdade que dói ou não saber? Por quê?','Seu melhor amigo cola na prova e pede para você não contar. O que você faz?',
+'Você prefere ser muito admirado(a) ou muito querido(a)?','Se pudesse apagar uma lembrança, apagaria? Qual?',
+'Você prefere ter certeza do seu futuro ou ser surpreendido(a)?','Você contaria para um(a) amigo(a) que a pessoa com quem ele(a) namora está traindo?',
+'O que é mais difícil: pedir desculpas ou perdoar?','Você mudaria algo em você para ser aceito(a) num grupo?',
+'Vida tranquila e previsível ou intensa e cheia de riscos?','Dá para ser amigo(a) de alguém que pensa muito diferente de você?',
+'Se ninguém nunca fosse saber, você agiria diferente?','Falar o que pensa e magoar alguém, ou ficar quieto(a) e se magoar?']}};
+const CM_K=Object.keys(CM_D);
+const cmShuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cmNew=k=>({k,order:k?cmShuf((k==='mix'?CM_K:[k]).flatMap(c=>CM_D[c].q.map((_,i)=>[c,i]))):[],cur:null,hist:[]});
+function cmClean(c){if(!c||typeof c!=='object')return cmNew('');const k=c.k==='mix'||CM_D[c.k]?c.k:'';const ok=x=>Array.isArray(x)&&CM_D[x[0]]&&Number.isInteger(x[1])&&CM_D[x[0]].q[x[1]]!=null;
+  const cur=c.cur&&typeof c.cur==='object'&&CM_D[c.cur.cat]&&typeof c.cur.text==='string'?{cat:c.cur.cat,text:c.cur.text.slice(0,300),id:String(c.cur.id).slice(0,12),by:[0,1,-1].includes(c.cur.by)?c.cur.by:-1}:null;
+  return {k,order:(Array.isArray(c.order)?c.order:[]).filter(ok).slice(0,200),cur,hist:(Array.isArray(c.hist)?c.hist:[]).filter(x=>x&&CM_D[x.cat]&&typeof x.text==='string').slice(-40).map(x=>({cat:x.cat,text:x.text.slice(0,300)}))}}
+if(!S.cm)S.cm=cmNew('');
+let cmShown='',cmAnim='',cmSeen=null;
+function cmFx(){const c=S.cm&&S.cm.cur;if(first||cmSeen===null){cmSeen=c?c.id:'';return}if(c&&c.id!==cmSeen){cmSeen=c.id;cmAnim=c.id}}
+const cmBg=k=>k==='mix'?`conic-gradient(${CM_K.map((c,i)=>`${CM_D[c].c} ${i*72}deg ${(i+1)*72}deg`).join(',')})`:CM_D[k].c;
+function renderCm(){const B=S.cm,k=B.k,n=B.order.length,dk=$('cmDeck');
+  $('cmPick').innerHTML=['mix',...CM_K].map(c=>`<button type="button" data-cmk="${c}" aria-pressed="${k===c}" style="${c==='mix'?'':`background:${CM_D[c].c}`}">${c==='mix'?'🎲 Misturado':`${CM_D[c].e} ${CM_D[c].n}`}</button>`).join('');
+  if(!k){dk.className='cm-deck empty';dk.disabled=true;dk.innerHTML='<div class="bk"><span>Escolha um baralho</span></div>'}
+  else if(!n){dk.className='cm-deck empty';dk.disabled=true;dk.innerHTML='<div class="bk"><span>O baralho acabou</span></div>'}
+  else{dk.className='cm-deck';dk.disabled=false;const L=Math.min(4,n);dk.innerHTML=Array.from({length:L},(_,i)=>{const o=(L-1-i)*5;return `<div class="bk" style="background:${cmBg(k)};transform:translate(${o}px,${o}px)">${i===L-1?`<span class="lg">${k==='mix'?'🎲':CM_D[k].e}<b>Cartas na mesa</b></span>`:''}</div>`}).join('')}
+  $('cmLeft').textContent=k?`${n} carta${n===1?'':'s'} no baralho`:'';$('cmDraw').disabled=!k||!n;$('cmShuf').disabled=!k;$('cmPass').hidden=!B.cur||!n;
+  const c=B.cur,box=$('cmCard'),key=c?c.id:'none-'+k;
+  if(key!==cmShown){const anim=c&&cmAnim===c.id;cmShown=key;
+    if(!c)box.innerHTML=`<div class="cm-empty">${k?'Toque no baralho para tirar uma carta.':'Escolha um baralho acima para começar.'}</div>`;
+    else{const D=CM_D[c.cat],who=S.players[c.by]?`<p class="who">${esc(S.players[c.by].name)} tirou esta carta</p>`:'';
+      box.innerHTML=`<div class="cm-card${anim?' flip':''}"><div class="hd" style="background:${D.c}">${who}<h3>${D.e} ${D.n}</h3><p>${D.d}</p></div><div class="bd"><p class="qtext">${esc(c.text)}</p><p class="note" style="margin:0">Quem tirou responde primeiro. Depois, a outra pessoa também pode responder.</p></div></div>`}}
+  const H=B.hist.slice(0,-1).reverse();
+  $('cmHist').innerHTML=H.length?`<h3 style="font-size:19px;margin:0 0 6px">Cartas que já saíram</h3><ol>${H.map(x=>`<li><span class="bg" style="background:${CM_D[x.cat].c}">${CM_D[x.cat].e}</span> ${esc(x.text)}</li>`).join('')}</ol>`:'';
+}
+const cmDraw=()=>{const B=S.cm;if(!B.order.length)return;const [cat,i]=B.order.shift();B.cur={cat,text:CM_D[cat].q[i],id:rid(),by:connected?me:-1};B.hist.push({cat,text:B.cur.text});B.hist=B.hist.slice(-40);sync()};
+$('cmPick').addEventListener('click',e=>{const b=e.target.closest('[data-cmk]');if(!b||S.cm.k===b.dataset.cmk)return;S.cm=cmNew(b.dataset.cmk);sync()});
+$('cmDeck').onclick=cmDraw;$('cmDraw').onclick=cmDraw;
+$('cmShuf').onclick=()=>{if(S.cm.k){S.cm=cmNew(S.cm.k);sync()}};
+$('cmPass').onclick=()=>{const B=S.cm,c=B.cur;if(!c)return;const i=CM_D[c.cat].q.indexOf(c.text);B.hist.pop();if(i>=0)B.order.push([c.cat,i]);cmDraw()};
 
 // ---------- Pescaria de conversas ----------
 const CV_TH={
@@ -1623,7 +1825,7 @@ function renderCard(){
     if(connected)body+=`<p class="note">${[0,1].map(i=>`${esc(S.players[i].name)}: ${i in vs||String(i) in vs?(done?(vs[i]?'Verdade':'Mito'):'já escolheu'):'pensando…'}`).join(' · ')}</p>`;
     if(done)body+=`<div class="reveal"><b>${c.ans?'Verdade!':'Mito!'}</b><p style="margin:4px 0 0">${esc(c.exp)}</p></div>`;
     else body+=`<button data-act="show">Revelar resposta</button> `;
-  }else if(c.cat==='pergunte')body+=`<p class="note">${who} pergunta e ${other} responde.</p>`;
+  }else if(c.cat==='pergunte'||c.cat==='perguntet')body+=`<p class="note">${who} pergunta e ${other} responde.</p>`;
   else body+=`<p class="note">Depois que ${who} responder, ${other} também pode contar a sua.</p>`;
   body+=`<div class="row" style="margin-top:12px"><button class="pri" data-act="close">Pronto, próxima jogada</button></div>`;
   $('qcard').innerHTML=`<div class="qhead" style="background:${m.c}">${ic(c.cat,'')}<h2>${m.n}</h2></div><div class="qbody">${body}</div>`;
@@ -1871,7 +2073,7 @@ $('vLinkSave').onclick=()=>{if(!S.video)return;const u=$('vLink').value.trim();
   $('vLinkSave').textContent='Salvo!';setTimeout(()=>$('vLinkSave').textContent='Salvar link',1500)};
 renderVList();
 
-function render(){selTabs();renderCt();renderAl();renderCv();renderAx();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();renderSelf();renderEmo();renderPhotos();renderVideo();netUI()}
+function render(){selTabs();renderCt();renderAl();renderCv();renderAx();renderCm();renderBoard();renderPlayers();renderSide();renderCard();renderBody();if(!document.activeElement?.dataset?.lvl)renderMood();renderCards();renderSelf();renderEmo();renderPhotos();renderVideo();netUI()}
 
 // ---------- respiração ----------
 let bT=null;
@@ -2082,7 +2284,7 @@ function bind(cn){
     if(!m||typeof m!=='object')return;if(cn===conn)lastRx=Date.now();if(m.t==='ping')return;
     if(m.t==='hello'&&role==='host'){S.players[1].name=String(m.name||'Paciente').slice(0,20);sync()}
     else if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){
-      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';if(!S.jo||!Array.isArray(S.jo.sel))S.jo=joNew();if(S.emo&&typeof S.emo!=='object')S.emo=null;if(S.video&&!VK[S.video.id])S.video=null;S.custom=Array.isArray(S.custom)?S.custom:[];S.ct=ctClean(S.ct);S.cv=cvClean(S.cv);S.ax=axClean(S.ax);S.al=alClean(S.al);
+      const mine=S.custom;S=m.s;if(fresh){fresh=false;first=true}if(role==='host')S.custom=S.custom||mine;S.marks=Array.isArray(S.marks)?S.marks:[];if(!TRAIL[S.trail])S.trail='eu';if(!S.jo||!Array.isArray(S.jo.sel))S.jo=joNew();if(S.emo&&typeof S.emo!=='object')S.emo=null;if(S.video&&!VK[S.video.id])S.video=null;S.custom=Array.isArray(S.custom)?S.custom:[];S.ct=ctClean(S.ct);S.cv=cvClean(S.cv);S.cm=cmClean(S.cm);S.ax=axClean(S.ax);S.al=alClean(S.al);
       effects();render();
     }
   });
