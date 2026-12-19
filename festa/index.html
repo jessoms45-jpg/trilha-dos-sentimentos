@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 :root{--ink:#1f1d3a;--mut:#6b6890;--gold:#ffcf5a;--pink:#ff6b9a;--teal:#3ed6c0;--vio:#8f7bff;--org:#ff9a4a;--card:#fff}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif;background:#1b1650;background-image:radial-gradient(circle at 15% 8%,#3b2f8f 0,transparent 40%),radial-gradient(circle at 90% 0,#7a2f7f 0,transparent 35%),radial-gradient(circle at 50% 110%,#16406f 0,transparent 50%);background-attachment:fixed;overflow-x:clip}
@@ -96,6 +97,28 @@ section.on{display:grid;gap:16px}
 .closing{background:linear-gradient(135deg,#fff4dc,#ffe1ec);}
 .small{font-size:13px;color:#ffffff99;text-align:center}
 footer{text-align:center;color:#ffffff66;font-size:13px;margin-top:30px}
+.netbar{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;max-width:620px;margin:-6px auto 18px;background:#ffffff14;border:1px solid #ffffff2a;border-radius:18px;padding:8px 10px 8px 16px;font-weight:700;font-size:15px;text-align:center}
+.netbar[hidden]{display:none}
+.netbar .dot{width:12px;height:12px;border-radius:50%;background:#ffffff55;flex:none}
+.netbar.on .dot{background:#3ed6c0;box-shadow:0 0 0 4px #3ed6c044}.netbar.wait .dot{background:var(--gold);animation:pulse 1s infinite}
+.netbar button{min-height:40px;padding:6px 14px;font-size:15px}
+.ov{position:fixed;inset:0;z-index:40;background:#0c0a2acc;display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+.dlg{background:#fff;color:var(--ink);border-radius:24px;padding:22px;max-width:440px;width:100%;display:grid;gap:12px;box-shadow:0 20px 50px #0008;max-height:calc(100vh - 32px);overflow:auto}
+.dlg [hidden]{display:none}
+.dlg h3{font-size:24px}.dlg .dsub{margin:0;color:var(--mut);font-size:15px}
+.dlg .lb{display:grid;gap:4px;font-weight:800;font-size:14px}
+.dlg input{background:#f4f2ff;color:var(--ink);border:1px solid #d9d4f5}
+.dlg input::placeholder{color:#8a86aa}
+.dlg .wide{width:100%}.dlg .or{text-align:center;color:var(--mut);font-size:14px;margin:8px 0 6px}
+.dlg .jn{display:grid;grid-template-columns:1fr auto;gap:8px}.dlg .jn input{text-transform:uppercase;letter-spacing:3px;font-weight:800}
+.dlg .code{font:700 40px Fredoka,Nunito,sans-serif;letter-spacing:6px;text-align:center;color:#5b3fa6}
+.dlg .msg{margin:0;color:#b4234a;font-weight:700;font-size:14px}.dlg .msg:empty{display:none}
+.dlg .dk{background:#efedf9;color:var(--ink);border:0}
+.vote{text-align:center;display:grid;gap:8px;justify-items:center}.vote p{margin:0;font-weight:700}
+.rev{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;width:100%}
+.rev div{background:#f4f2ff;border-radius:16px;padding:10px;font-size:14px;color:var(--mut)}.rev b{color:var(--ink)}
+.rev span{display:block;font:600 20px Fredoka,Nunito,sans-serif;color:#5b3fa6;margin-top:2px}
 #conf{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media (max-width:520px){.card{padding:28px 18px 22px;min-height:230px}.names{grid-template-columns:1fr}.timer{font-size:54px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -125,6 +148,7 @@ footer{text-align:center;color:#ffffff66;font-size:13px;margin-top:30px}
     <button class="tab" data-v="con">💛 Nossa conversa</button>
   </div>
 </nav>
+<div class="netbar" id="netbar" hidden><span class="dot" id="netDot"></span><span id="netTxt">Jogando neste celular</span><button class="pri" id="netBtn">📞 Jogar à distância</button></div>
 
 <!-- QUEM É MAIS PROVÁVEL -->
 <section id="v-prov" class="on">
@@ -177,8 +201,8 @@ footer{text-align:center;color:#ffffff66;font-size:13px;margin-top:30px}
 <!-- QUEM DE NÓS DOIS -->
 <section id="v-nos">
   <div class="intro"><h2>⚡ Quem de nós dois?</h2>
-    <p>Leia a pergunta. No “3, 2, 1”, cada um aponta para quem acha que é: para si mesmo ou para o outro. Vocês concordaram?</p></div>
-  <div class="panel names">
+    <p>Leia a pergunta. No “3, 2, 1”, cada um aponta para quem acha que é: para si mesmo ou para o outro. Vocês concordaram?<br><span class="how">📞 À distância: cada um escolhe escondido no seu celular e as respostas aparecem juntas</span></p></div>
+  <div class="panel names" id="nosNames">
     <div><label for="n0">Eu</label><input id="n0" maxlength="20" placeholder="Seu nome"></div>
     <div><label for="n1">Meu irmão</label><input id="n1" maxlength="20" placeholder="Nome dele"></div>
   </div>
@@ -203,7 +227,28 @@ footer{text-align:center;color:#ffffff66;font-size:13px;margin-top:30px}
   <div class="panel" id="conSavedBox" hidden><h3>⭐ Perguntas que marcaram</h3><ul class="saved" id="conSaved"></ul></div>
 </section>
 
-<footer>Funciona em um aparelho só: é só passar o celular de mão em mão. Boas festas! 🥂</footer>
+<div class="ov" id="net" hidden><div class="dlg" role="dialog" aria-labelledby="netH">
+  <h3 id="netH">📞 Jogar à distância</h3>
+  <p class="dsub">Cada um no seu celular, durante a chamada de vídeo. Uma pessoa cria a sala e manda o link para a outra.</p>
+  <label class="lb">Seu nome<input id="myNm" maxlength="20" placeholder="Como você quer aparecer"></label>
+  <div id="netStart">
+    <button class="pri wide" id="mkRoom">Criar uma sala</button>
+    <div class="or">ou entre na sala de quem já criou</div>
+    <div class="jn"><input id="joinCode" maxlength="5" placeholder="Código (5 letras)" autocapitalize="characters"><button class="ok" id="joinBtn">Entrar</button></div>
+  </div>
+  <div id="netJoinLink" hidden><button class="ok wide" id="joinLinkBtn">Entrar na sala</button></div>
+  <div id="netRoom" hidden>
+    <p class="dsub">Sala criada! Mande este link para a outra pessoa:</p>
+    <div class="code" id="rcode"></div>
+    <input id="rlink" readonly>
+    <div class="row" style="margin-top:8px"><button class="pri" id="rshare">📲 Enviar link</button><button class="ghost dk" id="rcopy">Copiar link</button></div>
+    <p class="small" style="color:#6b6890">A outra pessoa também pode abrir o site, tocar em “Jogar à distância” e digitar o código.</p>
+  </div>
+  <p class="msg" id="netMsg"></p>
+  <div class="row"><button class="ghost dk" id="netLeave" hidden>Sair da sala</button><button class="ghost dk" id="netClose">Fechar</button></div>
+</div></div>
+
+<footer>Os jogos da turma funcionam num aparelho só: é só passar o celular de mão em mão. Os jogos com o irmão também funcionam à distância, cada um no seu celular. Boas festas! 🥂</footer>
 </div>
 
 <script>
@@ -213,6 +258,8 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const pick=a=>a[Math.random()*a.length|0];
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('jv-'+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem('jv-'+k,JSON.stringify(v))}catch(e){}}};
 
+let role='solo',me=0,conn=null,connected=false;
+let send=()=>{};
 /* ---------- conteúdo ---------- */
 const PROV=["dormir antes da meia-noite hoje","chegar atrasado(a) na própria festa","virar o assunto do grupo da família","comer o último pedaço da sobremesa sem perguntar","chorar vendo filme de Natal","esquecer o nome de um parente","ganhar na loteria e perder o bilhete","morar em outro país","ficar famoso(a) na internet","pegar o microfone no karaokê sem ser chamado(a)","se perder dentro de um shopping","ser o primeiro a correr para pular as sete ondas","cumprir mesmo as promessas de Ano-Novo","abrir um presente e fingir que amou","estar no celular na hora da contagem regressiva","dar o melhor conselho da família","aparecer com um visual totalmente novo em 2027","rir na hora errada","sobreviver numa ilha deserta","adotar cinco bichos de estimação","começar a dieta e desistir no mesmo dia","ganhar uma discussão sem ter razão","virar a noite conversando","mandar um áudio de 5 minutos","fazer a ceia inteira sozinho(a)","esquecer o próprio aniversário","entrar num reality show","organizar a próxima festa da família","ser a última pessoa dançando","cochilar no sofá antes da sobremesa","tirar 300 fotos numa noite só","contar a mesma história pela décima vez","levar um tombo dançando","começar a correr em janeiro e parar em fevereiro","ser a pessoa mais engraçada da família","guardar um segredo para sempre","viajar sem planejar nada","chorar de rir com uma piada ruim","ligar para todo mundo à meia-noite","perder a chave de casa hoje","comer uva demais na virada","esquecer onde escondeu os presentes","responder mensagem só três dias depois","virar youtuber de receitas"];
 const NUNCA=["dormi no cinema","fingi que estava dormindo para não ajudar a arrumar a casa","mandei mensagem para a pessoa errada","comi algo que caiu no chão (regra dos 5 segundos!)","cantei no banho achando que ninguém ouvia","esqueci o nome de alguém logo depois de ser apresentado","ri num momento em que era para ficar sério","quebrei alguma coisa e não contei para ninguém","fingi que gostei de um presente","me perdi indo para um lugar que eu já conhecia","tropecei em público e fingi que nada aconteceu","dei tchau para alguém que estava acenando para outra pessoa","maratonei uma série inteira num fim de semana","li o final do livro antes de chegar lá","saí de casa com a roupa do avesso","chorei vendo desenho animado","fiz uma promessa de Ano-Novo que durou menos de uma semana","liguei para alguém sem querer","comi a sobremesa antes do almoço","cortei meu próprio cabelo","cochilei numa aula ou reunião","pulei as sete ondas","caí da cama dormindo","inventei uma desculpa para não ir a um compromisso","fiquei preso num elevador","mandei um áudio sem querer","espiei o presente antes da hora","acordei achando que era dia de semana no sábado","quase perdi um voo ou um ônibus","respondi “você também” quando o garçom disse “bom apetite”","fingi que sabia a letra da música","ri tanto numa ceia que chorei","comi o último pedaço escondido","dei spoiler sem querer","esqueci o celular dentro da geladeira","entrei num lugar empurrando a porta que era de puxar","fiz uma receita que deu muito errado","dancei sozinho na frente do espelho","esqueci o aniversário de alguém da família","usei o pijama o dia inteiro no feriado"];
@@ -250,7 +297,8 @@ const CON={
 
 /* ---------- abas ---------- */
 let view=store.get('view','prov');
-function show(v){view=v;store.set('view',v);
+function show(v,remote){view=v;store.set('view',v);
+ const bro=v==='nos'||v==='con';$('#netbar').hidden=!bro;if(bro&&!remote&&typeof broView!=='undefined'&&v!==broView){broView=v;send()}
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  if(v!=='mim'&&mim.run)mimStop(true);
@@ -341,33 +389,51 @@ mimRender();
 })();
 
 /* ---------- quem de nós dois ---------- */
-const nos=Object.assign({names:['',''],order:shuffle(NOS.map((_,i)=>i)),i:0,agr:0,dis:0,voted:false},store.get('nos',{}));
+const nos=Object.assign({names:['',''],order:shuffle(NOS.map((_,i)=>i)),i:0,agr:0,dis:0,voted:false,v:[null,null]},store.get('nos',{}));
 if(!Array.isArray(nos.order)||nos.order.length!==NOS.length)nos.order=shuffle(NOS.map((_,i)=>i));
-const nosSave=()=>store.set('nos',nos);
+if(!Array.isArray(nos.v))nos.v=[null,null];
+const nosSave=()=>{store.set('nos',nos);send()};
 const nm=i=>esc(nos.names[i]||(i?'Meu irmão':'Eu'));
-let cdT=0;
+let cdT=0,shownRev='',revBusy=false;
+const nosNext=agree=>{nos[agree?'agr':'dis']++;nos.voted=false;nos.v=[null,null];nos.i++;$('#c321').textContent='';$('#c321').className='count321';nosSave();if(agree)confetti(40);nosRender(true)};
 function nosRender(anim){
  $('#agr').textContent=nos.agr;$('#dis').textContent=nos.dis;
+ $('#nosNames').hidden=connected;
  for(const i of [0,1]){const n=$('#n'+i);if(document.activeElement!==n)n.value=nos.names[i]}
- const card=$('#nosCard'),b=$('#nosBtns');
- if(nos.i>=NOS.length){card.innerHTML=`<div class="emo">🏆</div><div class="big">Fim das perguntas!</div><div class="sub">Vocês concordaram em <b>${nos.agr}</b> e discordaram em <b>${nos.dis}</b>.<br>${nos.agr>=nos.dis?'Se conhecem muito bem 😄':'Muito assunto para conversar 😂'}</div>`;b.innerHTML=`<button class="pri" id="nosAgain">Jogar de novo</button>`;$('#nosAgain').onclick=nosReset;return}
- card.innerHTML=`<span class="num">${nos.i+1}/${NOS.length}</span><div class="pre">Quem de nós dois…</div><div class="big">${esc(NOS[nos.order[nos.i]])}?</div><div class="sub">${nm(0)} ou ${nm(1)}?</div>`;
+ const card=$('#nosCard'),b=$('#nosBtns'),c3=$('#c321');
+ if(nos.i>=NOS.length){c3.textContent='';card.innerHTML=`<div class="emo">🏆</div><div class="big">Fim das perguntas!</div><div class="sub">Vocês concordaram em <b>${nos.agr}</b> e discordaram em <b>${nos.dis}</b>.<br>${nos.agr>=nos.dis?'Se conhecem muito bem 😄':'Muito assunto para conversar 😂'}</div>`;b.innerHTML=`<button class="pri" id="nosAgain">Jogar de novo</button>`;$('#nosAgain').onclick=nosReset;return}
+ const key=nos.i+':'+nos.order[nos.i],both=nos.v[0]!=null&&nos.v[1]!=null;
+ let extra='';
+ if(connected&&both&&shownRev===key)extra=`<div class="rev"><div><b>${nm(0)}</b> apontou<span>👉 ${nm(nos.v[0])}</span></div><div><b>${nm(1)}</b> apontou<span>👉 ${nm(nos.v[1])}</span></div></div>`;
+ card.innerHTML=`<span class="num">${nos.i+1}/${NOS.length}</span><div class="pre">Quem de nós dois…</div><div class="big">${esc(NOS[nos.order[nos.i]])}?</div>`+(extra||`<div class="sub">${nm(0)} ou ${nm(1)}?</div>`);
  if(anim){card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip')}
- if(!nos.voted){b.innerHTML=`<button class="pri" id="go321">3, 2, 1… apontem!</button>`;$('#go321').onclick=countdown}
- else{b.innerHTML=`<button class="ok" data-r="agr">🤝 Concordamos</button><button class="no" data-r="dis">😅 Discordamos</button>`;b.querySelectorAll('button').forEach(x=>x.onclick=()=>{nos[x.dataset.r]++;nos.voted=false;nos.i++;$('#c321').textContent='';$('#c321').className='count321';nosSave();if(x.dataset.r==='agr')confetti(40);nosRender(true)})}
+ if(!connected){
+  if(!nos.voted){b.innerHTML=`<button class="pri" id="go321">3, 2, 1… apontem!</button>`;$('#go321').onclick=countdown}
+  else{b.innerHTML=`<button class="ok" data-r="1">🤝 Concordamos</button><button class="no" data-r="0">😅 Discordamos</button>`;b.querySelectorAll('button').forEach(x=>x.onclick=()=>nosNext(x.dataset.r==='1'))}
+  return}
+ // à distância: cada um escolhe escondido no próprio celular e as respostas aparecem juntas
+ if(both){
+  if(shownRev!==key){if(!revBusy){revBusy=true;b.innerHTML='';let n=3;c3.className='count321';c3.textContent=n;clearInterval(cdT);
+    cdT=setInterval(()=>{n--;if(n>0)c3.textContent=n;else{clearInterval(cdT);revBusy=false;const k2=nos.i+':'+nos.order[nos.i];if(k2!==key||nos.v[0]==null||nos.v[1]==null){nosRender();return}shownRev=key;const ag=nos.v[0]===nos.v[1];c3.className='count321 go';c3.textContent=ag?'🤝 Concordaram!':'😅 Discordaram!';if(ag)confetti(50);nosRender()}},700)}
+   return}
+  b.innerHTML=`<button class="pri" id="nosGo">Próxima pergunta</button>`;$('#nosGo').onclick=()=>{if(nos.i+':'+nos.order[nos.i]!==key)return;nosNext(nos.v[0]===nos.v[1])};return}
+ if(!revBusy){c3.className='count321';c3.textContent=''}
+ const other=1-me;
+ if(nos.v[me]==null){b.innerHTML=`<div class="vote"><p>Escolha escondido no seu celular 🤫</p><div class="row"><button class="pri" data-p="0">👉 ${nm(0)}</button><button class="pri" data-p="1">👉 ${nm(1)}</button></div>${nos.v[other]!=null?`<p class="small">✅ ${nm(other)} já escolheu</p>`:''}</div>`;
+  b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{nos.v[me]=+x.dataset.p;nosSave();nosRender()})}
+ else{b.innerHTML=`<div class="vote"><p>✅ Você já escolheu.<br>Esperando ${nm(other)}…</p><button class="ghost" id="nosUndo">Mudar meu voto</button></div>`;$('#nosUndo').onclick=()=>{nos.v[me]=null;nosSave();nosRender()}}
 }
 function countdown(){const el=$('#c321');let n=3;el.className='count321';el.textContent=n;$('#nosBtns').innerHTML='';clearInterval(cdT);
  cdT=setInterval(()=>{n--;if(n>0)el.textContent=n;else{clearInterval(cdT);el.className='count321 go';el.textContent='👉 Apontem!';nos.voted=true;nosSave();nosRender()}},800)}
-function nosReset(){Object.assign(nos,{order:shuffle(NOS.map((_,i)=>i)),i:0,agr:0,dis:0,voted:false});nosSave();$('#c321').textContent='';nosRender(true)}
-for(const i of [0,1])$('#n'+i).oninput=e=>{nos.names[i]=e.target.value.trim();nosSave();nosRender()};
-nosRender();
+function nosReset(){Object.assign(nos,{order:shuffle(NOS.map((_,i)=>i)),i:0,agr:0,dis:0,voted:false,v:[null,null]});nosSave();$('#c321').textContent='';nosRender(true)}
+for(const i of [0,1])$('#n'+i).oninput=e=>{nos.names[i]=e.target.value.trim().slice(0,20);nosSave();nosRender()};
 {const r=document.createElement('div');r.className='row';r.innerHTML='<button class="ghost" id="nosRestart">Recomeçar o jogo</button>';$('#v-nos').append(r);$('#nosRestart').onclick=()=>{if(nos.i>0&&!confirm('Recomeçar e zerar o placar?'))return;nosReset()}}
 
 /* ---------- nossa conversa ---------- */
 const CON_ITEMS=Object.entries(CON).flatMap(([c,o])=>o.l.map(t=>({t,c})));
 const con=Object.assign({on:'inf',done:[],saved:[],turn:0,cur:null,end:false},store.get('con',{}));
 if(!CON[con.on])con.on='inf';
-const conSave=()=>store.set('con',con);
+const conSave=()=>{store.set('con',con);send()};
 function conPick(){const left=CON_ITEMS.map((x,i)=>i).filter(i=>CON_ITEMS[i].c===con.on&&!con.done.includes(i));con.cur=left.length?pick(left):null;con.end=false}
 function conRender(anim){
  $('#conLv').innerHTML=Object.entries(CON).map(([k,c])=>{const tot=c.l.length,d=CON_ITEMS.filter((x,i)=>x.c===k&&con.done.includes(i)).length;return `<button class="chip ${con.on===k?'on':''}" style="--c:${c.c}" data-k="${k}">${c.n} <small>${d}/${tot}</small></button>`}).join('');
@@ -391,9 +457,232 @@ $('#conSave').onclick=()=>{if(con.cur==null)return;con.saved=con.saved.includes(
 $('#conEnd').onclick=()=>{con.end=true;conSave();conRender(true);confetti(60)};
 if(con.cur==null||!CON_ITEMS[con.cur]||CON_ITEMS[con.cur].c!==con.on)conPick();
 conRender();
+nosRender();
 {const r=document.createElement('div');r.className='row';r.innerHTML='<button class="ghost" id="conRestart">Recomeçar do zero</button>';$('#v-con').append(r);$('#conRestart').onclick=()=>{if(!confirm('Recomeçar todas as perguntas e apagar as guardadas?'))return;Object.assign(con,{done:[],saved:[],turn:0,end:false});conPick();conSave();conRender(true)}}
 
+/* ---------- jogar à distância (dois celulares) ---------- */
+// Conexão direta entre os navegadores (PeerJS). Se a rede bloquear, as mensagens passam cifradas por um servidor público (MQTT).
+const PFX='jogos-virada-v1-';
+let peer=null,roomCode='',roomSecret='',lastSecret='',lastCode='',myName=store.get('myname',''),gMsg='',hMsg='',lastFail='',broView=view==='con'?'con':'nos',lastRxView='';
+let hostTries=0,gTries=0,retryPending=false,openT=null,stuckT=null,relayHost=null,relayG=null,mqttP=null,peerP=null,wl=null,lastRx=0;
+const opts=()=>Object.assign({debug:0},window.__PEER_OPTS||{});
+const loadJs=(src,g)=>new Promise((ok,no)=>{if(window[g])return ok(window[g]);const s=document.createElement('script');s.src=src;s.onload=()=>window[g]?ok(window[g]):no();s.onerror=no;document.head.appendChild(s)});
+const loadPeer=()=>peerP||(peerP=loadJs('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','Peer').catch(e=>{peerP=null;throw e}));
+const loadMqtt=()=>mqttP||(mqttP=loadJs('https://unpkg.com/mqtt@5.18.0/dist/mqtt.min.js','mqtt').catch(e=>{mqttP=null;throw e}));
+const RELAYS=window.__RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const mkCode=()=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({length:5},()=>a[Math.floor(Math.random()*a.length)]).join('')};
+const mkSecret=()=>{const a='abcdefghijkmnpqrstuvwxyz23456789';return Array.from(crypto.getRandomValues(new Uint8Array(14)),x=>a[x%32]).join('')};
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+async function relayKeys(code,sec){
+ const h=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(t)));
+ const k=await crypto.subtle.importKey('raw',await h('k|'+PFX+code+'|'+sec),'AES-GCM',false,['encrypt','decrypt']);
+ return {k,topic:'sala-cifrada/'+Array.from((await h('t|'+PFX+code+'|'+sec)).slice(0,16),x=>x.toString(16).padStart(2,'0')).join('')};
+}
+const seal=async(k,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,te.encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return b64(u)};
+const unseal=async(k,s)=>{const u=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12))))};
+const outQ=(k,cl,topic,sid)=>{let q=Promise.resolve();return x=>{q=q.then(()=>seal(k,Object.assign({sid},x))).then(s=>cl.publish(topic,s,{qos:1})).catch(()=>{})}};
+const inQ=(k,fn)=>{let q=Promise.resolve();return (_,buf)=>{q=q.then(()=>unseal(k,buf.toString())).then(fn,()=>{})}};
+function fakeConn(sendFn,closeFn){
+ const h={},c={open:false,dead:false,
+  on:(e,f)=>((h[e]=h[e]||[]).push(f),c),
+  emit:(e,a)=>(h[e]||[]).forEach(f=>{try{f(a)}catch(err){console.error(err)}}),
+  send:m=>{if(c.open)sendFn(m)},
+  end:()=>{if(c.dead)return;c.dead=true;const w=c.open;c.open=false;if(w)c.emit('close')},
+  close:()=>{if(c.dead)return;try{closeFn()}catch{}c.end()}};
+ return c;
+}
+async function hostRelay(code,sec){
+ if(relayHost&&relayHost.code===code)return;
+ stopHostRelay();
+ const R={code,clients:[],stop:false,sid:null,fc:null,out:null,last:0,hb:null};relayHost=R;
+ try{
+  const M=await loadMqtt(),{k,topic}=await relayKeys(code,sec);if(R.stop)return;
+  R.hb=setInterval(()=>{if(R.fc&&R.fc.open){R.out({t:'ping'});if(Date.now()-R.last>45000)R.fc.close()}},5000);
+  RELAYS.forEach(url=>{
+   const cl=M.connect(url,{reconnectPeriod:4000,connectTimeout:10000,keepalive:30});R.clients.push(cl);
+   cl.on('connect',()=>cl.subscribe(topic+'/h',{qos:1}));
+   cl.on('error',()=>{});
+   cl.on('message',inQ(k,o=>{
+    if(R.stop||relayHost!==R||!o||typeof o.sid!=='string')return;
+    if(o.t==='req'){
+     const out=outQ(k,cl,topic+'/g',o.sid);
+     if(R.fc&&R.sid===o.sid&&R.fc.open){R.last=Date.now();out({t:'ack'});return}
+     const fc=fakeConn(m=>out({t:'d',m}),()=>out({t:'bye'}));
+     Object.assign(R,{fc,sid:o.sid,out,last:Date.now()});
+     const old=conn;bind(fc);if(old&&old!==fc)try{old.close()}catch{}
+     out({t:'ack'});fc.open=true;fc.emit('open');
+    }else if(o.sid===R.sid&&R.fc){
+     R.last=Date.now();
+     if(o.t==='d')R.fc.emit('data',o.m);else if(o.t==='bye')R.fc.end();
+    }
+   }));
+  });
+ }catch{}
+}
+function stopHostRelay(){if(!relayHost)return;const R=relayHost;relayHost=null;R.stop=true;clearInterval(R.hb);R.clients.forEach(x=>{try{x.end(true)}catch{}})}
+function stopGuestRelay(){if(!relayG)return;const g=relayG;relayG=null;g.stop=true;clearInterval(g.hb);clearInterval(g.reqT);clearTimeout(g.giveUp);try{g.fc&&g.fc.close()}catch{}try{g.cl&&g.cl.end(true)}catch{}}
+async function guestRelay(c){
+ clearTimeout(stuckT);clearTimeout(openT);
+ if(relayG||connected||role!=='guest'||!lastSecret)return false;
+ const g={stop:false};relayG=g;
+ try{peer?.destroy()}catch{}peer=null;
+ gMsg='A rede bloqueou a ligação direta. Tentando outro caminho…';netUI();
+ let M,keys;try{M=await loadMqtt();keys=await relayKeys(c,lastSecret)}catch{}
+ const sid=mkSecret();
+ for(const url of (M&&keys?RELAYS:[])){
+  if(g.stop)return true;
+  const ok=await new Promise(res=>{
+   const {k,topic}=keys,cl=M.connect(url,{reconnectPeriod:4000,connectTimeout:10000,keepalive:30});g.cl=cl;
+   const out=outQ(k,cl,topic+'/h',sid);let last=Date.now(),acked=false;
+   const fc=fakeConn(m=>out({t:'d',m}),()=>{out({t:'bye'});setTimeout(()=>{try{cl.end(true)}catch{}},800)});g.fc=fc;
+   cl.on('error',()=>{});
+   cl.on('connect',()=>cl.subscribe(topic+'/g',{qos:1},()=>{if(!acked)out({t:'req'})}));
+   g.reqT=setInterval(()=>{if(!acked&&cl.connected)out({t:'req'})},3000);
+   g.giveUp=setTimeout(()=>{if(!acked){clearInterval(g.reqT);try{cl.end(true)}catch{}res(false)}},15000);
+   cl.on('message',inQ(k,o=>{
+    if(g.stop||relayG!==g||!o||o.sid!==sid)return;last=Date.now();
+    if(o.t==='ack'&&!acked){
+     acked=true;clearInterval(g.reqT);clearTimeout(g.giveUp);
+     fc.on('close',()=>{if(relayG===g){clearInterval(g.hb);relayG=null;try{cl.end(true)}catch{}}});
+     bind(fc);fc.open=true;fc.emit('open');res(true);
+     g.hb=setInterval(()=>{out({t:'ping'});if(Date.now()-last>45000)fc.close()},5000);
+    }else if(o.t==='d')fc.emit('data',o.m);
+    else if(o.t==='bye')fc.end();
+   }));
+  });
+  if(ok||g.stop)return true;
+ }
+ if(relayG===g){relayG=null;if(!connected&&role==='guest'){gTries=0;gMsg='';netErr('ice')}}
+ return true;
+}
+const watchIce=(cn,on)=>{try{const pc=cn.peerConnection;if(pc)pc.addEventListener('iceconnectionstatechange',()=>on(pc.iceConnectionState))}catch{}};
+const wake=async()=>{try{if('wakeLock' in navigator&&!document.hidden&&role!=='solo'&&!wl)wl=await navigator.wakeLock.request('screen'),wl.addEventListener('release',()=>wl=null)}catch{}};
+
+function startHost(code){
+ role='host';me=0;nos.names[0]=myName;if(!code)roomCode='';netUI();
+ const c=code||mkCode();let opened=false;if(!code)roomSecret=mkSecret();
+ try{peer?.destroy()}catch{}
+ const pr=peer=new Peer(PFX+c,opts());
+ pr.on('open',()=>{opened=true;hostTries=0;const isNew=!roomCode;roomCode=c;store.set('room',{c,s:roomSecret,t:Date.now()});netUI();if(isNew)showRoom();hostRelay(c,roomSecret)});
+ pr.on('connection',cn=>{hMsg='alguém está entrando…';netUI();watchIce(cn,st=>{if(st==='failed'&&!connected){hMsg='a rede bloqueou a ligação direta, tentando outro caminho';netUI()}});const old=conn;bind(cn);if(old&&old!==cn)try{old.close()}catch{}});
+ pr.on('disconnected',()=>setTimeout(()=>{if(pr===peer&&pr.disconnected&&!pr.destroyed&&!document.hidden)try{pr.reconnect()}catch{}},1500));
+ pr.on('error',e=>{
+  if(pr!==peer)return;
+  if(e.type==='unavailable-id'){
+   if(opened)setTimeout(()=>{if(pr===peer&&pr.disconnected&&!pr.destroyed)try{pr.reconnect()}catch{}},3000);
+   else if(code&&++hostTries<60)setTimeout(()=>{if(pr===peer)startHost(c)},3000);
+   else startHost();
+  }else if(['network','server-error','socket-error','socket-closed','disconnected'].includes(e.type)){
+   if(opened||code)setTimeout(()=>{if(pr===peer&&role==='host'){if(pr.destroyed)startHost(c);else if(pr.disconnected)try{pr.reconnect()}catch{}}},3000);else netErr(e.type);
+  }else if(e.type!=='peer-unavailable')netErr(e.type);
+ });
+}
+function startGuest(c){
+ stopGuestRelay();clearTimeout(stuckT);role='guest';me=1;retryPending=false;gMsg=`Conectando… (${gTries+1}ª tentativa)`;netUI();
+ try{peer?.destroy()}catch{}
+ const pr=peer=new Peer(opts());
+ pr.on('open',()=>{gMsg=`Procurando a sala ${c}…`;netUI();const cn=pr.connect(PFX+c,{reliable:true});
+  watchIce(cn,st=>{if(st==='checking'){gMsg='Sala encontrada, ligando os celulares…';netUI();clearTimeout(stuckT);stuckT=setTimeout(()=>{if(!connected&&pr===peer)guestRelay(c)},7000)}else if(st==='failed'||st==='disconnected'&&!connected){lastFail='ice';if(lastSecret)guestRelay(c);else{gMsg='A rede bloqueou a ligação entre os celulares';netUI()}}});
+  bind(cn);clearTimeout(openT);openT=setTimeout(()=>{if(!connected&&pr===peer){if(lastSecret)guestRelay(c);else retryGuest(c)}},15000)});
+ pr.on('error',e=>{if(pr!==peer)return;lastFail=e.type==='peer-unavailable'?(lastFail==='ice'?'ice':'sala'):['network','server-error','socket-error','socket-closed'].includes(e.type)?'servidor':lastFail;if(e.type==='peer-unavailable'||['network','server-error','socket-error','socket-closed','webrtc'].includes(e.type))retryGuest(c);else netErr(e.type)});
+}
+function retryGuest(c){
+ clearTimeout(openT);if(connected||retryPending||relayG||role!=='guest')return;
+ if(++gTries>20){gTries=0;gMsg='';netErr(lastFail==='ice'?'ice':lastFail==='servidor'?'network':'peer-unavailable');return}
+ retryPending=true;netUI();
+ setTimeout(()=>{retryPending=false;if(!connected&&role==='guest')startGuest(c)},3000);
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)return;wake();
+ if(role==='host'&&peer&&roomCode){if(peer.destroyed)startHost(roomCode);else if(peer.disconnected)try{peer.reconnect()}catch{}}
+ if(role==='guest'&&!connected&&lastCode&&!retryPending&&!relayG)startGuest(lastCode);
+});
+setInterval(()=>{if(!conn||!connected)return;try{conn.send({t:'ping'})}catch{}
+ if(Date.now()-lastRx>45000){const c=conn;try{c.close()}catch{}if(conn===c){connected=false;conn=null;netUI();if(role==='guest'&&lastCode){gTries=0;retryGuest(lastCode)}}}},5000);
+
+// estado compartilhado: as duas abas do irmão
+send=()=>{if(conn&&conn.open&&connected)try{conn.send({t:'state',s:{nos,con,view:broView}})}catch{}};
+const isIdx=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
+function applyState(s){
+ if(!s||typeof s!=='object')return;
+ const n=s.nos,c=s.con;
+ if(n&&typeof n==='object'&&Array.isArray(n.order)&&n.order.length===NOS.length&&n.order.every(x=>isIdx(x,NOS.length))&&new Set(n.order).size===NOS.length){
+  const sameQ=n.i===nos.i&&n.order[n.i]===nos.order[nos.i];
+  const v=Array.isArray(n.v)?[0,1].map(k=>n.v[k]===0||n.v[k]===1?n.v[k]:null):[null,null];
+  if(sameQ&&v[me]==null&&nos.v[me]!=null&&!n.reset)v[me]=nos.v[me]; // não perder o meu voto se os dois votaram ao mesmo tempo
+  Object.assign(nos,{order:n.order,i:Number.isInteger(n.i)?Math.max(0,Math.min(NOS.length,n.i)):0,agr:Math.max(0,n.agr|0),dis:Math.max(0,n.dis|0),voted:!!n.voted,v,
+   names:Array.isArray(n.names)?[0,1].map(k=>String(n.names[k]||'').slice(0,20)):nos.names});
+  store.set('nos',nos);
+ }
+ if(c&&typeof c==='object'&&CON[c.on]){
+  const N=CON_ITEMS.length,ok=a=>Array.isArray(a)?[...new Set(a.filter(x=>isIdx(x,N)))]:[];
+  Object.assign(con,{on:c.on,done:ok(c.done),saved:ok(c.saved),turn:c.turn===1?1:0,cur:isIdx(c.cur,N)?c.cur:null,end:!!c.end});
+  store.set('con',con);
+ }
+ nosRender();conRender();netUI();
+ if((s.view==='nos'||s.view==='con')&&s.view!==lastRxView){lastRxView=s.view;broView=s.view;if(view!==s.view)show(s.view,true)}
+}
+function bind(cn){
+ conn=cn;let wasOpen=false;
+ cn.on('open',()=>{wasOpen=true;lastRx=Date.now();connected=true;gTries=0;gMsg='';hMsg='';lastFail='';clearTimeout(openT);lastRxView='';
+  if(role==='guest')cn.send({t:'hello',name:myName});else{nos.names[0]=myName;send()}
+  $('#net').hidden=true;netUI();nosRender();conRender();confetti(60)});
+ cn.on('data',m=>{
+  if(!m||typeof m!=='object')return;if(cn===conn)lastRx=Date.now();if(m.t==='ping')return;
+  if(m.t==='hello'&&role==='host'){nos.names[0]=myName;nos.names[1]=String(m.name||'Irmão').slice(0,20);if(nos.v.some(x=>x!=null)&&!(nos.v[0]!=null&&nos.v[1]!=null))nos.v=[null,null];store.set('nos',nos);broView=view==='con'?'con':'nos';send();netUI();nosRender();conRender()}
+  else if(m.t==='state')applyState(m.s);
+ });
+ cn.on('close',()=>{if(conn!==cn||!wasOpen)return;connected=false;conn=null;netUI();nosRender();conRender();if(role==='guest'&&lastCode){gTries=0;retryGuest(lastCode)}});
+ cn.on('error',()=>{});
+}
+function netErr(t){
+ const msg=t==='ice'?'A sala foi encontrada, mas a rede de um dos celulares bloqueou a ligação. Tentem trocar do 4G para o Wi-Fi (ou o contrário).':t==='peer-unavailable'?'Sala não encontrada. Confira o código e se a página de quem criou a sala continua aberta.':t==='network'||t==='server-error'||t==='socket-error'?'Sem internet ou servidor de conexão fora do ar. Tente de novo em instantes.':'Não foi possível conectar ('+t+').';
+ try{peer?.destroy()}catch{}peer=null;role='solo';connected=false;netUI();openNet();$('#netMsg').textContent=msg;
+}
+function netUI(){
+ const bar=$('#netbar');bar.className='netbar'+(connected?' on':role!=='solo'?' wait':'');
+ const other=nm(1-me);
+ $('#netTxt').textContent=connected?`Conectado com ${nos.names[1-me]||'a outra pessoa'} 💛`:role==='host'?(roomCode?(hMsg?`Sala ${roomCode}: ${hMsg}`:`Sala ${roomCode}: esperando a outra pessoa entrar…`):'Criando a sala…'):role==='guest'?(gMsg||'Conectando…'):'Jogando neste celular';
+ $('#netBtn').textContent=role==='solo'?'📞 Jogar à distância':connected?'Sala':role==='host'?'Ver link':'Tentar de novo';
+ $('#netLeave').hidden=role==='solo';
+}
+function openNet(){$('#net').hidden=false;$('#netMsg').textContent='';$('#myNm').value=myName;
+ const inRoom=role==='host'&&roomCode;$('#netRoom').hidden=!inRoom;$('#netStart').hidden=role!=='solo'||!!pendingJoin;$('#netJoinLink').hidden=!(role==='solo'&&pendingJoin);
+ if(pendingJoin)$('#joinLinkBtn').textContent='Entrar na sala '+pendingJoin.c;
+ $('#myNm').closest('label').hidden=role!=='solo';
+ $('#netH').textContent=connected?'📞 Vocês estão conectados':'📞 Jogar à distância';
+}
+function showRoom(){openNet();$('#rcode').textContent=roomCode;
+ const local=location.protocol==='file:';
+ $('#rlink').value=local?'(abra o site pela internet para ter o link)':location.href.split('#')[0]+'#'+roomCode+'-'+roomSecret;
+ $('#rshare').hidden=!navigator.share||local;$('#rcopy').disabled=local;
+}
+const getName=()=>{myName=$('#myNm').value.trim().slice(0,20);if(!myName){$('#myNm').focus();$('#netMsg').textContent='Escreva seu nome para começar.';return false}store.set('myname',myName);return true};
+const needPeer=async()=>{try{await loadPeer();return true}catch{$('#netMsg').textContent='Não consegui carregar a parte de conexão. Confira a internet e tente de novo.';return false}};
+let pendingJoin=null;
+$('#netBtn').onclick=()=>{if(role==='host'&&roomCode)showRoom();else if(role==='guest'&&!connected&&lastCode){gTries=0;startGuest(lastCode)}else openNet()};
+$('#netClose').onclick=()=>{$('#net').hidden=true};
+$('#net').addEventListener('click',e=>{if(e.target.id==='net')$('#net').hidden=true});
+$('#mkRoom').onclick=async()=>{if(!getName()||!await needPeer())return;$('#netMsg').textContent='';startHost();wake()};
+const joinWith=async(c,sec)=>{c=(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5){$('#netMsg').textContent='O código tem 5 letras ou números.';return}
+ if(!getName()||!await needPeer())return;lastSecret=/^[a-z0-9]{14}$/.test(sec||'')?sec:'';lastCode=c;pendingJoin=null;gTries=0;$('#net').hidden=true;startGuest(c);wake()};
+$('#joinBtn').onclick=()=>joinWith($('#joinCode').value);
+$('#joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinWith($('#joinCode').value)});
+$('#joinLinkBtn').onclick=()=>joinWith(pendingJoin.c,pendingJoin.s);
+$('#rcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#rlink').value);$('#rcopy').textContent='Copiado!'}catch{$('#rlink').select();$('#rcopy').textContent='Selecionado'}setTimeout(()=>$('#rcopy').textContent='Copiar link',2000)};
+$('#rshare').onclick=()=>{navigator.share({title:'Jogos da Virada',text:'Entra aqui para a gente jogar 💛',url:$('#rlink').value}).catch(()=>{})};
+$('#netLeave').onclick=()=>{if(!confirm('Sair da sala? A conexão entre os celulares será desfeita.'))return;
+ stopGuestRelay();stopHostRelay();const c=conn;conn=null;connected=false;try{c&&c.close()}catch{}try{peer?.destroy()}catch{}peer=null;
+ role='solo';me=0;roomCode='';lastCode='';store.set('room',null);$('#net').hidden=true;netUI();nosRender();conRender()};
+function netBoot(){
+ netUI();
+ const hm=location.hash.slice(1).match(/^([A-Za-z0-9]{5})(?:-([a-z0-9]{14}))?$/);
+ if(hm){pendingJoin={c:hm[1].toUpperCase(),s:hm[2]||''};history.replaceState(null,'',location.pathname);show('nos');openNet();if(!myName)$('#myNm').focus()}
+}
+
 show(view);
+netBoot();
 </script>
 </body>
 </html>
