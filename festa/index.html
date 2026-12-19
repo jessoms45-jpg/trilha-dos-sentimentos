@@ -586,18 +586,19 @@ triRender();
 
 /* ---------- quanto você me conhece ---------- */
 const kn=Object.assign({names:['',''],order:shuffle(KN.map((_,i)=>i)),i:0,turn:0,pts:[0,0]},store.get('kn',{}));
-if(!Array.isArray(kn.order)||kn.order.length!==KN.length)kn.order=shuffle(KN.map((_,i)=>i));
+if(!Array.isArray(kn.order)||!kn.order.length||kn.order.length>KN.length||kn.order.some(x=>!KN[x]))kn.order=shuffle(KN.map((_,i)=>i));
 const knSave=()=>store.set('kn',kn);
 const kName=i=>esc(kn.names[i]||(i?'Meu esposo':'Eu'));
 function knRender(anim){
  for(const i of [0,1]){$('#kp'+i).textContent=kn.pts[i];$('#kl'+i).innerHTML=kName(i)+' acertou';const n=$('#k'+i);if(document.activeElement!==n)n.value=kn.names[i]}
  const card=$('#knCard'),b=$('#knBtns');
- if(kn.i>=KN.length){const w=kn.pts[0]===kn.pts[1]?'Empate! Vocês se conhecem na mesma medida 💘':`${kName(kn.pts[0]>kn.pts[1]?0:1)} venceu! 🏆`;card.innerHTML=`<div class="emo">💘</div><div class="big">Fim do jogo!</div><div class="sub">${w}</div>`;b.innerHTML=`<button class="pri" id="knAgain">Jogar de novo</button>`;$('#knAgain').onclick=knReset;return}
+ if(kn.i>=kn.order.length){const w=kn.pts[0]===kn.pts[1]?'Empate! Vocês se conhecem na mesma medida 💘':`${kName(kn.pts[0]>kn.pts[1]?0:1)} venceu! 🏆`;card.innerHTML=`<div class="emo">💘</div><div class="big">Fim do jogo!</div><div class="sub">${w}</div>`;b.innerHTML=`<button class="pri" id="knAgain">Jogar de novo</button>`;$('#knAgain').onclick=knReset;return}
  const g=kn.turn,t=1-g,q=esc(KN[kn.order[kn.i]]).replace(/\{x\}/g,`<span style="color:#d6336c">${kName(t)}</span>`);
- card.innerHTML=`<span class="num">${kn.i+1}/${KN.length}</span><div class="pre">🎯 Vez de ${kName(g)} adivinhar</div><div class="big">${q}</div><div class="sub">${kName(g)} responde, e ${kName(t)} diz se acertou.</div>`;
+ card.innerHTML=`<span class="num">${kn.i+1}/${kn.order.length}</span><div class="pre">🎯 Vez de ${kName(g)} adivinhar</div><div class="big">${q}</div><div class="sub">${kName(g)} responde, e ${kName(t)} diz se acertou.</div>`;
  if(anim){card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip')}
- b.innerHTML=`<button class="no" data-r="0">❌ Errou</button><button class="ok" data-r="1">✅ Acertou!</button>`;
- b.querySelectorAll('button').forEach(x=>x.onclick=()=>{if(x.dataset.r==='1'){kn.pts[g]++;confetti(40)}kn.i++;kn.turn=1-kn.turn;knSave();knRender(true)});
+ b.innerHTML=`<button class="no" data-r="0">❌ Errou</button><button class="ok" data-r="1">✅ Acertou!</button><button class="ghost" id="knSkip">🔄 Pular pergunta</button>`;
+ $('#knSkip').onclick=()=>{kn.order.splice(kn.i,1);knSave();knRender(true)};
+ b.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>{if(x.dataset.r==='1'){kn.pts[g]++;confetti(40)}kn.i++;kn.turn=1-kn.turn;knSave();knRender(true)});
 }
 function knReset(){Object.assign(kn,{order:shuffle(KN.map((_,i)=>i)),i:0,turn:0,pts:[0,0]});knSave();knRender(true)}
 for(const i of [0,1])$('#k'+i).oninput=e=>{kn.names[i]=e.target.value.trim().slice(0,20);knSave();knRender()};
@@ -606,7 +607,7 @@ knRender();
 
 /* ---------- quem de nós dois ---------- */
 const nos=Object.assign({names:['',''],order:shuffle(NOS.map((_,i)=>i)),i:0,agr:0,dis:0,voted:false,v:[null,null]},store.get('nos',{}));
-if(!Array.isArray(nos.order)||nos.order.length!==NOS.length)nos.order=shuffle(NOS.map((_,i)=>i));
+if(!Array.isArray(nos.order)||!nos.order.length||nos.order.length>NOS.length||nos.order.some(x=>!NOS[x]))nos.order=shuffle(NOS.map((_,i)=>i));
 if(!Array.isArray(nos.v))nos.v=[null,null];
 const nosSave=()=>{store.set('nos',nos);send()};
 const nm=i=>esc(nos.names[i]||(i?'Meu irmão':'Eu'));
@@ -617,14 +618,14 @@ function nosRender(anim){
  $('#nosNames').hidden=connected;
  for(const i of [0,1]){const n=$('#n'+i);if(document.activeElement!==n)n.value=nos.names[i]}
  const card=$('#nosCard'),b=$('#nosBtns'),c3=$('#c321');
- if(nos.i>=NOS.length){c3.textContent='';card.innerHTML=`<div class="emo">🏆</div><div class="big">Fim das perguntas!</div><div class="sub">Vocês concordaram em <b>${nos.agr}</b> e discordaram em <b>${nos.dis}</b>.<br>${nos.agr>=nos.dis?'Se conhecem muito bem 😄':'Muito assunto para conversar 😂'}</div>`;b.innerHTML=`<button class="pri" id="nosAgain">Jogar de novo</button>`;$('#nosAgain').onclick=nosReset;return}
+ if(nos.i>=nos.order.length){c3.textContent='';card.innerHTML=`<div class="emo">🏆</div><div class="big">Fim das perguntas!</div><div class="sub">Vocês concordaram em <b>${nos.agr}</b> e discordaram em <b>${nos.dis}</b>.<br>${nos.agr>=nos.dis?'Se conhecem muito bem 😄':'Muito assunto para conversar 😂'}</div>`;b.innerHTML=`<button class="pri" id="nosAgain">Jogar de novo</button>`;$('#nosAgain').onclick=nosReset;return}
  const key=nos.i+':'+nos.order[nos.i],both=nos.v[0]!=null&&nos.v[1]!=null;
  let extra='';
  if(connected&&both&&shownRev===key)extra=`<div class="rev"><div><b>${nm(0)}</b> apontou<span>👉 ${nm(nos.v[0])}</span></div><div><b>${nm(1)}</b> apontou<span>👉 ${nm(nos.v[1])}</span></div></div>`;
- card.innerHTML=`<span class="num">${nos.i+1}/${NOS.length}</span><div class="pre">Quem de nós dois…</div><div class="big">${esc(NOS[nos.order[nos.i]])}?</div>`+(extra||`<div class="sub">${nm(0)} ou ${nm(1)}?</div>`);
+ card.innerHTML=`<span class="num">${nos.i+1}/${nos.order.length}</span><div class="pre">Quem de nós dois…</div><div class="big">${esc(NOS[nos.order[nos.i]])}?</div>`+(extra||`<div class="sub">${nm(0)} ou ${nm(1)}?</div>`);
  if(anim){card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip')}
  if(!connected){
-  if(!nos.voted){b.innerHTML=`<button class="pri" id="go321">3, 2, 1… apontem!</button>`;$('#go321').onclick=countdown}
+  if(!nos.voted){b.innerHTML=`<button class="pri" id="go321">3, 2, 1… apontem!</button><button class="ghost" id="nosSkip">🔄 Pular pergunta</button>`;$('#go321').onclick=countdown;$('#nosSkip').onclick=nosSkip}
   else{b.innerHTML=`<button class="ok" data-r="1">🤝 Concordamos</button><button class="no" data-r="0">😅 Discordamos</button>`;b.querySelectorAll('button').forEach(x=>x.onclick=()=>nosNext(x.dataset.r==='1'))}
   return}
  // à distância: cada um escolhe escondido no próprio celular e as respostas aparecem juntas
@@ -636,9 +637,10 @@ function nosRender(anim){
  if(!revBusy){c3.className='count321';c3.textContent=''}
  const other=1-me;
  if(nos.v[me]==null){b.innerHTML=`<div class="vote"><p>Escolha escondido no seu celular 🤫</p><div class="row"><button class="pri" data-p="0">👉 ${nm(0)}</button><button class="pri" data-p="1">👉 ${nm(1)}</button></div>${nos.v[other]!=null?`<p class="small">✅ ${nm(other)} já escolheu</p>`:''}</div>`;
-  b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{nos.v[me]=+x.dataset.p;nosSave();nosRender()})}
+  b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{nos.v[me]=+x.dataset.p;nosSave();nosRender()});b.insertAdjacentHTML('beforeend','<button class="ghost" id="nosSkip">🔄 Pular pergunta</button>');$('#nosSkip').onclick=nosSkip}
  else{b.innerHTML=`<div class="vote"><p>✅ Você já escolheu.<br>Esperando ${nm(other)}…</p><button class="ghost" id="nosUndo">Mudar meu voto</button></div>`;$('#nosUndo').onclick=()=>{nos.v[me]=null;nosSave();nosRender()}}
 }
+function nosSkip(){if(nos.i>=nos.order.length)return;nos.order.splice(nos.i,1);nos.v=[null,null];nos.voted=false;$('#c321').textContent='';nosSave();nosRender(true)}
 function countdown(){const el=$('#c321');let n=3;el.className='count321';el.textContent=n;$('#nosBtns').innerHTML='';clearInterval(cdT);
  cdT=setInterval(()=>{n--;if(n>0)el.textContent=n;else{clearInterval(cdT);el.className='count321 go';el.textContent='👉 Apontem!';nos.voted=true;nosSave();nosRender()}},800)}
 function nosReset(){Object.assign(nos,{order:shuffle(NOS.map((_,i)=>i)),i:0,agr:0,dis:0,voted:false,v:[null,null]});nosSave();$('#c321').textContent='';nosRender(true)}
@@ -824,11 +826,11 @@ const isIdx=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
 function applyState(s){
  if(!s||typeof s!=='object')return;
  const n=s.nos,c=s.con;
- if(n&&typeof n==='object'&&Array.isArray(n.order)&&n.order.length===NOS.length&&n.order.every(x=>isIdx(x,NOS.length))&&new Set(n.order).size===NOS.length){
+ if(n&&typeof n==='object'&&Array.isArray(n.order)&&n.order.length>0&&n.order.length<=NOS.length&&n.order.every(x=>isIdx(x,NOS.length))&&new Set(n.order).size===n.order.length){
   const sameQ=n.i===nos.i&&n.order[n.i]===nos.order[nos.i];
   const v=Array.isArray(n.v)?[0,1].map(k=>n.v[k]===0||n.v[k]===1?n.v[k]:null):[null,null];
   if(sameQ&&v[me]==null&&nos.v[me]!=null&&!n.reset)v[me]=nos.v[me]; // não perder o meu voto se os dois votaram ao mesmo tempo
-  Object.assign(nos,{order:n.order,i:Number.isInteger(n.i)?Math.max(0,Math.min(NOS.length,n.i)):0,agr:Math.max(0,n.agr|0),dis:Math.max(0,n.dis|0),voted:!!n.voted,v,
+  Object.assign(nos,{order:n.order,i:Number.isInteger(n.i)?Math.max(0,Math.min(n.order.length,n.i)):0,agr:Math.max(0,n.agr|0),dis:Math.max(0,n.dis|0),voted:!!n.voted,v,
    names:Array.isArray(n.names)?[0,1].map(k=>String(n.names[k]||'').slice(0,20)):nos.names});
   store.set('nos',nos);
  }

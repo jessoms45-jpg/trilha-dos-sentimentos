@@ -580,7 +580,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     <div class="cm-pick" id="cmPick" role="group" aria-label="Escolher baralho"></div>
     <div class="cm-table">
       <div class="cm-left"><button type="button" class="cm-deck" id="cmDeck" aria-label="Tirar uma carta"></button><p class="note" id="cmLeft"></p>
-        <div class="row" style="justify-content:center"><button class="pri" id="cmDraw" type="button">Tirar uma carta</button><button id="cmPass" type="button">Passar esta carta</button><button id="cmShuf" type="button">↺ Embaralhar</button></div></div>
+        <div class="row" style="justify-content:center"><button class="pri" id="cmDraw" type="button">Tirar uma carta</button><button id="cmPass" type="button">🔄 Trocar carta</button><button id="cmShuf" type="button">↺ Embaralhar</button></div></div>
       <div id="cmCard" class="cm-cardbox" aria-live="polite"></div>
     </div>
     <div id="cmHist" class="cm-hist"></div>
@@ -1533,7 +1533,7 @@ const cmDraw=()=>{const B=S.cm;if(!B.order.length)return;const [cat,i]=B.order.s
 $('cmPick').addEventListener('click',e=>{const b=e.target.closest('[data-cmk]');if(!b||S.cm.k===b.dataset.cmk)return;S.cm=cmNew(b.dataset.cmk);sync()});
 $('cmDeck').onclick=cmDraw;$('cmDraw').onclick=cmDraw;
 $('cmShuf').onclick=()=>{if(S.cm.k){S.cm=cmNew(S.cm.k);sync()}};
-$('cmPass').onclick=()=>{const B=S.cm,c=B.cur;if(!c)return;const i=CM_D[c.cat].q.indexOf(c.text);B.hist.pop();if(i>=0)B.order.push([c.cat,i]);cmDraw()};
+$('cmPass').onclick=()=>{const B=S.cm,c=B.cur;if(!c)return;const i=CM_D[c.cat].q.indexOf(c.text);B.hist.pop();cmDraw()};
 
 // ---------- Pescaria de conversas ----------
 const CV_TH={
@@ -1585,7 +1585,7 @@ function renderCv(){
   if(!cu||cvAnim){card.hidden=true;card._id=''}
   else if(card._id!==cu.id+cu.both){card._id=cu.id+cu.both;card.hidden=false;
     const g=cu.th==='gold',T=g?{n:'Peixe dourado',e:'⭐',c:'#ffd23d'}:CV_TH[cu.th],other=S.players[1-cu.by].name,can=!connected||cu.by===me||true;
-    card.innerHTML=`<span class="tg" style="background:${T.c}">${T.e} ${T.n}</span><span class="who">${esc(S.players[cu.by].name)} pescou</span><p class="q">${g?`Agora é você quem pergunta! Faça uma pergunta para ${esc(other)} responder.`:esc(cu.text)}</p>${cu.both?`<div class="both">🔁 Depois, ${esc(other)} responde também!</div>`:''}<div class="btns"><button class="pri" type="button" data-cvact="ok">Respondi! Passar a vez</button>${g?'':`<button type="button" data-cvact="both">${cu.both?'Só uma pessoa responde':'🔁 A outra pessoa responde também'}</button><button type="button" data-cvact="skip">Prefiro pular</button>`}</div>`}
+    card.innerHTML=`<span class="tg" style="background:${T.c}">${T.e} ${T.n}</span><span class="who">${esc(S.players[cu.by].name)} pescou</span><p class="q">${g?`Agora é você quem pergunta! Faça uma pergunta para ${esc(other)} responder.`:esc(cu.text)}</p>${cu.both?`<div class="both">🔁 Depois, ${esc(other)} responde também!</div>`:''}<div class="btns"><button class="pri" type="button" data-cvact="ok">Respondi! Passar a vez</button>${g?'':`<button type="button" data-cvact="both">${cu.both?'Só uma pessoa responde':'🔁 A outra pessoa responde também'}</button><button type="button" data-cvact="skip">🔄 Pular e pescar outro</button>`}</div>`}
   $('cvBuckets').innerHTML=[1,0].map(p=>{const b=C.bk[p];return `<div class="bucket"><span class="nm" style="color:var(--p${p})">🪣 ${esc(S.players[p].name)}</span><span class="fs">${b.slice(-14).map(k=>k==='gold'?'⭐':CV_TH[k].e).join('')}</span><span class="ct">${b.length}</span></div>`}).join('');
   if(view==='conversa'&&!cvRAF)cvRAF=requestAnimationFrame(cvLoop);
 }
@@ -2042,7 +2042,7 @@ function renderCard(){
     else body+=`<button data-act="show">Revelar resposta</button> `;
   }else if(c.cat==='pergunte'||c.cat==='perguntet')body+=`<p class="note">${who} pergunta e ${other} responde.</p>`;
   else body+=`<p class="note">Depois que ${who} responder, ${other} também pode contar a sua.</p>`;
-  body+=`<div class="row" style="margin-top:12px"><button class="pri" data-act="close">Pronto, próxima jogada</button></div>`;
+  body+=`<div class="row" style="margin-top:12px"><button class="pri" data-act="close">Pronto, próxima jogada</button><button data-act="swap">🔄 Trocar carta</button></div>`;
   $('qcard').innerHTML=`<div class="qhead" style="background:${m.c};--c:${m.c}">${ic(c.cat,'')}<h2>${m.n}</h2></div><div class="qbody">${body}</div>`;
 }
 let view='trilha',sens=SENS[0],soloMarker=1;
@@ -2332,6 +2332,7 @@ $('qcard').addEventListener('click',e=>{
   if(b.dataset.vote!=null&&S.card){S.card.votes[connected?me:'x']=+b.dataset.vote;sync()}
   else if(b.dataset.act==='show'&&S.card){S.card.shown=true;sync()}
   else if(b.dataset.act==='close'){S.card=null;sync()}
+  else if(b.dataset.act==='swap'&&S.card&&CAT[S.card.cat]){S.card=draw(S.card.cat,S.card.p);sync()}
   else if(b.dataset.act==='again')restart();
 });
 $('players').addEventListener('change',e=>{const i=e.target.dataset.name;if(i!=null&&canAct(+i)){S.players[i].name=e.target.value.trim().slice(0,20)||'Jogador';if(+i===me&&role!=='solo')store.set('ts-name',S.players[i].name);sync()}});
