@@ -189,6 +189,43 @@ body.teen .cm-card .hd h3{font-size:13px;text-transform:uppercase;letter-spacing
 body.teen .cm-card .hd p{font-weight:500;color:#6b7080;font-size:14px}
 body.teen .cm-empty{border-radius:16px}
 body.teen .cm-hist .bg{background:color-mix(in srgb,var(--c) 30%,#fff)!important;border-radius:6px;padding:0 4px}
+/* contrato e alta 16+ */
+body.teen .stk,body.teen .stk:nth-child(3n),body.teen .stk:hover{transform:none}
+body.teen .stk{border:1.5px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0000000f;min-height:140px}
+body.teen .stk:hover{box-shadow:0 4px 14px #00000014}
+body.teen .stk b{font-family:inherit;font-size:17px;font-weight:700;letter-spacing:-.01em}
+body.teen .stk .e{font-size:30px}
+body.teen .stk.in{border:1.5px solid #5b5fd6;box-shadow:0 0 0 2px #5b5fd6 inset,0 4px 14px #5b5fd61f}
+body.teen .stk.in::after{content:"✓ incluído";background:linear-gradient(120deg,#5b5fd6,#c4497a);top:-10px}
+body.teen .ct-map .ic{background:#fff;border-color:var(--surf)}
+body.teen .ct-map [aria-current=step] .ic{background:linear-gradient(135deg,#ffd166,#ff8fab);box-shadow:0 0 0 3px #5b5fd6}
+body.teen .ct-map .done .ic{background:#e3e4fb;box-shadow:0 0 0 3px #8c7bea}
+body.teen .ct-map .lb{font-family:inherit;font-weight:700}
+body.teen .ct-mascot{animation:none;font-size:56px}
+body.teen .ct-qcard{background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 1px 3px #0001,0 12px 34px #5b3fa61a}
+body.teen .ct-qcard .num{background:linear-gradient(120deg,#5b5fd6,#c4497a)}
+body.teen .ct-qcard .st{font-family:inherit;font-weight:750;letter-spacing:-.02em}
+body.teen .ct-vote button{border:1.5px solid var(--line);border-radius:10px}
+body.teen .ct-vote button[aria-pressed=true].v{background:#4fa87d;border-color:#4fa87d}
+body.teen .ct-vote button[aria-pressed=true].m{background:#d4607a;border-color:#d4607a;color:#fff}
+body.teen .ct-vote .hid{border:1.5px dashed #b9bccb;border-radius:10px}
+body.teen .ct-ans{border-radius:12px}body.teen .ct-ans b{font-family:inherit;font-size:20px}
+body.teen .ct-emo button[aria-pressed=true],body.teen .ct-sig .tools button[aria-pressed=true]{background:#e3e4fb;box-shadow:0 0 0 2px #5b5fd6}
+body.teen .ct-sig .tools button{background:#efeff6}
+body.teen .ct-paper{background:#fff;background-image:none;border:0;outline:0;border-radius:16px;box-shadow:0 1px 3px #0001,0 16px 40px #2a2f7a1f;border-top:6px solid #8c7bea}
+body.teen .ct-ribbon{transform:none;font-family:inherit;font-weight:800;letter-spacing:-.02em;background:linear-gradient(115deg,#26307a,#5b3fa6 50%,#c4497a);box-shadow:none;border-radius:12px;font-size:clamp(24px,4vw,36px);padding:10px 18px}
+body.teen .ct-sec h3{font-family:inherit;font-size:20px}
+body.teen .ct-list li{border:1px solid #e4e4ee;border-left:4px solid #8c7bea;border-radius:10px;background:#fafaff}
+body.teen .ct-pad{border:1.5px solid #c9cbd8;border-radius:12px}
+body.teen .ct-seal{font-family:inherit}
+body.teen .al-tool{border:1.5px solid var(--line);border-radius:14px}
+body.teen .al-tool[aria-pressed=true]{border:1.5px solid #5b5fd6;background:#eef0ff;box-shadow:0 0 0 2px #5b5fd6 inset}
+body.teen .al-tool[aria-pressed=true]::after{content:"✓ levo comigo";background:linear-gradient(120deg,#5b5fd6,#c4497a)}
+body.teen .al-chip{border:1.5px solid var(--line);border-radius:10px}
+body.teen .al-chip[aria-pressed=true]{background:#eef0ff;border-color:#5b5fd6;box-shadow:none}
+body.teen .al-own{background:#e9e8fb}
+body.teen .al-wxp button[aria-pressed=true]{background:#e3e4fb;box-shadow:0 0 0 2px #5b5fd6;color:#16181d}
+body.teen .prom .bx{border-width:2px;border-radius:6px}
 #v-cm{gap:14px;align-content:start}#v-cm [hidden]{display:none!important}
 .cm-pick{display:flex;flex-wrap:wrap;gap:8px}.cm-pick button{border-radius:999px;min-height:44px;font-weight:800;color:#1d2b2e;background:var(--surf2);border:0;padding:6px 16px}.cm-pick button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
 .cm-table{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start}@media (max-width:700px){.cm-table{grid-template-columns:minmax(0,1fr)}}
@@ -433,6 +470,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 </header>
 <nav class="tabs" role="tablist">
   <button role="tab" data-v="contrato" aria-selected="false">Nosso combinado</button>
+  <button role="tab" data-v="contrato" data-var="teen" aria-selected="false">Contrato (16+)</button>
   <button role="tab" data-v="trilha" data-trail="eu" aria-selected="true">Trilha Quem sou eu</button>
   <button role="tab" data-v="conversa" aria-selected="false">Pescaria de conversas</button>
   <button role="tab" data-v="trilha" data-trail="sent" aria-selected="false">Trilha dos Sentimentos</button>
@@ -445,6 +483,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   <button role="tab" data-v="corpo" aria-selected="false">Mapa do corpo</button>
   <button role="tab" data-v="humor" aria-selected="false">Como estou</button>
   <button role="tab" data-v="alta" aria-selected="false">Minha alta</button>
+  <button role="tab" data-v="alta" data-var="teen" aria-selected="false">Alta (16+)</button>
   <button role="tab" data-v="cartas" aria-selected="false">Cartas</button>
 </nav>
 <section id="lockBox" class="lockbox" aria-live="polite"><div class="lockin">
@@ -576,8 +615,8 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
   </section>
 
   <section id="v-alta" class="view">
-    <div><h2 class="sec">Minha alta</h2>
-    <p class="lead" style="margin:0">Chegou a hora de olhar para tudo o que a gente construiu! Vamos lembrar da jornada, montar a caixa de ferramentas, combinar o que fazer daqui para frente e, no final, assinar o certificado.</p></div>
+    <div><h2 class="sec" data-tt="Alta terapêutica">Minha alta</h2>
+    <p class="lead" style="margin:0" data-tt="Chegou a hora de olhar para o caminho que a gente percorreu: o que mudou, o que você leva daqui, como perceber se as coisas começarem a pesar de novo e o que combinamos para depois. No final, assinamos o certificado.">Chegou a hora de olhar para tudo o que a gente construiu! Vamos lembrar da jornada, montar a caixa de ferramentas, combinar o que fazer daqui para frente e, no final, assinar o certificado.</p></div>
     <ol class="ct-map al-map" id="alMap"></ol>
     <div class="al-step" data-st="0">
       <div class="ct-two">
@@ -592,13 +631,13 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
       <p class="ct-tip">Toque nas ferramentas que você aprendeu e quer levar com você. <b id="alToolN"></b></p>
       <div class="al-tools" id="alTools"></div>
       <div class="ct-new card" style="margin-top:14px"><h3>Criar uma ferramenta minha</h3><div class="ct-emo" id="alEmo"></div>
-        <div class="row" style="margin-top:8px"><input id="alNewTxt" maxlength="100" placeholder="Ex.: Abraçar o meu cachorro" style="flex:1;min-width:200px"><button class="pri" id="alNewAdd" type="button">Colocar na caixa</button></div>
+        <div class="row" style="margin-top:8px"><input id="alNewTxt" maxlength="100" placeholder="Ex.: Abraçar o meu cachorro" data-tph="Ex.: Ouvir a minha playlist calma" style="flex:1;min-width:200px"><button class="pri" id="alNewAdd" type="button">Colocar na caixa</button></div>
         <div id="alOwn" class="al-owns"></div></div>
     </div>
     <div class="al-step" data-st="2">
-      <div class="card"><h3>🚦 Sinais de que eu preciso me cuidar</h3><p class="note">Marque os sinais que costumam aparecer quando a ansiedade ou um sentimento difícil chega.</p><div class="al-chips" id="alWarn"></div></div>
+      <div class="card"><h3>🚦 Sinais de que eu preciso me cuidar</h3><p class="note" data-tt="Marque os sinais que costumam aparecer quando as coisas começam a pesar.">Marque os sinais que costumam aparecer quando a ansiedade ou um sentimento difícil chega.</p><div class="al-chips" id="alWarn"></div></div>
       <div class="ct-two" style="margin-top:14px">
-        <div class="card"><h3>🧰 O que eu faço</h3><div class="al-owns" id="alMyTools"></div><textarea data-alf="faz" rows="2" maxlength="160" placeholder="Primeiro eu… depois eu…" style="margin-top:8px"></textarea></div>
+        <div class="card"><h3 data-tt="🧰 O que eu faço quando percebo esses sinais">🧰 O que eu faço</h3><div class="al-owns" id="alMyTools"></div><textarea data-alf="faz" rows="2" maxlength="160" placeholder="Primeiro eu… depois eu…" style="margin-top:8px"></textarea></div>
         <div class="card"><h3>🙋 Com quem eu posso falar</h3><input data-alf="p0" maxlength="60" placeholder="Pessoa 1"><input data-alf="p1" maxlength="60" placeholder="Pessoa 2" style="margin-top:6px"><input data-alf="p2" maxlength="60" placeholder="Pessoa 3" style="margin-top:6px"></div>
       </div>
       <div class="card" style="margin-top:14px"><h3>📞 Quando pedir ajuda de novo</h3><textarea data-alf="help" rows="2" maxlength="400" style="margin-top:8px"></textarea></div>
@@ -614,7 +653,7 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     <div class="al-step" data-st="4">
       <div class="ct-paper al-paper" id="alPaper"><div id="alDoc"></div>
         <div class="ct-sigs"><div class="al-sig ct-sig" data-asp="1"></div><div class="al-sig ct-sig" data-asp="0"></div></div>
-        <p class="ct-seal" id="alSeal" hidden>🎉 Parabéns pela sua jornada! 🎉</p></div>
+        <p class="ct-seal" id="alSeal" hidden data-tt="✅ Parabéns pelo seu percurso!">🎉 Parabéns pela sua jornada! 🎉</p></div>
       <div class="row noprint" style="justify-content:center;margin-top:14px"><button class="pri" id="alPdf" type="button">📄 Baixar PDF</button><button id="alPrint" type="button">🖨️ Imprimir</button></div>
       <p class="note noprint" style="text-align:center">O PDF é gerado neste aparelho. Nada fica salvo no site: baixe o PDF antes de fechar a página.</p>
     </div>
@@ -623,25 +662,25 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 
   <section id="v-contrato" class="view">
     <div class="ct-head">
-      <h2 class="sec">Nosso combinado</h2>
-      <p class="lead">Vamos descobrir como funciona a terapia, escolher os nossos combinados e, no final, assinar o nosso contrato.</p>
+      <h2 class="sec" data-tt="Contrato terapêutico">Nosso combinado</h2>
+      <p class="lead" data-tt="Vamos entender como funciona a terapia, definir os nossos combinados e os seus objetivos e, no final, assinar o contrato.">Vamos descobrir como funciona a terapia, escolher os nossos combinados e, no final, assinar o nosso contrato.</p>
     </div>
     <ol class="ct-map" id="ctMap"></ol>
 
     <div class="ct-step" data-st="0">
       <div class="ct-quiz">
         <div class="ct-qcard" id="ctQ"></div>
-        <aside class="ct-qside"><div class="ct-mascot" aria-hidden="true">🦉</div><p><b>Verdade ou mito?</b><br>Cada pessoa escolhe a sua resposta. Depois a gente revela e conversa sobre ela.</p><div id="ctQdots" class="ct-dots"></div></aside>
+        <aside class="ct-qside"><div class="ct-mascot" aria-hidden="true" data-tt="🧭">🦉</div><p><b>Verdade ou mito?</b><br>Cada pessoa escolhe a sua resposta. Depois a gente revela e conversa sobre ela.</p><div id="ctQdots" class="ct-dots"></div></aside>
       </div>
     </div>
 
     <div class="ct-step" data-st="1">
-      <p class="ct-tip">Toque nas figurinhas para colocar (ou tirar) do nosso contrato. Também dá para criar combinados novos lá embaixo.</p>
+      <p class="ct-tip" data-tt="Toque nos cartões para incluir (ou tirar) do contrato. Também dá para criar combinados novos lá embaixo.">Toque nas figurinhas para colocar (ou tirar) do nosso contrato. Também dá para criar combinados novos lá embaixo.</p>
       <div class="ct-stk" id="ctStk"></div>
       <div class="ct-new card">
         <h3>Criar um combinado nosso</h3>
         <div class="ct-emo" id="ctEmo" role="group" aria-label="Escolher figurinha"></div>
-        <div class="row" style="margin-top:8px"><input id="ctNewTxt" maxlength="140" placeholder="Ex.: Toda sessão começa com um jogo" style="flex:1;min-width:200px"><button class="pri" id="ctNewAdd" type="button">Colocar no contrato</button></div>
+        <div class="row" style="margin-top:8px"><input id="ctNewTxt" maxlength="140" placeholder="Ex.: Toda sessão começa com um jogo" data-tph="Ex.: Começar a sessão contando como foi a semana" style="flex:1;min-width:200px"><button class="pri" id="ctNewAdd" type="button">Colocar no contrato</button></div>
         <div id="ctCustom" class="ct-stk" style="margin-top:12px"></div>
       </div>
     </div>
@@ -649,13 +688,13 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
     <div class="ct-step" data-st="2">
       <div class="ct-two">
         <div class="card ct-goals">
-          <h3>🌱 O que eu quero que a terapia me ajude</h3>
-          <p class="note">Pode ser qualquer coisa: algo que eu quero entender, mudar ou aprender.</p>
+          <h3 data-tt="🎯 O que eu quero trabalhar na terapia">🌱 O que eu quero que a terapia me ajude</h3>
+          <p class="note" data-tt="Pode ser algo que eu quero entender, mudar, aprender ou parar de evitar.">Pode ser qualquer coisa: algo que eu quero entender, mudar ou aprender.</p>
           <label class="ct-in"><span>⭐</span><input data-ctg="0" maxlength="120" placeholder="Eu quero…"></label>
           <label class="ct-in"><span>⭐</span><input data-ctg="1" maxlength="120" placeholder="Eu também quero…"></label>
           <label class="ct-in"><span>⭐</span><input data-ctg="2" maxlength="120" placeholder="E ainda…"></label>
           <h3 style="margin-top:16px">🛋️ O que me ajuda a ficar à vontade aqui</h3>
-          <label class="ct-in"><span>💛</span><input data-ctg="3" maxlength="120" placeholder="Por exemplo: poder desenhar enquanto converso"></label>
+          <label class="ct-in"><span>💛</span><input data-ctg="3" maxlength="120" placeholder="Por exemplo: poder desenhar enquanto converso" data-tph="Por exemplo: ir com calma em alguns assuntos"></label>
         </div>
         <div class="card ct-prom">
           <h3>🤲 A psicóloga se compromete a</h3>
@@ -667,14 +706,14 @@ h2.sec{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 
     <div class="ct-step" data-st="3">
       <div class="ct-paper" id="ctPaper">
-        <div class="ct-ribbon">✨ Nosso Combinado ✨</div>
+        <div class="ct-ribbon" data-tt="Contrato terapêutico">✨ Nosso Combinado ✨</div>
         <p class="ct-who" id="ctWho"></p>
         <div id="ctPaperBody"></div>
         <div class="ct-sigs">
           <div class="ct-sig" data-sp="1"></div>
           <div class="ct-sig" data-sp="0"></div>
         </div>
-        <p class="ct-seal" id="ctSeal" hidden>🎉 Combinado assinado! 🎉</p>
+        <p class="ct-seal" id="ctSeal" hidden data-tt="✅ Contrato assinado!">🎉 Combinado assinado! 🎉</p>
       </div>
       <div class="row noprint" style="justify-content:center;margin-top:14px"><button id="ctPrint" type="button">🖨️ Imprimir ou salvar em PDF</button></div>
     </div>
@@ -1216,7 +1255,7 @@ function face(md){
 const SENS=['Coração acelerado','Frio na barriga','Dor de barriga','Falta de ar','Aperto no peito','Mãos suadas','Tremedeira','Dor de cabeça','Músculos duros','Calor no rosto','Vontade de chorar','Tontura','Nó na garganta','Outra coisa'];
 
 // ---------- estado compartilhado ----------
-function ctNew(){return {step:0,q:0,qa:{},qr:{},picks:['dia','dura','sig','pais','naoq','erro','lugar'],f:{dia:'',hora:'',min:'50'},own:[],g:['','','',''],prom:[0,1,2,3,4,5],sig:[null,null],stamp:['',''],date:new Date().toLocaleDateString('pt-BR')}}
+function ctNew(v){const t=v==='teen';return {v:t?'teen':'',step:0,q:0,qa:{},qr:{},picks:t?['dia','dura','sig','pais','naoq','disc','lugar']:['dia','dura','sig','pais','naoq','erro','lugar'],f:{dia:'',hora:'',min:'50'},own:[],g:['','','',''],prom:t?[0,1,2,3,4,5,6]:[0,1,2,3,4,5],sig:[null,null],stamp:['',''],date:new Date().toLocaleDateString('pt-BR')}}
 let S={trail:'eu',spin:null,emo:null,video:null,jo:joNew(),players:[{name:'Terapeuta',pos:0,mood:null,lvl:5},{name:'Paciente',pos:0,mood:null,lvl:5}],turn:0,die:1,roll:'',move:null,card:null,breath:'',marks:[],custom:store.get('ts-custom',[]),used:{},winner:null,ct:ctNew(),cv:null,ax:null,al:null};
 let me=0,role='solo',peer=null,conn=null,connected=false,roomCode='',myName=store.get('ts-name','');
 const canAct=p=>!connected||p===me;
@@ -1583,7 +1622,7 @@ function cvFx(){const cu=S.cv&&S.cv.cur;if(first||cvSeen===null){cvSeen=cu?cu.id
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='conversa'&&!cvRAF)cvRAF=requestAnimationFrame(cvLoop)});
 
 // ---------- Minha alta (alta terapêutica) ----------
-const AL_TOOLS=[
+const AL_TOOLS_K=[
  ['resp','🌬️','Respiração da calma','Puxar o ar contando até 4 e soltar bem devagar.'],
  ['nome','🏷️','Dar nome ao que sinto','Descobrir e dizer qual emoção está aparecendo.'],
  ['corpo','🫀','Escutar o corpo','Perceber onde a emoção aparece no meu corpo.'],
@@ -1601,21 +1640,49 @@ const AL_TOOLS=[
  ['exper','🧪','Experimentar mesmo com medo','Testar se o medo estava certo.'],
  ['onda','🌊','Surfar a onda','A ansiedade sobe, mas depois desce.'],
 ];
-const AL_WARN=[['barriga','🤢','Dor de barriga ou enjoo'],['cora','💓','Coração acelerado'],['sono','😴','Dificuldade para dormir'],['escola','🏫','Não querer ir à escola'],['choro','😢','Chorar mais que o normal'],['irrit','😠','Ficar irritado(a) com tudo'],['preoc','🌀','Preocupação que não sai da cabeça'],['evitar','🙈','Evitar coisas de que eu gostava'],['exig','📋','A Voz Exigente falando muito alto'],['sozin','🚪','Querer ficar sozinho(a) o tempo todo']];
-const AL_COMB=[['caixa','🧰','Continuar usando a minha caixa de ferramentas.'],['voltar','🚪','A porta da terapia fica aberta: posso voltar quando precisar.'],['conq','🏆','Lembrar das minhas conquistas.'],['gentil','💛','Ser gentil comigo quando eu errar.'],['contar','🗣️','Contar para um adulto de confiança quando algo me preocupar.'],['cuidar','🌱','Cuidar de mim: dormir, comer bem, brincar e descansar.'],['acomp','📅','Encontro de acompanhamento em']];
+const AL_WARN_K=[['barriga','🤢','Dor de barriga ou enjoo'],['cora','💓','Coração acelerado'],['sono','😴','Dificuldade para dormir'],['escola','🏫','Não querer ir à escola'],['choro','😢','Chorar mais que o normal'],['irrit','😠','Ficar irritado(a) com tudo'],['preoc','🌀','Preocupação que não sai da cabeça'],['evitar','🙈','Evitar coisas de que eu gostava'],['exig','📋','A Voz Exigente falando muito alto'],['sozin','🚪','Querer ficar sozinho(a) o tempo todo']];
+const AL_COMB_K=[['caixa','🧰','Continuar usando a minha caixa de ferramentas.'],['voltar','🚪','A porta da terapia fica aberta: posso voltar quando precisar.'],['conq','🏆','Lembrar das minhas conquistas.'],['gentil','💛','Ser gentil comigo quando eu errar.'],['contar','🗣️','Contar para um adulto de confiança quando algo me preocupar.'],['cuidar','🌱','Cuidar de mim: dormir, comer bem, brincar e descansar.'],['acomp','📅','Encontro de acompanhamento em']];
+
 const AL_WX=[['⛈️','Tempestade'],['🌧️','Chuva'],['⛅','Nublado'],['🌤️','Sol aparecendo'],['☀️','Sol']];
-const AL_STEPS=[['🗺️','Minha jornada'],['🧰','Caixa de ferramentas'],['🚦','Se voltar…'],['🤝','Combinados'],['🏅','Certificado']];
+const AL_STEPS_K=[['🗺️','Minha jornada'],['🧰','Caixa de ferramentas'],['🚦','Se voltar…'],['🤝','Combinados'],['🏅','Certificado']];
 const AL_F=['antes','agora','orgulho','faz','p0','p1','p2','help','follow','msgT','msgK'];
-const AL_HELP='Se esses sinais durarem muitos dias ou atrapalharem a escola, o sono ou as brincadeiras, eu peço para os meus responsáveis falarem com a psicóloga.';
-const alNew=()=>({step:0,wb:-1,wa:-1,f:{antes:'',agora:'',orgulho:'',faz:'',p0:'',p1:'',p2:'',help:AL_HELP,follow:'',msgT:'',msgK:''},tools:[],own:[],warn:[],comb:['caixa','voltar','conq','gentil','contar'],sig:[null,null],date:new Date().toLocaleDateString('pt-BR')});
+const AL_HELP_K='Se esses sinais durarem muitos dias ou atrapalharem a escola, o sono ou as brincadeiras, eu peço para os meus responsáveis falarem com a psicóloga.';
+const AL_TOOLS_T=[
+ ['resp','🌬️','Respiração','Desacelerar o corpo respirando devagar, soltando o ar com calma.'],
+ ['nome','🏷️','Nomear o que sinto','Perceber e dar nome à emoção, em vez de só reagir a ela.'],
+ ['corpo','🫀','Escutar o corpo','Notar onde a emoção aparece e o que o corpo está pedindo.'],
+ ['desf','💭','Pensamento não é fato','Perceber “estou tendo o pensamento de que…” sem comprar toda história da mente.'],
+ ['amiga','💛','Autocompaixão','Falar comigo como eu falaria com um amigo que está passando por isso.'],
+ ['bom','⭐','Bom o suficiente','Fazer o meu melhor sem exigir perfeição.'],
+ ['val','🧭','Agir pelos meus valores','Lembrar o que importa para mim e dar um passo nessa direção.'],
+ ['onda','🌊','Surfar a onda','Deixar a emoção subir e descer, sem fugir dela.'],
+ ['ajuda','🙋','Pedir ajuda','Contar para alguém de confiança quando algo pesa.'],
+ ['limite','✋','Colocar limites','Dizer não, me posicionar e respeitar o que eu preciso.'],
+ ['pausa','⏸️','Pausa antes de reagir','Parar, respirar e só depois decidir o que fazer.'],
+ ['tela','📵','Pausa nas telas','Perceber quando o celular está me afastando de mim e dar um tempo.'],
+ ['mexer','🏃','Movimentar o corpo','Exercício, dança ou caminhada para soltar a tensão.'],
+ ['escr','📝','Escrever','Colocar no papel (ou no bloco de notas) o que está na cabeça.'],
+ ['exper','🧪','Enfrentar aos poucos','Fazer o que eu evitava, em passos pequenos, mesmo com medo.'],
+ ['agora','🌿','Voltar para o agora','Usar os sentidos para sair do piloto automático.'],
+];
+const AL_WARN_T=[['sono','😴','Mudanças no sono'],['isol','🚪','Me isolar dos amigos e da família'],['irrit','😠','Ficar irritado(a) com tudo'],['preoc','🌀','Pensamentos que não saem da cabeça'],['escola','🏫','Evitar a escola ou os estudos'],['tela','📱','Passar horas no celular para não pensar'],['apet','🍽️','Mudanças no apetite'],['choro','😢','Chorar mais que o normal'],['cobr','📏','Me cobrar demais'],['cora','💓','Coração acelerado, aperto no peito'],['desan','🫥','Perder a vontade de fazer o que eu gostava'],['evitar','🙈','Voltar a evitar situações']];
+const AL_COMB_T=[['caixa','🧰','Continuar praticando o que aprendi, mesmo quando estiver tudo bem.'],['voltar','🚪','A porta da terapia continua aberta: posso voltar quando precisar.'],['conq','🏆','Reconhecer o caminho que eu fiz.'],['gentil','💛','Ser gentil comigo quando as coisas não saírem como eu queria.'],['contar','🗣️','Falar com alguém de confiança se os sinais de alerta aparecerem.'],['cuidar','🌱','Cuidar do básico: sono, alimentação, movimento e descanso.'],['val','🧭','Continuar dando passos na direção do que importa para mim.'],['acomp','📅','Encontro de acompanhamento em']];
+const AL_STEPS_T=[['🗺️','Meu percurso'],['🧰','O que eu levo'],['🚦','Sinais de alerta'],['🤝','Daqui para frente'],['📜','Certificado']];
+const AL_HELP_T='Se esses sinais durarem várias semanas ou começarem a atrapalhar a escola, o sono ou as minhas relações, eu falo com os meus responsáveis e procuro a psicóloga.';
+let AL_TOOLS=AL_TOOLS_K,AL_WARN=AL_WARN_K,AL_COMB=AL_COMB_K,AL_STEPS=AL_STEPS_K,AL_HELP=AL_HELP_K,alTeen=false;
+function alVar(teen){teen=!!teen;if(teen===alTeen)return;alTeen=teen;const T=teen;
+  AL_TOOLS=T?AL_TOOLS_T:AL_TOOLS_K;AL_WARN=T?AL_WARN_T:AL_WARN_K;AL_COMB=T?AL_COMB_T:AL_COMB_K;AL_STEPS=T?AL_STEPS_T:AL_STEPS_K;AL_HELP=T?AL_HELP_T:AL_HELP_K;
+  if(typeof CT_EMO_ALL!=='undefined'&&!(T?CT_EMO_T:CT_EMO_K).includes(alEmo))alEmo=(T?CT_EMO_T:CT_EMO_K)[0];alBuilt=false;varTexts($('v-alta'),teen)}
+const alNew=v=>({v:v==='teen'?'teen':'',step:0,wb:-1,wa:-1,f:{antes:'',agora:'',orgulho:'',faz:'',p0:'',p1:'',p2:'',help:v==='teen'?AL_HELP_T:AL_HELP_K,follow:'',msgT:'',msgK:''},tools:[],own:[],warn:[],comb:['caixa','voltar','conq','gentil','contar'],sig:[null,null],date:new Date().toLocaleDateString('pt-BR')});
 function alClean(c){
-  const d=alNew();if(!c||typeof c!=='object')return d;
+  if(!c||typeof c!=='object'){alVar(false);return alNew()}
+  alVar(c.v==='teen');const d=alNew(c.v);
   const A=v=>Array.isArray(v)?v:[],str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
   const ids=a=>new Set(a.map(x=>x[0]));const T=ids(AL_TOOLS),W=ids(AL_WARN),C=ids(AL_COMB);
   const okSig=u=>typeof u==='string'&&u.length<400000&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u)?u:null;
   const f={};for(const k of AL_F)f[k]=str(c.f?.[k],k==='help'||k.startsWith('msg')?400:160);
   const wx=v=>Number.isInteger(v)&&AL_WX[v]?v:-1;
-  return {step:Math.max(0,Math.min(4,c.step|0)),wb:wx(c.wb),wa:wx(c.wa),f,tools:A(c.tools).filter(x=>T.has(x)),own:A(c.own).filter(x=>x&&typeof x.t==='string').slice(0,12).map(x=>({id:str(x.id,12),t:x.t.slice(0,100),e:CT_EMO.includes(x.e)?x.e:'⭐'})),warn:A(c.warn).filter(x=>W.has(x)),comb:A(c.comb).filter(x=>C.has(x)),sig:[0,1].map(i=>okSig(A(c.sig)[i])),date:str(c.date,12)||d.date};
+  return {v:c.v==='teen'?'teen':'',step:Math.max(0,Math.min(4,c.step|0)),wb:wx(c.wb),wa:wx(c.wa),f,tools:A(c.tools).filter(x=>T.has(x)),own:A(c.own).filter(x=>x&&typeof x.t==='string').slice(0,12).map(x=>({id:str(x.id,12),t:x.t.slice(0,100),e:CT_EMO_ALL.includes(x.e)?x.e:'⭐'})),warn:A(c.warn).filter(x=>W.has(x)),comb:A(c.comb).filter(x=>C.has(x)),sig:[0,1].map(i=>okSig(A(c.sig)[i])),date:str(c.date,12)||d.date};
 }
 if(!S.al)S.al=alNew();
 let alBuilt=false,alEmo='⭐',alDone=null;
@@ -1626,7 +1693,7 @@ function alBuild(){
   $('alWb').innerHTML=AL_WX.map(([e,l],i)=>`<button type="button" data-alwb="${i}" title="${l}"><span>${e}</span><small>${l}</small></button>`).join('');
   $('alWa').innerHTML=AL_WX.map(([e,l],i)=>`<button type="button" data-alwa="${i}" title="${l}"><span>${e}</span><small>${l}</small></button>`).join('');
   $('alTools').innerHTML=AL_TOOLS.map(([id,e,n,ds])=>`<button type="button" class="al-tool" data-altool="${id}"><span class="e">${e}</span><b>${n}</b><span class="t">${ds}</span></button>`).join('');
-  $('alEmo').innerHTML=CT_EMO.map(e=>`<button type="button" data-alemo="${e}">${e}</button>`).join('');
+  $('alEmo').innerHTML=(alTeen?CT_EMO_T:CT_EMO_K).map(e=>`<button type="button" data-alemo="${e}">${e}</button>`).join('');
   $('alWarn').innerHTML=AL_WARN.map(x=>alChip('alwarn',x,false)).join('');
   $('alComb').innerHTML=AL_COMB.map(x=>x[0]==='acomp'?`<div class="al-chip al-combf" data-alcomb="acomp" role="button" tabindex="0"><span class="e">${x[1]}</span><span>${x[2]}</span><input data-alf="follow" maxlength="40" placeholder="ex.: 3 meses" data-noclick></div>`:alChip('alcomb',x,false)).join('');
   [1,0].forEach(p=>{const box=document.querySelector(`.al-sig[data-asp="${p}"]`);
@@ -1650,20 +1717,21 @@ function alDocHTML(forPdf){
   const wx=i=>i>=0?`<span class="al-wxbig">${AL_WX[i][0]}</span><small>${AL_WX[i][1]}</small>`:'<span class="al-wxbig">❔</span>';
   const sig=p=>{const s=A.sig[p];return `<div class="al-dsig"><div class="al-dsl">${s?`<img src="${s}" alt="Assinatura">`:''}</div><div class="nm">${esc(S.players[p].name)}</div></div>`};
   const blk=(h,c)=>`<div class="al-blk"><div class="ct-sec"><h3>${h}</h3>${c}</div></div>`;
-  return `<div class="al-blk al-cover"><div class="al-medal">🏅</div><div class="ct-ribbon">Certificado de Jornada</div><p class="al-cert">Este certificado celebra que <b>${pn}</b> concluiu a sua jornada na terapia, com coragem, dedicação e muitas descobertas!</p><p class="ct-who">Acompanhado(a) por <b>${tn}</b> · ${esc(A.date)}</p><div class="al-wx"><div><b>Quando cheguei</b>${wx(A.wb)}</div><div class="al-arrow">➜</div><div><b>Agora</b>${wx(A.wa)}</div></div></div>`+
-   blk('🗺️ Minha jornada',li([['🌱','<b>Quando cheguei, eu…</b> '+(esc(f.antes)||'…')],['🌻','<b>Hoje eu…</b> '+(esc(f.agora)||'…')],['🏆','<b>Eu me orgulho de…</b> '+(esc(f.orgulho)||'…')]]))+
-   blk('🧰 Minha caixa de ferramentas',tools.length?li(tools):'<p class="note">Escolham as ferramentas na etapa 2.</p>')+
+  return `<div class="al-blk al-cover"><div class="al-medal">${alTeen?'🎓':'🏅'}</div><div class="ct-ribbon">${alTeen?'Certificado de conclusão':'Certificado de Jornada'}</div><p class="al-cert">${alTeen?`Este certificado reconhece que <b>${pn}</b> concluiu o seu processo de terapia, com coragem, dedicação e muitas descobertas sobre si.`:`Este certificado celebra que <b>${pn}</b> concluiu a sua jornada na terapia, com coragem, dedicação e muitas descobertas!`}</p><p class="ct-who">Acompanhado(a) por <b>${tn}</b> · ${esc(A.date)}</p><div class="al-wx"><div><b>Quando cheguei</b>${wx(A.wb)}</div><div class="al-arrow">➜</div><div><b>Agora</b>${wx(A.wa)}</div></div></div>`+
+   blk(alTeen?'🗺️ Meu percurso':'🗺️ Minha jornada',li([['🌱','<b>Quando cheguei, eu…</b> '+(esc(f.antes)||'…')],['🌻','<b>Hoje eu…</b> '+(esc(f.agora)||'…')],['🏆','<b>Eu me orgulho de…</b> '+(esc(f.orgulho)||'…')]]))+
+   blk(alTeen?'🧰 O que eu levo comigo':'🧰 Minha caixa de ferramentas',tools.length?li(tools):'<p class="note">Escolham as ferramentas na etapa 2.</p>')+
    blk('🚦 Se a ansiedade ou um sentimento difícil voltar',`${warn.length?`<p class="al-p"><b>Sinais de que preciso me cuidar:</b> ${warn.join(' · ')}</p>`:''}${f.faz?`<p class="al-p"><b>O que eu faço:</b> ${esc(f.faz)}</p>`:''}${ppl.length?`<p class="al-p"><b>Com quem eu posso falar:</b> ${ppl.join(', ')}</p>`:''}<p class="al-p"><b>Quando pedir ajuda:</b> ${esc(f.help)}</p>`)+
-   blk('🤝 Nossos combinados para depois',comb.length?li(comb):'<p class="note">Escolham na etapa 4.</p>')+
+   blk(alTeen?'🤝 Daqui para frente':'🤝 Nossos combinados para depois',comb.length?li(comb):'<p class="note">Escolham na etapa 4.</p>')+
    ((f.msgT||f.msgK)?blk('💌 Recados',`${f.msgT?`<div class="al-msg"><b>De ${tn} para ${pn}:</b><br>${esc(f.msgT)}</div>`:''}${f.msgK?`<div class="al-msg k"><b>De ${pn}:</b><br>${esc(f.msgK)}</div>`:''}`):'')+
    (forPdf?`<div class="al-blk"><div class="al-dsigs">${sig(1)}${sig(0)}</div></div>`:'');
 }
 function renderAl(){
+  alVar(S.al.v==='teen');
   if(!alBuilt)alBuild();
   const A=S.al,f=A.f;
   document.querySelectorAll('#alMap [data-algo]').forEach(b=>{const i=+b.dataset.algo;b.removeAttribute('aria-current');if(i===A.step)b.setAttribute('aria-current','step');b.classList.toggle('done',i<A.step)});
   document.querySelectorAll('#v-alta .al-step').forEach(d=>d.classList.toggle('on',+d.dataset.st===A.step));
-  $('alPrev').hidden=A.step===0;$('alNext').hidden=A.step===4;$('alNext').textContent=['Próximo: caixa de ferramentas →','Próximo: se voltar… →','Próximo: combinados →','Ver o certificado →',''][A.step];
+  $('alPrev').hidden=A.step===0;$('alNext').hidden=A.step===4;$('alNext').textContent=(alTeen?['Próximo: o que eu levo →','Próximo: sinais de alerta →','Próximo: daqui para frente →','Ver o certificado →','']:['Próximo: caixa de ferramentas →','Próximo: se voltar… →','Próximo: combinados →','Ver o certificado →',''])[A.step];
   document.querySelectorAll('[data-alwb]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.alwb===A.wb));
   document.querySelectorAll('[data-alwa]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.alwa===A.wa));
   document.querySelectorAll('[data-altool]').forEach(b=>b.setAttribute('aria-pressed',A.tools.includes(b.dataset.altool)));
@@ -1728,7 +1796,7 @@ async function alPdf(){
 $('alPdf').onclick=alPdf;$('alPrint').onclick=()=>window.print();
 
 // ---------- Nosso combinado (contrato terapêutico) ----------
-const CT_Q=[
+const CT_Q_K=[
  ['Terapia é só para quem tem um problema muito grave.','m','Terapia é para qualquer pessoa que queira entender melhor o que sente e pensa. É como ter uma treinadora dos sentimentos!'],
  ['Aqui eu posso falar de qualquer assunto, até dos que parecem bobos.','v','Qualquer assunto vale: escola, amigos, jogos, família, sonhos, medos… Nada é bobo aqui.'],
  ['Na terapia tem resposta certa e resposta errada.','m','Aqui não tem prova nem nota. O que importa é o que você pensa e sente de verdade.'],
@@ -1740,7 +1808,7 @@ const CT_Q=[
  ['Eu também posso fazer perguntas para a psicóloga.','v','Claro! Pode perguntar sobre a terapia, sobre as atividades e sobre por que a gente faz cada coisa.'],
  ['Terapia online vale do mesmo jeito que a presencial.','v','Vale sim! Só precisamos de alguns cuidados, como um lugar tranquilo e reservado.'],
 ];
-const CT_STK=[
+const CT_STK_K=[
  {id:'dia',e:'📅',c:'#d6e7ff',b:'Nosso encontro',t:'A gente se encontra toda'},
  {id:'dura',e:'⏰',c:'#ffe7c2',b:'Tempo da sessão',t:'Cada sessão dura mais ou menos'},
  {id:'sig',e:'🔒',c:'#e8deff',b:'Segredo guardado',t:'O que eu conto aqui fica aqui. Se alguém estiver em perigo, a psicóloga precisa avisar um adulto, mas me conta antes.'},
@@ -1757,22 +1825,64 @@ const CT_STK=[
  {id:'brin',e:'🎲',c:'#d4f5e2',b:'Brincar faz parte',t:'Jogos, desenhos e brincadeiras também são jeitos de conversar sobre o que sentimos.'},
  {id:'fim',e:'👋',c:'#fff1b8',b:'Fim com calma',t:'A psicóloga avisa quando a sessão estiver acabando, para a gente fechar com calma.'},
 ];
-const CT_SK=Object.fromEntries(CT_STK.map(x=>[x.id,x]));
-const CT_EMO=['⭐','🌟','🦄','🚀','🐱','🐶','🌻','⚽','🎨','🎵','📚','🍕','🌈','💛','🦋','🐢'];
-const CT_STAMP=['⭐','🦄','🚀','🌻','🐱','⚽','💛','🦋'];
+
+const CT_EMO_K=['⭐','🌟','🦄','🚀','🐱','🐶','🌻','⚽','🎨','🎵','📚','🍕','🌈','💛','🦋','🐢'];
+const CT_STAMP_K=['⭐','🦄','🚀','🌻','🐱','⚽','💛','🦋'];
 const CT_DIAS=['segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
-const CT_PROM=['Escutar você com atenção e sem julgar','Guardar o que você conta, do jeito do nosso combinado do segredo','Explicar por que a gente faz cada atividade','Respeitar o seu tempo e o seu jeito','Ser sincera com você','Pensar junto com você em jeitos de lidar com o que for difícil'];
-const CT_STEPS=[['🧭','Como é a terapia?'],['🤝','Nossos combinados'],['🌱','O que eu quero'],['✍️','Assinar']];
+const CT_PROM_K=['Escutar você com atenção e sem julgar','Guardar o que você conta, do jeito do nosso combinado do segredo','Explicar por que a gente faz cada atividade','Respeitar o seu tempo e o seu jeito','Ser sincera com você','Pensar junto com você em jeitos de lidar com o que for difícil'];
+const CT_STEPS_K=[['🧭','Como é a terapia?'],['🤝','Nossos combinados'],['🌱','O que eu quero'],['✍️','Assinar']];
+
+const CT_Q_T=[
+ ['Terapia é para quem “não está bem da cabeça”.','m','Terapia é um espaço para qualquer pessoa que queira se entender melhor, lidar com o que sente e pensar nas próprias escolhas.'],
+ ['Aqui posso falar de qualquer assunto: escola, amigos, família, relacionamentos, internet, futuro…','v','Qualquer assunto cabe aqui, inclusive os que parecem pequenos ou constrangedores.'],
+ ['Tudo o que eu falar vai ser contado para os meus pais.','m','O que você conta aqui é sigiloso. Às vezes converso com seus responsáveis sobre como a terapia está indo, de forma geral, e a gente combina antes o que pode ser compartilhado.'],
+ ['O sigilo tem exceções.','v','Se houver risco sério para você ou para outra pessoa, eu preciso acionar quem possa ajudar. Sempre que possível, eu te conto antes e a gente pensa junto em como fazer.'],
+ ['A psicóloga vai me dizer o que fazer da minha vida.','m','Aqui ninguém decide por você. A gente pensa junto, olha as opções, e as escolhas são suas.'],
+ ['Eu posso discordar da psicóloga.','v','Pode e deve! Se algo não fizer sentido para você, fale. Isso ajuda a terapia a funcionar melhor.'],
+ ['Se eu não estiver a fim de falar sobre algo, posso dizer.','v','Você escolhe o ritmo. Dá para dizer “hoje não”, e a gente respeita.'],
+ ['Na terapia, quem mais fala é a psicóloga.','m','O espaço é seu. Eu faço perguntas, proponho atividades e dou ideias, mas o centro é você.'],
+ ['Na terapia, as mudanças acontecem de uma hora para outra.','m','As mudanças costumam ser graduais, com idas e vindas. Isso faz parte do processo.'],
+ ['Terapia online vale tanto quanto a presencial.','v','Vale sim, desde que você tenha um lugar reservado, de preferência com fone, onde possa falar à vontade.'],
+];
+const CT_STK_T=[
+ {id:'dia',e:'📅',c:'#dfe3fb',b:'Nossos encontros',t:'A gente se encontra toda'},
+ {id:'dura',e:'⏱️',c:'#f6e6d6',b:'Duração',t:'Cada sessão dura cerca de'},
+ {id:'sig',e:'🔒',c:'#e7e0f7',b:'Sigilo',t:'O que eu conto aqui fica aqui. Se houver risco sério para mim ou para outra pessoa, a psicóloga precisa acionar ajuda, e me avisa antes sempre que possível.'},
+ {id:'pais',e:'👥',c:'#f6dfe6',b:'Família na terapia',t:'Às vezes a psicóloga conversa com meus responsáveis sobre como a terapia está indo. Eu fico sabendo antes, e a gente combina o que pode ser dito.'},
+ {id:'naoq',e:'✋',c:'#f5ecd0',b:'Meu ritmo',t:'Posso dizer “hoje não” para um assunto ou atividade. Ninguém vai me pressionar.'},
+ {id:'perg',e:'❓',c:'#dbefe6',b:'Perguntas',t:'Posso perguntar sobre a terapia, sobre as técnicas e sobre por que estamos fazendo cada coisa.'},
+ {id:'disc',e:'💬',c:'#f6e0dc',b:'Discordar pode',t:'Se eu discordar de algo ou não gostar de uma sugestão, posso falar. A gente conversa sobre isso.'},
+ {id:'verd',e:'🤝',c:'#dcefee',b:'Sinceridade',t:'Tento falar como as coisas estão de verdade, mesmo quando é difícil. A psicóloga também é sincera comigo.'},
+ {id:'lugar',e:'🎧',c:'#dfe7f7',b:'Espaço reservado',t:'Nas sessões online, fico num lugar reservado, de preferência com fone, para falar à vontade.'},
+ {id:'tela',e:'📵',c:'#ece2f5',b:'Celular de lado',t:'Durante a sessão, deixo as notificações e os outros apps de lado.'},
+ {id:'falta',e:'📞',c:'#f6e9d4',b:'Faltas e atrasos',t:'Se eu não puder vir ou for me atrasar, aviso antes.'},
+ {id:'chat',e:'🔧',c:'#f6e0dc',b:'Feedback',t:'Se algo na terapia me incomodar, posso dizer. A gente ajusta o que for preciso.'},
+ {id:'prat',e:'🧪',c:'#dbefe6',b:'Entre as sessões',t:'Às vezes vamos combinar pequenas práticas para a semana. Se não der certo, a gente conversa sobre o que aconteceu, sem julgamento.'},
+ {id:'msg',e:'📲',c:'#dfe3fb',b:'Contato fora da sessão',t:'Combinamos como e quando posso mandar mensagem para a psicóloga (por exemplo, para remarcar).'},
+ {id:'fim',e:'👋',c:'#f5ecd0',b:'Fechamento',t:'A psicóloga avisa quando a sessão estiver acabando, para a gente fechar com calma.'},
+];
+const CT_EMO_T=['⭐','🔥','💜','🎧','📚','⚡','🌙','🎮','🎨','🌿','✌️','💬','🧠','🌊','🎯','☕'];
+const CT_STAMP_T=['✌️','🔥','💜','⚡','🌙','🎧','⭐','🌿'];
+const CT_PROM_T=['Te escutar com atenção e sem julgamento','Manter o sigilo do jeito que combinamos','Explicar o porquê de cada técnica ou atividade','Respeitar o seu ritmo e as suas escolhas','Ser sincera, mesmo quando for difícil','Te avisar antes de qualquer conversa com seus responsáveis','Pensar junto com você em caminhos para o que for difícil'];
+const CT_STEPS_T=[['🧭','Como funciona'],['🤝','Combinados'],['🎯','Meus objetivos'],['✍️','Assinar']];
+const CT_EMO_ALL=[...new Set(CT_EMO_K.concat(CT_EMO_T))],CT_STAMP_ALL=[...new Set(CT_STAMP_K.concat(CT_STAMP_T))];
+let CT_Q=CT_Q_K,CT_STK=CT_STK_K,CT_EMO=CT_EMO_K,CT_STAMP=CT_STAMP_K,CT_PROM=CT_PROM_K,CT_STEPS=CT_STEPS_K,CT_SK=Object.fromEntries(CT_STK_K.map(x=>[x.id,x])),ctTeen=false;
+function varTexts(root,teen){root.querySelectorAll('[data-tt]').forEach(el=>{if(el.dataset.kt==null)el.dataset.kt=el.innerHTML;el.innerHTML=teen?el.dataset.tt:el.dataset.kt});
+  root.querySelectorAll('[data-tph]').forEach(el=>{if(el.dataset.kph==null)el.dataset.kph=el.placeholder;el.placeholder=teen?el.dataset.tph:el.dataset.kph})}
+function ctVar(teen){teen=!!teen;if(teen===ctTeen)return;ctTeen=teen;const T=teen;
+  CT_Q=T?CT_Q_T:CT_Q_K;CT_STK=T?CT_STK_T:CT_STK_K;CT_EMO=T?CT_EMO_T:CT_EMO_K;CT_STAMP=T?CT_STAMP_T:CT_STAMP_K;CT_PROM=T?CT_PROM_T:CT_PROM_K;CT_STEPS=T?CT_STEPS_T:CT_STEPS_K;CT_SK=Object.fromEntries(CT_STK.map(x=>[x.id,x]));
+  if(!CT_EMO.includes(ctEmoSel))ctEmoSel=CT_EMO[0];ctBuilt=false;varTexts($('v-contrato'),teen)}
 const sstr=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 function ctClean(c){
-  const d=ctNew();if(!c||typeof c!=='object')return d;
+  const d=ctNew();if(!c||typeof c!=='object'){ctVar(false);return d}
+  ctVar(c.v==='teen');
   const A=v=>Array.isArray(v)?v:[];const O=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
   const okSig=u=>typeof u==='string'&&u.length<400000&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u)?u:null;
-  return {step:Math.max(0,Math.min(3,c.step|0)),q:Math.max(0,Math.min(CT_Q.length-1,c.q|0)),qa:O(c.qa),qr:O(c.qr),
+  return {v:c.v==='teen'?'teen':'',step:Math.max(0,Math.min(3,c.step|0)),q:Math.max(0,Math.min(CT_Q.length-1,c.q|0)),qa:O(c.qa),qr:O(c.qr),
     picks:A(c.picks).filter(x=>typeof x==='string').slice(0,60),f:{dia:sstr(O(c.f).dia,20),hora:sstr(O(c.f).hora,12),min:sstr(O(c.f).min,4)},
-    own:A(c.own).filter(x=>x&&typeof x.t==='string').slice(0,30).map(x=>({id:sstr(x.id,12),t:x.t.slice(0,140),e:CT_EMO.includes(x.e)?x.e:'⭐'})),
+    own:A(c.own).filter(x=>x&&typeof x.t==='string').slice(0,30).map(x=>({id:sstr(x.id,12),t:x.t.slice(0,140),e:CT_EMO_ALL.includes(x.e)?x.e:'⭐'})),
     g:[0,1,2,3].map(i=>sstr(A(c.g)[i],120)),prom:A(c.prom).filter(i=>Number.isInteger(i)&&CT_PROM[i]),
-    sig:[0,1].map(i=>okSig(A(c.sig)[i])),stamp:[0,1].map(i=>CT_STAMP.includes(A(c.stamp)[i])?A(c.stamp)[i]:''),date:sstr(c.date,12)||d.date};
+    sig:[0,1].map(i=>okSig(A(c.sig)[i])),stamp:[0,1].map(i=>CT_STAMP_ALL.includes(A(c.stamp)[i])?A(c.stamp)[i]:''),date:sstr(c.date,12)||d.date};
 }
 const setVal=(el,v)=>{if(el&&document.activeElement!==el&&el.value!==v)el.value=v};
 let ctEmoSel='⭐',ctBuilt=false,ctDone=null;
@@ -1804,11 +1914,12 @@ function padSetup(box,p){
   box._cv=cv;box._x=x;
 }
 function renderCt(){
+  ctVar(S.ct.v==='teen');
   if(!ctBuilt)buildCt();
   const C=S.ct;
   document.querySelectorAll('#ctMap [data-ctgo]').forEach(b=>{const i=+b.dataset.ctgo;b.toggleAttribute('aria-current',false);if(i===C.step)b.setAttribute('aria-current','step');b.classList.toggle('done',i<C.step)});
   document.querySelectorAll('#v-contrato .ct-step').forEach(d=>d.classList.toggle('on',+d.dataset.st===C.step));
-  $('ctPrev').hidden=C.step===0;$('ctNext').hidden=C.step===3;$('ctNext').textContent=['Vamos para os combinados →','Próximo: o que eu quero →','Ver o contrato e assinar →',''][C.step];
+  $('ctPrev').hidden=C.step===0;$('ctNext').hidden=C.step===3;$('ctNext').textContent=['Vamos para os combinados →',ctTeen?'Próximo: meus objetivos →':'Próximo: o que eu quero →','Ver o contrato e assinar →',''][C.step];
   // passo 1: verdade ou mito
   const qi=C.q,Q=CT_Q[qi],a=C.qa[qi]||[],rev=!!C.qr[qi];
   const vb=p=>{const v=a[p],mine=canAct(p),nm=esc(S.players[p].name);
@@ -1826,13 +1937,13 @@ function renderCt(){
   $('ctProm').innerHTML=CT_PROM.map((t,i)=>`<button type="button" class="prom" data-ctp="${i}" aria-pressed="${C.prom.includes(i)}"><span class="bx">${C.prom.includes(i)?'✔':''}</span>${t}</button>`).join('');
   // passo 4: o contrato
   const pn=esc(S.players[1].name),tn=esc(S.players[0].name);
-  $('ctWho').innerHTML=`Combinado feito por <b>${pn}</b> e <b>${tn}</b> em ${esc(C.date)}.`;
+  $('ctWho').innerHTML=`${ctTeen?'Contrato firmado entre':'Combinado feito por'} <b>${pn}</b> e <b>${tn}</b> em ${esc(C.date)}.`;
   const items=CT_STK.filter(x=>C.picks.includes(x.id)).map(x=>[x.e,`<b>${x.b}:</b> ${esc(stkText(x))}`]).concat(C.own.map(o=>[o.e,esc(o.t)]));
   const goals=C.g.slice(0,3).filter(Boolean);
   const li=a=>`<ul class="ct-list">${a.map(([e,t])=>`<li><span class="e">${e}</span><span>${t}</span></li>`).join('')}</ul>`;
   $('ctPaperBody').innerHTML=
     `<div class="ct-sec"><h3>🤝 Como funciona a nossa terapia</h3>${items.length?li(items):'<p class="note">Escolham os combinados na etapa 2.</p>'}</div>`+
-    `<div class="ct-sec"><h3>🌱 O que eu quero que a terapia me ajude</h3>${goals.length?li(goals.map(g=>['⭐',esc(g)])):'<p class="note">Escrevam na etapa 3.</p>'}${C.g[3]?li([['💛','<b>O que me ajuda a ficar à vontade:</b> '+esc(C.g[3])]]):''}</div>`+
+    `<div class="ct-sec"><h3>${ctTeen?'🎯 Meus objetivos na terapia':'🌱 O que eu quero que a terapia me ajude'}</h3>${goals.length?li(goals.map(g=>['⭐',esc(g)])):'<p class="note">Escrevam na etapa 3.</p>'}${C.g[3]?li([['💛','<b>O que me ajuda a ficar à vontade:</b> '+esc(C.g[3])]]):''}</div>`+
     `<div class="ct-sec"><h3>🤲 ${tn} se compromete a</h3>${li(CT_PROM.filter((_,i)=>C.prom.includes(i)).map(t=>['💚',t]))}</div>`;
   [0,1].forEach(p=>{const box=document.querySelector(`.ct-sig[data-sp="${p}"]`),mine=canAct(p),sg=C.sig[p];
     box.querySelector('.nm').textContent=S.players[p].name;
@@ -2200,16 +2311,18 @@ $('bRestart').onclick=()=>{if(S.winner!=null||S.players.some(p=>p.pos))restart()
 $('bBreath').onclick=()=>{S.breath=rid();sync()};
 const follows=()=>role==='guest'&&connected&&S.lead!==false;
 function selTabs(){
-  {const t=view==='cm'||view==='trilha'&&S.trail==='teen';document.body.classList.toggle('teen',t);$('brandT').textContent=t?'Papo Reto':'Trilha dos Sentimentos'}
   if(follows()&&S.view&&$('v-'+S.view)&&view!==S.view){view=S.view;window.scrollTo(0,0)}
+  {const t=view==='cm'||view==='trilha'&&S.trail==='teen'||view==='contrato'&&S.ct?.v==='teen'||view==='alta'&&S.al?.v==='teen';document.body.classList.toggle('teen',t);$('brandT').textContent=t?'Papo Reto':'Trilha dos Sentimentos'}
   const f=follows();
-  document.querySelectorAll('.tabs button').forEach(x=>{const on=x.dataset.v===view&&(!x.dataset.trail||x.dataset.trail===(S.trail||'eu'));x.setAttribute('aria-selected',on);x.hidden=f&&!on});
+  document.querySelectorAll('.tabs button').forEach(x=>{const on=x.dataset.v===view&&(!x.dataset.trail||x.dataset.trail===(S.trail||'eu'))&&(!['contrato','alta'].includes(x.dataset.v)||(x.dataset.var||'')===((x.dataset.v==='contrato'?S.ct:S.al)?.v||''));x.setAttribute('aria-selected',on);x.hidden=f&&!on});
   const L=$('lead');L.hidden=role!=='host';
   if(role==='host'){const on=S.lead!==false,nm=connected?S.players[1].name:'Paciente';L.setAttribute('aria-pressed',on);L.textContent=on?`${nm} vê só a sua aba`:`${nm} navega sozinho(a)`;L.title='Clique para trocar'}
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id==='v-'+view));
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   if(follows())return;
+  if(b.dataset.v==='contrato'||b.dataset.v==='alta'){const k=b.dataset.v==='contrato'?'ct':'al',want=b.dataset.var==='teen'?'teen':'',cur=S[k];
+    if((cur?.v||'')!==want){const busy=cur&&(cur.step>0||cur.sig?.some(Boolean));if(busy&&!confirm(`Abrir a versão ${want?'16+':'infantil'}? O que foi preenchido na outra versão será apagado.`))return;view=b.dataset.v;S[k]=k==='ct'?ctNew(want):alNew(want);sync();return}}
   view=b.dataset.v;
   if(b.dataset.trail&&b.dataset.trail!==S.trail){S.trail=b.dataset.trail;restart()}else if(role==='host')sync();else selTabs();
 });
