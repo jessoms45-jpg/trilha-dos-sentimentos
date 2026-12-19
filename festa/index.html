@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jogos da Virada</title>
+<meta name="theme-color" content="#1b1650">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1f1d3a;--mut:#6b6890;--gold:#ffcf5a;--pink:#ff6b9a;--teal:#3ed6c0;--vio:#8f7bff;--org:#ff9a4a;--card:#fff}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif;background:#1b1650;background-image:radial-gradient(circle at 15% 8%,#3b2f8f 0,transparent 40%),radial-gradient(circle at 90% 0,#7a2f7f 0,transparent 35%),radial-gradient(circle at 50% 110%,#16406f 0,transparent 50%);background-attachment:fixed;overflow-x:clip}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 33% 12%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 71% 18%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 84% 42%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 64%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 58% 78%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 92% 86%,#ffe9a8aa 50%,transparent 51%),radial-gradient(1px 1px at 46% 40%,#fff6 50%,transparent 51%);z-index:0}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;font-weight:700}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:10px 18px;font-weight:800;background:#ffffff22;color:#fff;transition:transform .12s,filter .12s}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:linear-gradient(135deg,var(--gold),#ff9a4a);color:#3a2200;box-shadow:0 6px 18px #ffb34a55}
+.ok{background:linear-gradient(135deg,#3ed6c0,#2bb67f);color:#08332a}
+.no{background:linear-gradient(135deg,#ff8aa8,#ff5f7e);color:#3d0614}
+.ghost{background:#ffffff18;color:#fff;border:1px solid #ffffff33}
+input{border:1px solid #ffffff44;background:#ffffff14;color:#fff;border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+input::placeholder{color:#ffffff88}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:18px 16px 60px}
+header{text-align:center;padding:14px 0 6px}
+header h1{font-size:clamp(34px,7vw,56px);background:linear-gradient(90deg,#ffe08a,#ffb347,#ff7fa8,#b39bff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}
+header p{margin:4px 0 0;color:#ffffffbb}
+.spark{font-size:34px;display:inline-block;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(1.15) rotate(8deg)}}
+nav{margin:16px 0 18px}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.grp b{font:600 13px Fredoka,Nunito,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#ffffffaa;width:100%;text-align:center}
+.tab{background:#ffffff14;border:1px solid #ffffff2a;min-height:42px;padding:8px 14px;font-size:15px}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);border-color:#fff}
+.grp.irm .tab[aria-selected=true]{background:linear-gradient(135deg,#ffd1e0,#e2d9ff)}
+section{display:none;animation:fade .3s}
+section.on{display:grid;gap:16px}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.intro{text-align:center;max-width:640px;margin:0 auto}
+.intro h2{font-size:30px}
+.intro p{margin:6px 0 0;color:#ffffffcc}
+.how{display:inline-block;margin-top:8px;font-size:14px;background:#ffffff14;border-radius:999px;padding:4px 12px;color:#ffffffdd}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{min-height:38px;padding:6px 14px;border-radius:999px;font-size:14px;background:#ffffff14;border:1px solid #ffffff30}
+.chip.on{background:var(--c,#fff);color:#1f1d3a;border-color:transparent}
+.card{position:relative;background:var(--card);color:var(--ink);border-radius:26px;padding:30px 26px 26px;max-width:620px;width:100%;margin:0 auto;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 18px 40px #0005;border-top:10px solid var(--c,var(--gold));overflow:hidden}
+.card .tag{position:absolute;top:12px;left:14px;font:600 13px Fredoka,Nunito,sans-serif;color:var(--c2,#6b6890);background:var(--cbg,#f2f0ff);border-radius:999px;padding:3px 10px}
+.card .num{position:absolute;top:12px;right:16px;font-size:13px;color:var(--mut)}
+.card .pre{font:600 17px Fredoka,Nunito,sans-serif;color:var(--mut);margin-bottom:6px}
+.card .big{font:600 clamp(24px,5vw,34px)/1.2 Fredoka,Nunito,sans-serif;color:#1f1d3a}
+.card .sub{margin-top:12px;color:var(--mut);font-size:15px}
+.card .emo{font-size:46px;margin-bottom:6px}
+.card.flip{animation:flip .45s}
+@keyframes flip{0%{transform:rotateY(80deg) scale(.95);opacity:.3}100%{transform:none;opacity:1}}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cnt{text-align:center;color:#ffffffaa;font-size:14px}
+.panel{background:#ffffff12;border:1px solid #ffffff24;border-radius:20px;padding:16px;max-width:620px;width:100%;margin:0 auto}
+.panel h3{font-size:19px;margin-bottom:8px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.names label{font-size:13px;color:#ffffffaa}
+/* mímica */
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;width:100%;margin:0 auto}
+.team{border-radius:20px;padding:12px;text-align:center;background:#ffffff12;border:2px solid transparent}
+.team.cur{border-color:var(--gold);background:#ffcf5a22}
+.team input{text-align:center;font-weight:800;background:transparent;border-color:transparent}
+.team .pts{font:700 44px Fredoka,Nunito,sans-serif;line-height:1}
+.timer{font:700 64px Fredoka,Nunito,sans-serif;text-align:center;line-height:1}
+.timer.low{color:#ff8aa8;animation:pulse .6s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.bar{height:10px;border-radius:9px;background:#ffffff22;overflow:hidden;max-width:620px;width:100%;margin:0 auto}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold),var(--pink));transition:width 1s linear}
+.secret{background:repeating-linear-gradient(45deg,#2c2670,#2c2670 12px,#352d85 12px,#352d85 24px);color:#fff}
+.secret .big{color:#fff}
+.secret .sub{color:#ffffffbb}
+/* roleta */
+.wheelbox{position:relative;width:min(380px,86vw);aspect-ratio:1;margin:0 auto}
+.wheelbox svg{width:100%;height:100%;filter:drop-shadow(0 14px 30px #0006);transition:transform 4.2s cubic-bezier(.17,.89,.22,1)}
+.ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid #fff;filter:drop-shadow(0 3px 4px #0007);z-index:2}
+.hub{position:absolute;inset:39%;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 4px 14px #0004}
+/* irmãos */
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;max-width:620px;width:100%;margin:0 auto;text-align:center}
+.duel .sc{background:#ffffff14;border-radius:18px;padding:10px}
+.duel .sc b{display:block;font:700 38px Fredoka,Nunito,sans-serif}
+.duel .sc span{font-size:14px;color:#ffffffbb}
+.count321{font:700 90px Fredoka,Nunito,sans-serif;color:var(--gold);text-align:center;line-height:1;min-height:90px}
+.count321.go{color:#fff;font-size:54px;min-height:90px;display:flex;align-items:center;justify-content:center}
+.turn{display:inline-block;margin-top:14px;font:600 15px Fredoka,Nunito,sans-serif;background:#fff1d6;color:#8a5200;border-radius:999px;padding:5px 14px}
+.saved{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.saved li{background:#ffffff14;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.saved li span{flex:1}
+.saved li button{min-height:32px;padding:2px 10px;font-size:13px}
+.lv{--c:#ffd27a}
+.closing{background:linear-gradient(135deg,#fff4dc,#ffe1ec);}
+.small{font-size:13px;color:#ffffff99;text-align:center}
+footer{text-align:center;color:#ffffff66;font-size:13px;margin-top:30px}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (max-width:520px){.card{padding:28px 18px 22px;min-height:230px}.names{grid-template-columns:1fr}.timer{font-size:54px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="conf"></canvas>
+<div class="wrap">
+<header>
+  <div class="spark">✨</div>
+  <h1>Jogos da Virada</h1>
+  <p>Brincadeiras leves para a festa de fim de ano 🎆</p>
+</header>
+
+<nav>
+  <div class="grp" role="tablist">
+    <b>Para a turma toda</b>
+    <button class="tab" data-v="prov" aria-selected="true">👉 Quem é mais provável</button>
+    <button class="tab" data-v="mim">🎭 Mímica</button>
+    <button class="tab" data-v="nunca">🙈 Eu nunca</button>
+    <button class="tab" data-v="rol">🎡 Roleta de desafios</button>
+    <button class="tab" data-v="retro">🗓️ Retrospectiva</button>
+  </div>
+  <div class="grp irm" role="tablist">
+    <b>Eu e meu irmão</b>
+    <button class="tab" data-v="nos">⚡ Quem de nós dois?</button>
+    <button class="tab" data-v="con">💛 Nossa conversa</button>
+  </div>
+</nav>
+
+<!-- QUEM É MAIS PROVÁVEL -->
+<section id="v-prov" class="on">
+  <div class="intro"><h2>👉 Quem é mais provável…</h2>
+    <p>Leia a carta em voz alta. No “3, 2, 1”, todo mundo aponta para alguém ao mesmo tempo. Quem receber mais dedos conta (ou se defende 😂).</p></div>
+  <div class="deck" data-deck="prov"></div>
+</section>
+
+<!-- MÍMICA -->
+<section id="v-mim">
+  <div class="intro"><h2>🎭 Mímica em equipes</h2>
+    <p>Dois times. Uma pessoa pega o celular, aperta “Começar” e faz a mímica sem falar nada. O time dela tenta adivinhar o máximo de palavras antes do tempo acabar.</p></div>
+  <div class="chips" id="mimCats"></div>
+  <div class="row" id="mimTime"></div>
+  <div class="teams">
+    <div class="team" id="tm0"><input id="tn0" maxlength="18" aria-label="Nome do time 1"><div class="pts" id="tp0">0</div></div>
+    <div class="team" id="tm1"><input id="tn1" maxlength="18" aria-label="Nome do time 2"><div class="pts" id="tp1">0</div></div>
+  </div>
+  <div class="timer" id="mimT"></div>
+  <div class="bar"><i id="mimBar" style="width:100%"></i></div>
+  <div class="card secret" id="mimCard"></div>
+  <div class="row" id="mimBtns"></div>
+  <div class="row"><button class="ghost" id="mimReset">Zerar placar</button></div>
+</section>
+
+<!-- EU NUNCA -->
+<section id="v-nunca">
+  <div class="intro"><h2>🙈 Eu nunca…</h2>
+    <p>Todo mundo começa com 5 dedos levantados. Quem já fez o que a carta diz abaixa um dedo e, se quiser, conta como foi. Quem ficar com dedos levantados por último ganha!</p></div>
+  <div class="deck" data-deck="nunca"></div>
+</section>
+
+<!-- ROLETA -->
+<section id="v-rol">
+  <div class="intro"><h2>🎡 Roleta de desafios</h2>
+    <p>Na sua vez, gire a roleta e cumpra o desafio. Vale passar a vez uma vez por rodada 😉</p></div>
+  <div class="wheelbox"><div class="ptr"></div><svg id="wheel" viewBox="-110 -110 220 220"></svg><div class="hub">🎁</div></div>
+  <div class="row"><button class="pri" id="spin">Girar a roleta</button></div>
+  <div class="card" id="rolCard" hidden></div>
+  <div class="row" id="rolBtns" hidden><button class="ghost" id="rolOther">Trocar desafio</button></div>
+</section>
+
+<!-- RETROSPECTIVA -->
+<section id="v-retro">
+  <div class="intro"><h2>🗓️ Retrospectiva e previsões</h2>
+    <p>Para a mesa da ceia: tire uma carta, quem tirou responde e depois passa a palavra para quem quiser.</p></div>
+  <div class="deck" data-deck="retro"></div>
+</section>
+
+<!-- QUEM DE NÓS DOIS -->
+<section id="v-nos">
+  <div class="intro"><h2>⚡ Quem de nós dois?</h2>
+    <p>Leia a pergunta. No “3, 2, 1”, cada um aponta para quem acha que é: para si mesmo ou para o outro. Vocês concordaram?</p></div>
+  <div class="panel names">
+    <div><label for="n0">Eu</label><input id="n0" maxlength="20" placeholder="Seu nome"></div>
+    <div><label for="n1">Meu irmão</label><input id="n1" maxlength="20" placeholder="Nome dele"></div>
+  </div>
+  <div class="duel"><div class="sc"><b id="agr">0</b><span>🤝 Concordamos</span></div><div style="font-size:26px">vs</div><div class="sc"><b id="dis">0</b><span>😅 Discordamos</span></div></div>
+  <div class="card" id="nosCard" style="--c:#ff8fb1"></div>
+  <div class="count321" id="c321"></div>
+  <div class="row" id="nosBtns"></div>
+</section>
+
+<!-- NOSSA CONVERSA -->
+<section id="v-con">
+  <div class="intro"><h2>💛 Nossa conversa</h2>
+    <p>Perguntas para conhecer o mundo um do outro. Os dois respondem a cada carta, um de cada vez, sem pressa. Dá para pular qualquer pergunta, e a ideia é escutar mais do que convencer.</p></div>
+  <div class="chips" id="conLv"></div>
+  <div class="card" id="conCard"></div>
+  <div class="row">
+    <button class="ghost" id="conSkip">Pular</button>
+    <button class="ghost" id="conSave">⭐ Guardar</button>
+    <button class="pri" id="conNext">Próxima pergunta</button>
+  </div>
+  <div class="row"><button class="ghost" id="conEnd">💌 Fechar a conversa</button></div>
+  <div class="panel" id="conSavedBox" hidden><h3>⭐ Perguntas que marcaram</h3><ul class="saved" id="conSaved"></ul></div>
+</section>
+
+<footer>Funciona em um aparelho só: é só passar o celular de mão em mão. Boas festas! 🥂</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('jv-'+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem('jv-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- conteúdo ---------- */
+const PROV=["dormir antes da meia-noite hoje","chegar atrasado(a) na própria festa","virar o assunto do grupo da família","comer o último pedaço da sobremesa sem perguntar","chorar vendo filme de Natal","esquecer o nome de um parente","ganhar na loteria e perder o bilhete","morar em outro país","ficar famoso(a) na internet","pegar o microfone no karaokê sem ser chamado(a)","se perder dentro de um shopping","ser o primeiro a correr para pular as sete ondas","cumprir mesmo as promessas de Ano-Novo","abrir um presente e fingir que amou","estar no celular na hora da contagem regressiva","dar o melhor conselho da família","aparecer com um visual totalmente novo em 2027","rir na hora errada","sobreviver numa ilha deserta","adotar cinco bichos de estimação","começar a dieta e desistir no mesmo dia","ganhar uma discussão sem ter razão","virar a noite conversando","mandar um áudio de 5 minutos","fazer a ceia inteira sozinho(a)","esquecer o próprio aniversário","entrar num reality show","organizar a próxima festa da família","ser a última pessoa dançando","cochilar no sofá antes da sobremesa","tirar 300 fotos numa noite só","contar a mesma história pela décima vez","levar um tombo dançando","começar a correr em janeiro e parar em fevereiro","ser a pessoa mais engraçada da família","guardar um segredo para sempre","viajar sem planejar nada","chorar de rir com uma piada ruim","ligar para todo mundo à meia-noite","perder a chave de casa hoje","comer uva demais na virada","esquecer onde escondeu os presentes","responder mensagem só três dias depois","virar youtuber de receitas"];
+const NUNCA=["dormi no cinema","fingi que estava dormindo para não ajudar a arrumar a casa","mandei mensagem para a pessoa errada","comi algo que caiu no chão (regra dos 5 segundos!)","cantei no banho achando que ninguém ouvia","esqueci o nome de alguém logo depois de ser apresentado","ri num momento em que era para ficar sério","quebrei alguma coisa e não contei para ninguém","fingi que gostei de um presente","me perdi indo para um lugar que eu já conhecia","tropecei em público e fingi que nada aconteceu","dei tchau para alguém que estava acenando para outra pessoa","maratonei uma série inteira num fim de semana","li o final do livro antes de chegar lá","saí de casa com a roupa do avesso","chorei vendo desenho animado","fiz uma promessa de Ano-Novo que durou menos de uma semana","liguei para alguém sem querer","comi a sobremesa antes do almoço","cortei meu próprio cabelo","cochilei numa aula ou reunião","pulei as sete ondas","caí da cama dormindo","inventei uma desculpa para não ir a um compromisso","fiquei preso num elevador","mandei um áudio sem querer","espiei o presente antes da hora","acordei achando que era dia de semana no sábado","quase perdi um voo ou um ônibus","respondi “você também” quando o garçom disse “bom apetite”","fingi que sabia a letra da música","ri tanto numa ceia que chorei","comi o último pedaço escondido","dei spoiler sem querer","esqueci o celular dentro da geladeira","entrei num lugar empurrando a porta que era de puxar","fiz uma receita que deu muito errado","dancei sozinho na frente do espelho","esqueci o aniversário de alguém da família","usei o pijama o dia inteiro no feriado"];
+const MIM={
+ filmes:{n:'🎬 Filmes e desenhos',w:["Rei Leão","Titanic","Procurando Nemo","Frozen","Harry Potter","Homem-Aranha","Toy Story","Shrek","Jurassic Park","Esqueceram de Mim","O Grinch","Carros","Divertida Mente","Tubarão","Os Incríveis","Up: Altas Aventuras","Moana","Star Wars","Matrix","Velozes e Furiosos","Branca de Neve","Batman"]},
+ animais:{n:'🐧 Animais',w:["polvo","pinguim","canguru","girafa","bicho-preguiça","flamingo","caranguejo","elefante","macaco","cobra","galinha","tartaruga","morcego","foca","abelha","sapo","papagaio","leão","cavalo-marinho","tamanduá","gato assustado","cachorro molhado"]},
+ prof:{n:'👩‍🚒 Profissões',w:["dentista","bombeiro","garçom","astronauta","cabeleireiro","mágico","salva-vidas","piloto de avião","maestro","jardineiro","fotógrafo","DJ","padeiro","carteiro","juiz de futebol","cirurgião","personal trainer","pintor de parede","motorista de ônibus","detetive","dublê","manicure"]},
+ acoes:{n:'🪥 Ações do dia a dia',w:["escovar os dentes","trocar uma fralda","pular corda","abrir guarda-chuva no vento","perder o ônibus","fazer pipoca","tirar uma selfie","embrulhar um presente","tomar sorvete derretendo","pescar","andar de patins","dirigir na chuva","procurar o controle remoto","passar fio dental","dar banho no cachorro","carregar compras pesadas","fazer yoga","desembaraçar o pisca-pisca","pisar numa peça de Lego","matar um pernilongo"]},
+ festa:{n:'🎆 Fim de ano',w:["pular sete ondas","contagem regressiva","estourar o espumante","fogos de artifício","Papai Noel descendo a chaminé","amigo secreto","comer uva à meia-noite","rena","panetone","abraço de Ano-Novo","fazer um pedido","montar a árvore de Natal","presépio","cortar o peru","simpatia da lentilha","dormir depois da ceia","abrir presente","boneco de neve","rabanada","tirar foto da família toda"]}
+};
+const ROL=[
+ {k:'Cante',e:'🎤',c:'#ff6b9a',l:["Cante um trecho de uma música de Natal","Cante o refrão da música que mais tocou no seu ano","Cante “Parabéns” como se fosse cantor de ópera","Cante uma música trocando uma palavra por “panetone”","Cante uma música infantil em ritmo de sertanejo","Faça um dueto com quem está à sua direita"]},
+ {k:'Imite',e:'🎭',c:'#8f7bff',l:["Imite alguém da família (todo mundo tenta adivinhar quem)","Imite um animal acordando de manhã","Imite um apresentador de jornal anunciando a ceia","Imite um turista perdido pedindo informação","Imite um robô tentando dançar","Imite um bebê provando limão pela primeira vez"]},
+ {k:'Conte',e:'😂',c:'#ff9a4a',l:["Conte a história mais engraçada do seu ano","Conte um mico que você já pagou","Conte uma lembrança de infância com alguém daqui","Conte o presente mais inusitado que já ganhou","Conte o sonho mais estranho de que você se lembra","Conte algo sobre você que pouca gente aqui sabe"]},
+ {k:'Elogie',e:'💛',c:'#ffcf5a',l:["Faça um elogio para a pessoa à sua esquerda","Diga algo que você admira em alguém daqui","Agradeça alguém por algo que aconteceu este ano","Faça um brinde para quem preparou a comida","Elogie alguém como se fosse narrador de futebol","Dê um apelido carinhoso para alguém da roda"]},
+ {k:'Dance',e:'💃',c:'#3ed6c0',l:["Faça 10 segundos de dança da vitória","Ensine um passo de dança para todo mundo","Dance em câmera lenta","Dance sem tirar os pés do chão","Chame alguém para dançar com você","Dance como se estivesse numa festa dos anos 80"]},
+ {k:'Relâmpago',e:'⚡',c:'#4aa8ff',l:["Diga 5 frutas em 10 segundos","Diga 4 músicas de Natal em 10 segundos","Diga 3 palavras que rimam com “Natal”","Conte até 10 em outra língua","Diga o nome de todo mundo da roda bem rápido","Diga 5 coisas vermelhas em 10 segundos"]},
+ {k:'Desafio',e:'🎯',c:'#ff7a6b',l:["Fique 30 segundos sem rir enquanto todos tentam te fazer rir","Equilibre uma colher no nariz (ou tente!)","Fale só fazendo perguntas até a sua próxima vez","Vire estátua até alguém falar o seu nome","Faça um discurso de Ano-Novo de 20 segundos","Fale como um locutor de rádio até a próxima rodada"]},
+ {k:'Previsão',e:'🔮',c:'#c36bff',l:["Faça uma previsão divertida para alguém da roda em 2027","Conte uma meta sua para 2027","Invente a manchete de jornal da família em 2027","Diga quem você acha que vai dormir primeiro hoje","Diga um lugar que você quer conhecer em 2027","Adivinhe quem vai chorar primeiro na virada"]}
+];
+const RETRO={
+ ano:{n:'🗓️ Este ano',c:'#ffcf5a',l:["Qual foi o melhor momento do seu ano?","Uma coisa que você aprendeu este ano","Uma música que marcou o seu ano","Um lugar onde você foi e amou","Algo que te fez rir muito este ano","Uma pessoa que fez diferença no seu ano","Um desafio que você superou","A comida que foi a descoberta do ano","Um mico do ano que dá para contar","Se o seu ano fosse um filme, qual seria o título?","Uma palavra que resume o seu ano","Uma coisa pequena que te deixou feliz","Uma série ou filme que você indica","Algo que você fez pela primeira vez","Do que você sente orgulho neste ano?"]},
+ prox:{n:'🚀 Próximo ano',c:'#8f7bff',l:["Uma meta para o próximo ano","Algo que você quer deixar neste ano","Um lugar que você quer conhecer","Uma coisa nova que você quer aprender","Um desejo para alguém desta mesa","Um hábito que você quer começar","Como seria um dia perfeito no ano que vem?","Qual música seria a trilha sonora do próximo ano?","O que você quer viver mais?","Uma promessa que você vai cumprir de verdade","Alguém que você quer ver mais vezes","Um conselho para você mesmo em janeiro"]},
+ fam:{n:'🏡 Nossa família',c:'#ff6b9a',l:["Qual é a tradição de fim de ano favorita da família?","A melhor ceia de que você se lembra","O melhor presente que você já ganhou","Uma lembrança de infância de alguma festa de fim de ano","Quem da família faz a melhor comida? E qual?","Qual história da família todo mundo já ouviu mil vezes?","Quem da família você mais parece?","Uma foto de família que você ama: como foi aquele dia?","Qual foi o Natal ou Réveillon mais inesperado?","O que a nossa família tem de mais especial?"]}
+};
+const NOS=["era mais bagunceiro na infância","levava mais bronca","é mais teimoso","chora mais fácil","cozinha melhor","é mais organizado","demora mais para se arrumar","é mais engraçado","dorme mais","ganharia um jogo de perguntas e respostas","conseguia mais coisas com os pais","se sairia pior num reality de sobrevivência","gasta mais dinheiro","lembra mais das datas da família","é mais competitivo","inventava as melhores desculpas para os pais","tem o gosto musical mais duvidoso","é mais aventureiro","é mais nostálgico","liga mais para a família","ficaria famoso primeiro","fica mais calmo numa crise","dança pior","manda mais memes","é mais parecido com o pai","é mais parecido com a mãe","começava mais brigas quando pequenos","pede desculpas primeiro","é mais romântico","seria o melhor professor","perderia o celular numa viagem","é mais econômico","faz a melhor imitação de alguém da família","ri mais alto","é mais chato para comer","se adaptaria mais rápido num país novo","daria a festa mais animada","seria o protagonista do filme da família","guardava mais segredos","ganharia uma corrida agora"];
+const CON={
+ inf:{n:'🧸 Infância',c:'#ffcf5a',l:["Qual é a sua lembrança mais antiga de nós dois juntos?","Que brincadeira nossa você mais gostava?","Teve alguma vez em que você sentiu que eu te protegi, ou que você me protegeu?","Qual era o seu maior medo quando criança?","Que cheiro, comida ou música te leva direto para a nossa infância?","O que você queria ser quando crescesse?","Qual foi a maior arte que a gente aprontou junto?","Tem algo da casa onde a gente cresceu de que você sente falta?"]},
+ fam:{n:'🏠 Nossa família',c:'#ff9a4a',l:["O que você herdou da nossa família e quer manter?","E o que você escolheu fazer diferente?","Como a nossa família te ensinou a lidar com o que sente?","Teve algum momento difícil da família que acabou aproximando a gente?","Tem alguma parte da nossa história que você vê diferente de mim?","Que tradição da família você quer levar adiante?","Qual frase dos nossos pais ficou na sua cabeça?","O que a gente faz parecido sem perceber?"]},
+ mundo:{n:'🌍 Seu mundo hoje',c:'#3ed6c0',l:["Como é um dia comum na sua vida hoje?","O que mais tem ocupado a sua cabeça ultimamente?","O que te anima de verdade hoje em dia?","Quem são as pessoas mais importantes do seu dia a dia agora?","O que você gostaria que eu soubesse da sua vida e talvez eu não saiba?","O que foi mais difícil para você este ano?","Do que você tem orgulho e quase não fala?","Em que lugar ou situação você se sente mais você?"]},
+ visao:{n:'🔭 Como você vê a vida',c:'#4aa8ff',l:["O que você acha que realmente importa na vida?","Sobre o que você mudou de opinião nos últimos anos?","Que tipo de pessoa você admira?","O que te revolta no mundo?","O que é ter sucesso para você?","O que te dá esperança?","Se pudesse mudar uma coisa no mundo, o que seria?","Que conselho você daria para alguém mais novo?"]},
+ nos:{n:'🤝 Nós dois',c:'#ff6b9a',l:["O que você admira em mim?","Teve algum momento em que você precisou de mim e eu não percebi?","Qual é a sua lembrança favorita de nós dois já adultos?","Tem algo que você nunca me disse e gostaria de dizer?","Como você gostaria que fosse a nossa relação daqui a 10 anos?","O que eu faço que mostra carinho para você?","Em que a gente é muito diferente, e tudo bem ser?","Teve alguma vez em que você sentiu orgulho de mim?"]},
+ fut:{n:'✨ Futuro',c:'#c36bff',l:["O que você sonha para os próximos anos?","Qual é o seu medo sobre o futuro?","O que você quer que continue igual entre nós?","Como eu posso te apoiar no ano que vem?","Que lugar você gostaria que a gente conhecesse junto?","Que tradição só nossa a gente podia criar?","Como você gostaria que as pessoas se lembrassem de você?","Qual é um desejo seu para mim?"]}
+};
+
+/* ---------- abas ---------- */
+let view=store.get('view','prov');
+function show(v){view=v;store.set('view',v);
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ if(v!=='mim'&&mim.run)mimStop(true);
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{show(b.dataset.v);window.scrollTo({top:0,behavior:'smooth'})});
+
+/* ---------- baralho genérico ---------- */
+function Deck(key,{items,cats,pre,color,emo,sub,btn='Próxima carta'}){
+ const root=document.querySelector(`[data-deck="${key}"]`);
+ let st=store.get('d-'+key,null);
+ const pool=()=>items.filter(it=>!cats||st.on.includes(it.c));
+ const fresh=keep=>{const on=keep||(cats?Object.keys(cats):[]);st={on,order:[],i:-1};st.order=shuffle(pool().map(it=>items.indexOf(it)))};
+ if(!st||!Array.isArray(st.order)||st.order.some(i=>!items[i]))fresh();
+ root.innerHTML=(cats?`<div class="chips"></div>`:'')+`<div class="card"></div><div class="row"><button class="ghost bk">Voltar</button><button class="pri nx">${btn}</button></div><div class="cnt"></div>`;
+ const card=root.querySelector('.card'),cnt=root.querySelector('.cnt');
+ const save=()=>store.set('d-'+key,st);
+ function render(anim){
+  if(cats){root.querySelector('.chips').innerHTML=Object.entries(cats).map(([k,c])=>`<button class="chip ${st.on.includes(k)?'on':''}" style="--c:${c.c}" data-k="${k}">${c.n}</button>`).join('');
+   root.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let on=st.on.includes(k)?st.on.filter(x=>x!==k):[...st.on,k];if(!on.length)return;fresh(on);save();render(true)})}
+  const it=items[st.order[st.i]];
+  const c=it&&cats?cats[it.c]:null;
+  card.style.setProperty('--c',c?c.c:color);
+  if(st.i<0)card.innerHTML=`<div class="emo">${emo}</div><div class="big">Pronto para começar?</div><div class="sub">${st.order.length} cartas embaralhadas</div>`;
+  else if(st.i>=st.order.length)card.innerHTML=`<div class="emo">🎉</div><div class="big">Acabaram as cartas!</div><div class="sub">Toque em “Embaralhar de novo” para recomeçar.</div>`;
+  else card.innerHTML=(c?`<span class="tag" style="--cbg:${c.c}33;--c2:#3a3560">${c.n}</span>`:'')+`<span class="num">${st.i+1}/${st.order.length}</span>`+(pre?`<div class="pre">${pre}</div>`:'')+`<div class="big">${esc(it.t)}</div>`+(sub?`<div class="sub">${sub}</div>`:'');
+  if(anim){card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip')}
+  const end=st.i>=st.order.length;
+  root.querySelector('.nx').textContent=st.i<0?'Tirar a primeira carta':end?'Embaralhar de novo':btn;
+  root.querySelector('.bk').disabled=st.i<=0;
+  cnt.textContent=st.i>=0&&!end?`Faltam ${st.order.length-st.i-1} cartas`:'';
+ }
+ root.querySelector('.nx').onclick=()=>{if(st.i>=st.order.length){fresh(st.on);st.i=0}else st.i++;save();render(true)};
+ root.querySelector('.bk').onclick=()=>{if(st.i>0){st.i=Math.min(st.i,st.order.length)-1;save();render(true)}};
+ render();
+}
+Deck('prov',{items:PROV.map(t=>({t})),pre:'Quem é mais provável de…',color:'#ffcf5a',emo:'👉',sub:'3, 2, 1… apontem!'});
+Deck('nunca',{items:NUNCA.map(t=>({t})),pre:'Eu nunca…',color:'#ff6b9a',emo:'🙈',sub:'Quem já fez abaixa um dedo ✋'});
+Deck('retro',{items:Object.entries(RETRO).flatMap(([c,o])=>o.l.map(t=>({t,c}))),cats:RETRO,color:'#ffcf5a',emo:'🗓️'});
+
+/* ---------- confete ---------- */
+const cv=$('#conf'),cx=cv.getContext('2d');let parts=[],raf=0;
+function confetti(n=140){cv.width=innerWidth;cv.height=innerHeight;const cols=['#ffcf5a','#ff6b9a','#3ed6c0','#8f7bff','#ff9a4a','#fff'];
+ for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-12-4,r:Math.random()*6+4,c:pick(cols),a:Math.random()*6,l:120});
+ if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l-->0&&p.y<cv.height+20);
+ for(const p of parts){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}
+ raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,cv.width,cv.height),0)}
+
+/* ---------- mímica ---------- */
+const mim=Object.assign({cats:Object.keys(MIM),dur:60,team:0,pts:[0,0],names:['Time 1','Time 2']},store.get('mim',{}),{run:false,phase:'idle',left:0,word:'',got:0,used:[]});
+const mimSave=()=>store.set('mim',{cats:mim.cats,dur:mim.dur,team:mim.team,pts:mim.pts,names:mim.names});
+let mimTick=0;
+function mimWord(){const all=mim.cats.flatMap(k=>MIM[k].w.map(w=>({w,k})));let left=all.filter(x=>!mim.used.includes(x.w));if(!left.length){mim.used=[];left=all}const x=pick(left);mim.used.push(x.w);mim.word=x;}
+function mimRender(){
+ $('#mimCats').innerHTML=Object.entries(MIM).map(([k,c])=>`<button class="chip ${mim.cats.includes(k)?'on':''}" data-k="${k}" ${mim.run?'disabled':''}>${c.n}</button>`).join('');
+ document.querySelectorAll('#mimCats .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const on=mim.cats.includes(k)?mim.cats.filter(x=>x!==k):[...mim.cats,k];if(on.length){mim.cats=on;mimSave();mimRender()}});
+ $('#mimTime').innerHTML=[45,60,90].map(s=>`<button class="chip ${mim.dur===s?'on':''}" data-s="${s}" ${mim.run?'disabled':''}>⏱️ ${s}s</button>`).join('');
+ document.querySelectorAll('#mimTime .chip').forEach(b=>b.onclick=()=>{mim.dur=+b.dataset.s;mimSave();mimRender()});
+ for(const i of [0,1]){$('#tm'+i).classList.toggle('cur',mim.team===i);$('#tp'+i).textContent=mim.pts[i];const n=$('#tn'+i);if(document.activeElement!==n)n.value=mim.names[i]}
+ const t=mim.run?mim.left:mim.dur;$('#mimT').textContent=t;$('#mimT').classList.toggle('low',mim.run&&t<=10);
+ $('#mimBar').style.width=(mim.run?mim.left/mim.dur*100:100)+'%';
+ const card=$('#mimCard'),tn=esc(mim.names[mim.team]),b=$('#mimBtns');
+ if(mim.phase==='idle'){card.className='card secret';card.innerHTML=`<div class="emo">🎭</div><div class="big">Vez do ${tn}</div><div class="sub">Só quem vai fazer a mímica olha a tela.<br>Quando estiver pronto, aperte começar!</div>`;b.innerHTML=`<button class="pri" id="mimGo">▶️ Começar</button>`;$('#mimGo').onclick=mimStart}
+ else if(mim.phase==='play'){card.className='card';card.style.setProperty('--c','#3ed6c0');card.innerHTML=`<span class="tag">${MIM[mim.word.k].n}</span><span class="num">✅ ${mim.got}</span><div class="big" style="font-size:clamp(30px,7vw,46px)">${esc(mim.word.w)}</div><div class="sub">Sem falar! Só gestos 🤫</div>`;
+  b.innerHTML=`<button class="no" id="mimPass">Pular</button><button class="ok" id="mimHit">Acertaram! ✅</button>`;$('#mimPass').onclick=()=>{mimWord();mimRender()};$('#mimHit').onclick=()=>{mim.got++;mim.pts[mim.team]++;mimSave();mimWord();mimRender()}}
+ else{card.className='card';card.style.setProperty('--c','#ffcf5a');card.innerHTML=`<div class="emo">⏰</div><div class="big">Tempo!</div><div class="sub">O ${tn} acertou <b>${mim.got}</b> ${mim.got===1?'palavra':'palavras'} nesta rodada.<br>A última palavra era: <b>${esc(mim.word.w)}</b></div>`;
+  b.innerHTML=`<button class="pri" id="mimNext">Passar para o ${esc(mim.names[1-mim.team])}</button>`;$('#mimNext').onclick=()=>{mim.team=1-mim.team;mim.phase='idle';mimSave();mimRender()}}
+}
+function mimStart(){mim.run=true;mim.phase='play';mim.left=mim.dur;mim.got=0;mimWord();mimRender();clearInterval(mimTick);
+ mimTick=setInterval(()=>{mim.left--;if(mim.left<=0){mimStop();return}mimRender()},1000)}
+function mimStop(quiet){clearInterval(mimTick);mim.run=false;mim.left=0;mim.phase=quiet?'idle':'end';if(!quiet){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}if(mim.got)confetti(80)}mimRender()}
+for(const i of [0,1])$('#tn'+i).oninput=e=>{mim.names[i]=e.target.value.trim()||('Time '+(i+1));mimSave();if(!mim.run&&mim.phase==='idle'){const c=$('#mimCard .big');if(c&&mim.team===i)c.textContent='Vez do '+mim.names[i]}};
+$('#mimReset').onclick=()=>{if(mim.pts.some(x=>x)&&!confirm('Zerar o placar dos dois times?'))return;mimStop(true);mim.pts=[0,0];mim.team=0;mimSave();mimRender()};
+mimRender();
+
+/* ---------- roleta ---------- */
+(function(){
+ const N=ROL.length,svg=$('#wheel');let rot=0,cur=null,busy=false;
+ const P=(a,r)=>[(Math.sin(a)*r).toFixed(2),(-Math.cos(a)*r).toFixed(2)];
+ svg.innerHTML=ROL.map((s,i)=>{const a0=i/N*2*Math.PI,a1=(i+1)/N*2*Math.PI,am=(a0+a1)/2;const [x0,y0]=P(a0,100),[x1,y1]=P(a1,100),[tx,ty]=P(am,68),[ex,ey]=P(am,86);
+  return `<path d="M0 0L${x0} ${y0}A100 100 0 0 1 ${x1} ${y1}Z" fill="${s.c}" stroke="#fff" stroke-width="2"/><g transform="translate(${tx} ${ty}) rotate(${am*180/Math.PI})"><text text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="11" fill="#fff" dy="4">${s.k}</text></g><text x="${ex}" y="${ey}" text-anchor="middle" font-size="13" dy="5">${s.e}</text>`}).join('')+'<circle r="101" fill="none" stroke="#fff" stroke-width="4"/>';
+ const card=$('#rolCard');
+ function showCh(i,ch){const s=ROL[i];card.hidden=false;$('#rolBtns').hidden=false;card.style.setProperty('--c',s.c);card.innerHTML=`<span class="tag" style="--cbg:${s.c}33;--c2:#3a3560">${s.e} ${s.k}</span><div class="emo">${s.e}</div><div class="big">${esc(ch)}</div>`;card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip')}
+ $('#spin').onclick=()=>{if(busy)return;busy=true;$('#spin').disabled=true;const i=Math.random()*N|0;
+  const target=360-(i+.5)/N*360+(Math.random()-.5)*(300/N);const base=rot-rot%360;rot=base+360*5+target;svg.style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{busy=false;$('#spin').disabled=false;cur=i;showCh(i,pick(ROL[i].l));confetti(50)},4300)};
+ $('#rolOther').onclick=()=>{if(cur==null)return;const l=ROL[cur].l;const now=card.querySelector('.big').textContent;showCh(cur,pick(l.filter(x=>x!==now)))};
+})();
+
+/* ---------- quem de nós dois ---------- */
+const nos=Object.assign({names:['',''],order:shuffle(NOS.map((_,i)=>i)),i:0,agr:0,dis:0,voted:false},store.get('nos',{}));
+if(!Array.isArray(nos.order)||nos.order.length!==NOS.length)nos.order=shuffle(NOS.map((_,i)=>i));
+const nosSave=()=>store.set('nos',nos);
+const nm=i=>esc(nos.names[i]||(i?'Meu irmão':'Eu'));
+let cdT=0;
+function nosRender(anim){
+ $('#agr').textContent=nos.agr;$('#dis').textContent=nos.dis;
+ for(const i of [0,1]){const n=$('#n'+i);if(document.activeElement!==n)n.value=nos.names[i]}
+ const card=$('#nosCard'),b=$('#nosBtns');
+ if(nos.i>=NOS.length){card.innerHTML=`<div class="emo">🏆</div><div class="big">Fim das perguntas!</div><div class="sub">Vocês concordaram em <b>${nos.agr}</b> e discordaram em <b>${nos.dis}</b>.<br>${nos.agr>=nos.dis?'Se conhecem muito bem 😄':'Muito assunto para conversar 😂'}</div>`;b.innerHTML=`<button class="pri" id="nosAgain">Jogar de novo</button>`;$('#nosAgain').onclick=nosReset;return}
+ card.innerHTML=`<span class="num">${nos.i+1}/${NOS.length}</span><div class="pre">Quem de nós dois…</div><div class="big">${esc(NOS[nos.order[nos.i]])}?</div><div class="sub">${nm(0)} ou ${nm(1)}?</div>`;
+ if(anim){card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip')}
+ if(!nos.voted){b.innerHTML=`<button class="pri" id="go321">3, 2, 1… apontem!</button>`;$('#go321').onclick=countdown}
+ else{b.innerHTML=`<button class="ok" data-r="agr">🤝 Concordamos</button><button class="no" data-r="dis">😅 Discordamos</button>`;b.querySelectorAll('button').forEach(x=>x.onclick=()=>{nos[x.dataset.r]++;nos.voted=false;nos.i++;$('#c321').textContent='';$('#c321').className='count321';nosSave();if(x.dataset.r==='agr')confetti(40);nosRender(true)})}
+}
+function countdown(){const el=$('#c321');let n=3;el.className='count321';el.textContent=n;$('#nosBtns').innerHTML='';clearInterval(cdT);
+ cdT=setInterval(()=>{n--;if(n>0)el.textContent=n;else{clearInterval(cdT);el.className='count321 go';el.textContent='👉 Apontem!';nos.voted=true;nosSave();nosRender()}},800)}
+function nosReset(){Object.assign(nos,{order:shuffle(NOS.map((_,i)=>i)),i:0,agr:0,dis:0,voted:false});nosSave();$('#c321').textContent='';nosRender(true)}
+for(const i of [0,1])$('#n'+i).oninput=e=>{nos.names[i]=e.target.value.trim();nosSave();nosRender()};
+nosRender();
+{const r=document.createElement('div');r.className='row';r.innerHTML='<button class="ghost" id="nosRestart">Recomeçar o jogo</button>';$('#v-nos').append(r);$('#nosRestart').onclick=()=>{if(nos.i>0&&!confirm('Recomeçar e zerar o placar?'))return;nosReset()}}
+
+/* ---------- nossa conversa ---------- */
+const CON_ITEMS=Object.entries(CON).flatMap(([c,o])=>o.l.map(t=>({t,c})));
+const con=Object.assign({on:'inf',done:[],saved:[],turn:0,cur:null,end:false},store.get('con',{}));
+if(!CON[con.on])con.on='inf';
+const conSave=()=>store.set('con',con);
+function conPick(){const left=CON_ITEMS.map((x,i)=>i).filter(i=>CON_ITEMS[i].c===con.on&&!con.done.includes(i));con.cur=left.length?pick(left):null;con.end=false}
+function conRender(anim){
+ $('#conLv').innerHTML=Object.entries(CON).map(([k,c])=>{const tot=c.l.length,d=CON_ITEMS.filter((x,i)=>x.c===k&&con.done.includes(i)).length;return `<button class="chip ${con.on===k?'on':''}" style="--c:${c.c}" data-k="${k}">${c.n} <small>${d}/${tot}</small></button>`}).join('');
+ document.querySelectorAll('#conLv .chip').forEach(b=>b.onclick=()=>{con.on=b.dataset.k;conPick();conSave();conRender(true)});
+ const card=$('#conCard'),c=CON[con.on];card.classList.remove('closing');
+ if(con.end){card.classList.add('closing');card.style.setProperty('--c','#ffcf5a');card.innerHTML=`<div class="emo">💌</div><div class="big">Para fechar</div><div class="sub" style="font-size:17px;color:#4a4566">Cada um conta para o outro:<br><b>uma coisa que vai levar desta conversa</b><br>e <b>um desejo para o outro no ano que vem</b>.<br><br>Se tiver vontade, termina com um abraço 🫂</div>`}
+ else if(con.cur==null){card.style.setProperty('--c',c.c);card.innerHTML=`<div class="emo">🌟</div><div class="big">Vocês passaram por todas as perguntas de “${c.n.replace(/^\S+\s/,'')}”</div><div class="sub">Escolham outro tema lá em cima.</div>`}
+ else{const it=CON_ITEMS[con.cur];card.style.setProperty('--c',c.c);const isS=con.saved.includes(con.cur);
+  card.innerHTML=`<span class="tag" style="--cbg:${c.c}33;--c2:#3a3560">${c.n}</span>${isS?'<span class="num">⭐</span>':''}<div class="big">${esc(it.t)}</div><div class="turn">🎤 Quem responde primeiro: ${nm(con.turn)}</div>`}
+ if(anim){card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip')}
+ $('#conSave').disabled=$('#conSkip').disabled=con.cur==null||con.end;
+ $('#conSave').textContent=con.cur!=null&&con.saved.includes(con.cur)?'⭐ Guardada':'⭐ Guardar';
+ $('#conNext').textContent=con.end?'Voltar às perguntas':'Próxima pergunta';
+ $('#conSavedBox').hidden=!con.saved.length;
+ $('#conSaved').innerHTML=con.saved.map(i=>`<li><span>${CON[CON_ITEMS[i].c].n.split(' ')[0]} ${esc(CON_ITEMS[i].t)}</span><button class="ghost" data-i="${i}" aria-label="Tirar">✕</button></li>`).join('');
+ $('#conSaved').querySelectorAll('button').forEach(b=>b.onclick=()=>{con.saved=con.saved.filter(x=>x!==+b.dataset.i);conSave();conRender()});
+}
+$('#conNext').onclick=()=>{if(con.end){con.end=false;if(con.cur==null)conPick()}else{if(con.cur!=null&&!con.done.includes(con.cur))con.done.push(con.cur);con.turn=1-con.turn;conPick()}conSave();conRender(true)};
+$('#conSkip').onclick=()=>{const prev=con.cur;const left=CON_ITEMS.map((x,i)=>i).filter(i=>CON_ITEMS[i].c===con.on&&!con.done.includes(i)&&i!==prev);if(left.length)con.cur=pick(left);conSave();conRender(true)};
+$('#conSave').onclick=()=>{if(con.cur==null)return;con.saved=con.saved.includes(con.cur)?con.saved.filter(x=>x!==con.cur):[...con.saved,con.cur];conSave();conRender()};
+$('#conEnd').onclick=()=>{con.end=true;conSave();conRender(true);confetti(60)};
+if(con.cur==null||!CON_ITEMS[con.cur]||CON_ITEMS[con.cur].c!==con.on)conPick();
+conRender();
+{const r=document.createElement('div');r.className='row';r.innerHTML='<button class="ghost" id="conRestart">Recomeçar do zero</button>';$('#v-con').append(r);$('#conRestart').onclick=()=>{if(!confirm('Recomeçar todas as perguntas e apagar as guardadas?'))return;Object.assign(con,{done:[],saved:[],turn:0,end:false});conPick();conSave();conRender(true)}}
+
+show(view);
+</script>
+</body>
+</html>
