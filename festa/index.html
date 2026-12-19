@@ -215,7 +215,7 @@ footer{text-align:center;color:#ffffff66;font-size:13px;margin-top:30px}
 <!-- NOSSA CONVERSA -->
 <section id="v-con">
   <div class="intro"><h2>💛 Nossa conversa</h2>
-    <p>Perguntas para conhecer o mundo um do outro. Os dois respondem a cada carta, um de cada vez, sem pressa. Dá para pular qualquer pergunta, e a ideia é escutar mais do que convencer.</p></div>
+    <p>Perguntas para conhecer o mundo um do outro. Escolham um tema ou deixem no 🎲 Misturado para vir de tudo um pouco. Os dois respondem a cada carta, um de cada vez, sem pressa. Dá para pular qualquer pergunta, e a ideia é escutar mais do que convencer.</p></div>
   <div class="chips" id="conLv"></div>
   <div class="card" id="conCard"></div>
   <div class="row">
@@ -431,16 +431,17 @@ for(const i of [0,1])$('#n'+i).oninput=e=>{nos.names[i]=e.target.value.trim().sl
 
 /* ---------- nossa conversa ---------- */
 const CON_ITEMS=Object.entries(CON).flatMap(([c,o])=>o.l.map(t=>({t,c})));
-const con=Object.assign({on:'inf',done:[],saved:[],turn:0,cur:null,end:false},store.get('con',{}));
-if(!CON[con.on])con.on='inf';
+const con=Object.assign({on:'mix',done:[],saved:[],turn:0,cur:null,end:false},store.get('con',{}));
+const inOn=i=>con.on==='mix'||CON_ITEMS[i].c===con.on;
+if(!CON[con.on]&&con.on!=='mix')con.on='mix';
 const conSave=()=>{store.set('con',con);send()};
-function conPick(){const left=CON_ITEMS.map((x,i)=>i).filter(i=>CON_ITEMS[i].c===con.on&&!con.done.includes(i));con.cur=left.length?pick(left):null;con.end=false}
+function conPick(){const left=CON_ITEMS.map((x,i)=>i).filter(i=>inOn(i)&&!con.done.includes(i));con.cur=left.length?pick(left):null;con.end=false}
 function conRender(anim){
- $('#conLv').innerHTML=Object.entries(CON).map(([k,c])=>{const tot=c.l.length,d=CON_ITEMS.filter((x,i)=>x.c===k&&con.done.includes(i)).length;return `<button class="chip ${con.on===k?'on':''}" style="--c:${c.c}" data-k="${k}">${c.n} <small>${d}/${tot}</small></button>`}).join('');
+ $('#conLv').innerHTML=`<button class="chip ${con.on==='mix'?'on':''}" style="--c:#fff" data-k="mix">🎲 Misturado <small>${con.done.length}/${CON_ITEMS.length}</small></button>`+Object.entries(CON).map(([k,c])=>{const tot=c.l.length,d=CON_ITEMS.filter((x,i)=>x.c===k&&con.done.includes(i)).length;return `<button class="chip ${con.on===k?'on':''}" style="--c:${c.c}" data-k="${k}">${c.n} <small>${d}/${tot}</small></button>`}).join('');
  document.querySelectorAll('#conLv .chip').forEach(b=>b.onclick=()=>{con.on=b.dataset.k;conPick();conSave();conRender(true)});
- const card=$('#conCard'),c=CON[con.on];card.classList.remove('closing');
+ const card=$('#conCard'),c=con.cur!=null&&!con.end?CON[CON_ITEMS[con.cur].c]:CON[con.on]||{n:'🎲 Misturado',c:'#ffcf5a'};card.classList.remove('closing');
  if(con.end){card.classList.add('closing');card.style.setProperty('--c','#ffcf5a');card.innerHTML=`<div class="emo">💌</div><div class="big">Para fechar</div><div class="sub" style="font-size:17px;color:#4a4566">Cada um conta para o outro:<br><b>uma coisa que vai levar desta conversa</b><br>e <b>um desejo para o outro no ano que vem</b>.<br><br>Se tiver vontade, termina com um abraço 🫂</div>`}
- else if(con.cur==null){card.style.setProperty('--c',c.c);card.innerHTML=`<div class="emo">🌟</div><div class="big">Vocês passaram por todas as perguntas de “${c.n.replace(/^\S+\s/,'')}”</div><div class="sub">Escolham outro tema lá em cima.</div>`}
+ else if(con.cur==null){card.style.setProperty('--c',c.c);card.innerHTML=`<div class="emo">🌟</div><div class="big">${con.on==='mix'?'Vocês passaram por todas as perguntas!':`Vocês passaram por todas as perguntas de “${c.n.replace(/^\S+\s/,'')}”`}</div><div class="sub">${con.on==='mix'?'Que conversa! Se quiserem, toquem em “Recomeçar do zero”.':'Escolham outro tema lá em cima, ou o 🎲 Misturado.'}</div>`}
  else{const it=CON_ITEMS[con.cur];card.style.setProperty('--c',c.c);const isS=con.saved.includes(con.cur);
   card.innerHTML=`<span class="tag" style="--cbg:${c.c}33;--c2:#3a3560">${c.n}</span>${isS?'<span class="num">⭐</span>':''}<div class="big">${esc(it.t)}</div><div class="turn">🎤 Quem responde primeiro: ${nm(con.turn)}</div>`}
  if(anim){card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip')}
@@ -452,10 +453,10 @@ function conRender(anim){
  $('#conSaved').querySelectorAll('button').forEach(b=>b.onclick=()=>{con.saved=con.saved.filter(x=>x!==+b.dataset.i);conSave();conRender()});
 }
 $('#conNext').onclick=()=>{if(con.end){con.end=false;if(con.cur==null)conPick()}else{if(con.cur!=null&&!con.done.includes(con.cur))con.done.push(con.cur);con.turn=1-con.turn;conPick()}conSave();conRender(true)};
-$('#conSkip').onclick=()=>{const prev=con.cur;const left=CON_ITEMS.map((x,i)=>i).filter(i=>CON_ITEMS[i].c===con.on&&!con.done.includes(i)&&i!==prev);if(left.length)con.cur=pick(left);conSave();conRender(true)};
+$('#conSkip').onclick=()=>{const prev=con.cur;const left=CON_ITEMS.map((x,i)=>i).filter(i=>inOn(i)&&!con.done.includes(i)&&i!==prev);if(left.length)con.cur=pick(left);conSave();conRender(true)};
 $('#conSave').onclick=()=>{if(con.cur==null)return;con.saved=con.saved.includes(con.cur)?con.saved.filter(x=>x!==con.cur):[...con.saved,con.cur];conSave();conRender()};
 $('#conEnd').onclick=()=>{con.end=true;conSave();conRender(true);confetti(60)};
-if(con.cur==null||!CON_ITEMS[con.cur]||CON_ITEMS[con.cur].c!==con.on)conPick();
+if(con.cur==null||!CON_ITEMS[con.cur]||!inOn(con.cur))conPick();
 conRender();
 nosRender();
 {const r=document.createElement('div');r.className='row';r.innerHTML='<button class="ghost" id="conRestart">Recomeçar do zero</button>';$('#v-con').append(r);$('#conRestart').onclick=()=>{if(!confirm('Recomeçar todas as perguntas e apagar as guardadas?'))return;Object.assign(con,{done:[],saved:[],turn:0,end:false});conPick();conSave();conRender(true)}}
@@ -615,7 +616,7 @@ function applyState(s){
    names:Array.isArray(n.names)?[0,1].map(k=>String(n.names[k]||'').slice(0,20)):nos.names});
   store.set('nos',nos);
  }
- if(c&&typeof c==='object'&&CON[c.on]){
+ if(c&&typeof c==='object'&&(CON[c.on]||c.on==='mix')){
   const N=CON_ITEMS.length,ok=a=>Array.isArray(a)?[...new Set(a.filter(x=>isIdx(x,N)))]:[];
   Object.assign(con,{on:c.on,done:ok(c.done),saved:ok(c.saved),turn:c.turn===1?1:0,cur:isIdx(c.cur,N)?c.cur:null,end:!!c.end});
   store.set('con',con);
