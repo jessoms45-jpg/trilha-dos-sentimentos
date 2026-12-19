@@ -119,6 +119,23 @@ footer{text-align:center;color:#ffffff66;font-size:13px;margin-top:30px}
 .rev{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;width:100%}
 .rev div{background:#f4f2ff;border-radius:16px;padding:10px;font-size:14px;color:var(--mut)}.rev b{color:var(--ink)}
 .rev span{display:block;font:600 20px Fredoka,Nunito,sans-serif;color:#5b3fa6;margin-top:2px}
+.tpl{display:grid;gap:8px}.tpl .pr{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center}
+.tpl .pr i{width:26px;height:26px;border-radius:50%;border:3px solid #fff;display:block}
+.tpl .pr button{min-height:40px;padding:4px 12px}
+.tlegend{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:13px}
+.tlegend span{background:#ffffff14;border-radius:999px;padding:3px 10px}.tlegend span b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--c)}
+.tboard{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:620px;width:100%;margin:0 auto;padding:10px;border-radius:22px;background:#ffffff10;border:1px solid #ffffff22}
+.sq{position:relative;aspect-ratio:1;border-radius:14px;background:var(--c);color:#1f1d3a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;box-shadow:inset 0 -4px 0 #0002;font-size:12px;line-height:1.1;text-align:center;padding:2px}
+.sq .e{font-size:clamp(16px,4vw,22px)}.sq .k{position:absolute;top:3px;left:6px;font-size:10px;opacity:.6}
+.sq.end{background:linear-gradient(135deg,#ffe08a,#ff9a4a)}.sq.start{background:#ffffffdd}
+.sq .pw{position:absolute;bottom:3px;left:0;right:0;display:flex;justify-content:center;flex-wrap:wrap;gap:1px}
+.sq .pw i{width:clamp(11px,2.6vw,16px);height:clamp(11px,2.6vw,16px);border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px #0006}
+.sq.hl{outline:3px solid #fff;outline-offset:1px}
+.tplay{display:grid;justify-items:center;gap:8px}
+.tturn{font:600 22px Fredoka,Nunito,sans-serif;display:flex;align-items:center;gap:8px}.tturn i{width:22px;height:22px;border-radius:50%;border:3px solid #fff}
+.die{font-size:54px;line-height:1;width:84px;height:84px;display:grid;place-items:center;background:#fff;color:#1f1d3a;border-radius:20px;font:700 46px Fredoka,Nunito,sans-serif;box-shadow:0 8px 20px #0005}
+.die.roll{animation:roll .5s}
+@keyframes roll{25%{transform:rotate(90deg) scale(.9)}50%{transform:rotate(180deg) scale(1.1)}75%{transform:rotate(270deg)}}
 #conf{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media (max-width:520px){.card{padding:28px 18px 22px;min-height:230px}.names{grid-template-columns:1fr}.timer{font-size:54px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -136,7 +153,8 @@ footer{text-align:center;color:#ffffff66;font-size:13px;margin-top:30px}
 <nav>
   <div class="grp" role="tablist">
     <b>Para a turma toda</b>
-    <button class="tab" data-v="prov" aria-selected="true">👉 Quem é mais provável</button>
+    <button class="tab" data-v="tri" aria-selected="true">🗺️ Trilha da conversa</button>
+    <button class="tab" data-v="prov">👉 Quem é mais provável</button>
     <button class="tab" data-v="mim">🎭 Mímica</button>
     <button class="tab" data-v="nunca">🙈 Eu nunca</button>
     <button class="tab" data-v="rol">🎡 Roleta de desafios</button>
@@ -160,8 +178,31 @@ footer{text-align:center;color:#ffffff66;font-size:13px;margin-top:30px}
 </nav>
 <div class="netbar" id="netbar" hidden><span class="dot" id="netDot"></span><span id="netTxt">Jogando neste celular</span><button class="pri" id="netBtn">📞 Jogar à distância</button></div>
 
+<!-- TRILHA DA CONVERSA -->
+<section id="v-tri" class="on">
+  <div class="intro"><h2>🗺️ Trilha da conversa</h2>
+    <p>Uma trilha de conversas para gente grande. Cada um joga o dado, anda pela trilha e responde a carta da cor da casa onde parou. Quem chega primeiro ganha, mas o melhor é a conversa no caminho 😉</p></div>
+  <div id="triSetup" class="panel">
+    <h3>Quem vai jogar?</h3>
+    <div id="triPl" class="tpl"></div>
+    <div class="row" style="margin-top:10px"><button class="ghost" id="triAdd">+ Jogador</button><button class="pri" id="triStart">Começar a trilha</button></div>
+  </div>
+  <div id="triGame" hidden>
+    <div class="tlegend" id="triLeg"></div>
+    <div class="tboard" id="triBoard"></div>
+    <div class="tplay">
+      <div class="tturn" id="triTurn"></div>
+      <div class="die" id="triDie">🎲</div>
+      <div class="row" id="triBtns"></div>
+    </div>
+    <div class="card" id="triCard" hidden></div>
+    <div class="row" id="triCardBtns"></div>
+    <div class="row"><button class="ghost" id="triNew">Novo jogo</button></div>
+  </div>
+</section>
+
 <!-- QUEM É MAIS PROVÁVEL -->
-<section id="v-prov" class="on">
+<section id="v-prov">
   <div class="intro"><h2>👉 Quem é mais provável…</h2>
     <p>Leia a carta em voz alta. No “3, 2, 1”, todo mundo aponta para alguém ao mesmo tempo. Quem receber mais dedos conta (ou se defende 😂).</p></div>
   <div class="deck" data-deck="prov"></div>
@@ -342,7 +383,7 @@ const CON={
 };
 
 /* ---------- abas ---------- */
-let view=store.get('view','prov');
+let view=store.get('view','tri');
 function show(v,remote){view=v;store.set('view',v);
  const bro=v==='nos'||v==='con';$('#netbar').hidden=!bro;if(bro&&!remote&&typeof broView!=='undefined'&&v!==broView){broView=v;send()}
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
@@ -403,6 +444,19 @@ const ENT={
  n3:{n:'3 · Entre nós',c:'#c36bff',l:["O que você acha que as pessoas desta roda ainda não sabem sobre você?","O que você admira em alguém daqui e nunca disse?","Que lembrança com alguém desta roda você guarda com carinho?","Teve algum momento em que você precisou de alguém daqui e não pediu?","O que você acha que a pessoa à sua direita precisa ouvir hoje?","Como seria a sua vida sem as pessoas desta roda?","O que você quer que a gente lembre desta noite?","Que palavra você daria para a pessoa à sua esquerda? Por quê?","Em que momento você se sentiu cuidado(a) por alguém daqui?","Que promessa você quer fazer para esta roda no próximo ano?"]},
  cor:{n:'✨ Coringa',c:'#3ed6c0',l:["Escreva um bilhete para alguém da roda e entregue no fim do jogo","Escolha alguém e conte o que você aprendeu com essa pessoa","Todo mundo responde: qual é a sua lembrança favorita com este grupo?","Faça para alguém daqui uma pergunta que você sempre quis fazer","Dê um abraço em quem você não abraça faz tempo","Conte para a pessoa à sua esquerda uma qualidade que você vê nela","Todo mundo diz uma palavra que resume esta conversa","Volte numa carta que alguém pulou e responda você"]}
 };
+
+const TRI_C={
+ leve:{n:'Leve',e:'😂',c:'#ffd27a',l:["Qual foi a coisa mais aleatória que você já comprou?","Qual app você abriria primeiro se ficasse um dia sem trabalho?","Qual é a sua comida de conforto?","Qual música você coloca para se animar?","Qual é a sua mania mais estranha?","Que série você indicaria para todo mundo daqui?","Qual foi o maior mico que você pagou no trabalho ou na faculdade?","Qual seria o título do filme da sua vida agora?","Se você tivesse um bar, qual seria o nome?","Qual é o seu talento inútil?","Qual moda dos anos 2000 você usaria de novo?","Qual é a coisa que você mais procrastina?","Qual foi o melhor rolê do seu ano?","Que emoji resume a sua semana?","Qual é o seu pedido certeiro no delivery?"]},
+ adulta:{n:'Vida adulta',e:'🧭',c:'#7fd6ff',l:["O que ninguém te contou sobre a vida adulta?","Qual foi a decisão mais adulta que você tomou este ano?","O que você faria se dinheiro não fosse problema por um ano?","Qual é a sua relação com o trabalho hoje: amor, ódio ou “é o que tem”?","Que conselho você daria para você com 18 anos?","O que te deixa orgulhoso(a) na pessoa que você virou?","Qual é a tarefa adulta que você mais odeia?","O que é descanso de verdade para você?","Que meta você abandonou e não se arrepende?","O que você ainda quer aprender a fazer sozinho(a)?","Como você lida quando as coisas não saem como planejado?","Qual foi o maior risco que você já correu? Valeu a pena?","O que você mudaria na sua rotina amanhã, se pudesse?","Qual é a sua definição de uma vida boa?","Qual foi o dinheiro mais bem gasto da sua vida?"]},
+ rel:{n:'Relações',e:'💛',c:'#ff9bb8',l:["O que faz alguém virar seu amigo ou sua amiga de verdade?","Qual amizade mudou a sua vida?","O que você aprendeu com a sua família sobre amar?","Qual é a sua forma preferida de demonstrar carinho?","O que você não aceita mais numa relação?","Quem você gostaria de ver mais vezes no ano que vem?","Qual foi a conversa mais importante que você teve este ano?","Que tipo de pessoa te faz bem?","O que você gostaria de agradecer a alguém e ainda não agradeceu?","Como você sabe que pode confiar em alguém?","Que relação você está aprendendo a cuidar melhor?","Qual foi a vez em que alguém te surpreendeu com cuidado?","O que você precisa de alguém quando está mal?","Qual é a melhor coisa de ter as pessoas desta roda por perto?","Qual pessoa te ensinou algo sem nem saber?"]},
+ eu:{n:'Sobre mim',e:'🌱',c:'#9be38a',l:["O que você está aprendendo sobre si mesmo(a) ultimamente?","Qual foi o momento em que você mais se sentiu você este ano?","O que te tira do eixo com facilidade?","Qual parte de você mudou muito nos últimos anos?","O que você faz quando ninguém está vendo e te faz bem?","Qual é a crítica que mais te pega? Por quê?","O que te dá coragem?","Do que você sente falta em você de uns anos atrás?","Que hábito pequeno fez diferença na sua vida?","Qual é a sua maior qualidade, sem modéstia?","O que você precisou deixar ir este ano?","Quando você se sente mais em paz?","Que medo você venceu, ou está vencendo?","Qual sonho você ainda não contou para muita gente?","O que você quer cultivar mais em você no ano que vem?"]},
+ hip:{n:'E se…',e:'🎲',c:'#c2a6ff',l:["E se você pudesse viver um ano em qualquer cidade do mundo?","E se você pudesse ter uma conversa com você aos 10 anos?","E se você pudesse mudar de profissão amanhã, sem riscos?","E se você pudesse saber uma verdade sobre o futuro?","E se você pudesse repetir um dia da sua vida?","E se você tivesse que viver só com 3 objetos?","E se você ganhasse um dia extra por semana?","E se você pudesse jantar com qualquer pessoa, viva ou não?","E se você pudesse apagar uma única preocupação da sua cabeça?","E se você fosse famoso(a) por um motivo só: qual seria?","E se você pudesse dominar uma habilidade em uma noite?","E se você tivesse que dar uma palestra amanhã: sobre o quê?","E se você pudesse mandar uma mensagem para você daqui a 10 anos?","E se a sua vida tivesse trilha sonora: que música tocaria agora?","E se você pudesse mudar uma regra do mundo?"]}
+};
+const TRI_KEYS=Object.keys(TRI_C);
+// casas: 0 início, 29 chegada; especiais: ⭐ todos respondem, 🎁 você escolhe quem responde, 🚀 avance 2
+const TRI_SQ=(()=>{const sp={5:'esc',7:'todos',11:'avanca',15:'todos',19:'avanca',23:'todos',25:'esc'};let k=0;return Array.from({length:30},(_,i)=>i===0?'start':i===29?'end':sp[i]||TRI_KEYS[k++%TRI_KEYS.length])})();
+const TRI_SP={todos:{n:'Todo mundo responde',e:'⭐',c:'#fff3b0'},esc:{n:'Você escolhe quem responde',e:'🎁',c:'#ffd0f0'},avanca:{n:'Avance 2 casas',e:'🚀',c:'#a8f0e0'}};
+const TRI_COL=['#ff6b9a','#3ed6c0','#ffcf5a','#8f7bff','#ff9a4a','#4aa8ff','#7ee06b','#ff5f5f'];
 /* ---------- confete ---------- */
 const cv=$('#conf'),cx=cv.getContext('2d');let parts=[],raf=0;
 function confetti(n=140){cv.width=innerWidth;cv.height=innerHeight;const cols=['#ffcf5a','#ff6b9a','#3ed6c0','#8f7bff','#ff9a4a','#fff'];
@@ -456,6 +510,79 @@ mimRender();
 Deck('cas',{items:Object.entries(CAS).flatMap(([c,o])=>o.l.map(t=>({t,c}))),cats:CAS,color:'#ff8fb1',emo:'💞'});
 Deck('pri',{items:Object.entries(PRI).flatMap(([c,o])=>o.l.map(t=>({t,c}))),cats:PRI,color:'#ffcf5a',emo:'🎀'});
 Deck('ent',{items:Object.entries(ENT).flatMap(([c,o])=>o.l.map(t=>({t,c}))),cats:ENT,color:'#c36bff',emo:'🕯️',onlyFirst:'n1'});
+
+/* ---------- trilha da conversa ---------- */
+const tri=Object.assign({players:[{n:'',pos:0},{n:'',pos:0}],turn:0,phase:'setup',card:null,decks:{},die:0,done:[]},store.get('tri',{}));
+if(!Array.isArray(tri.players)||tri.players.length<2)tri.players=[{n:'',pos:0},{n:'',pos:0}];
+const triSave=()=>store.set('tri',tri);
+const tName=i=>esc(tri.players[i].n||('Jogador '+(i+1)));
+let triBusy=false;
+function triDraw(cat){const all=cat==='any';const pool=all?TRI_KEYS:[cat];const k=all?pick(TRI_KEYS):cat;
+ const d=tri.decks[k];const L=TRI_C[k].l;
+ if(!d||!Array.isArray(d.order)||d.order.length!==L.length||d.i>=L.length)tri.decks[k]={order:shuffle(L.map((_,i)=>i)),i:0};
+ const D=tri.decks[k];return {k,t:L[D.order[D.i++]]}}
+function triSetupRender(){
+ $('#triPl').innerHTML=tri.players.map((p,i)=>`<div class="pr"><i style="background:${TRI_COL[i]}"></i><input data-i="${i}" maxlength="16" placeholder="Jogador ${i+1}" value="${esc(p.n)}"><button class="ghost" data-x="${i}" ${tri.players.length<=2?'disabled':''} aria-label="Tirar">✕</button></div>`).join('');
+ $('#triAdd').disabled=tri.players.length>=8;
+ $('#triPl').querySelectorAll('input').forEach(x=>x.oninput=()=>{tri.players[+x.dataset.i].n=x.value.trim();triSave()});
+ $('#triPl').querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>{tri.players.splice(+x.dataset.x,1);triSave();triSetupRender()});
+}
+function triRender(){
+ const setup=tri.phase==='setup';$('#triSetup').hidden=!setup;$('#triGame').hidden=setup;
+ if(setup){triSetupRender();return}
+ $('#triLeg').innerHTML=TRI_KEYS.map(k=>`<span style="--c:${TRI_C[k].c}"><b></b>${TRI_C[k].e} ${TRI_C[k].n}</span>`).join('')+`<span style="--c:#fff3b0"><b></b>⭐ Todos</span><span style="--c:#ffd0f0"><b></b>🎁 Você escolhe</span><span style="--c:#a8f0e0"><b></b>🚀 Avance 2</span>`;
+ const cells=[];for(let r=0;r<5;r++)for(let c=0;c<6;c++)cells.push(r*6+(r%2?5-c:c));
+ const cur=tri.players[tri.turn];
+ $('#triBoard').innerHTML=cells.map(i=>{const t=TRI_SQ[i],o=TRI_C[t]||TRI_SP[t];
+  const pw=tri.players.map((p,j)=>p.pos===i?`<i style="background:${TRI_COL[j]}" title="${tName(j)}"></i>`:'').join('');
+  const body=t==='start'?'<span class="e">🚩</span>Início':t==='end'?'<span class="e">🏁</span>Chegada':`<span class="e">${o.e}</span>`;
+  return `<div class="sq ${t==='start'?'start':t==='end'?'end':''} ${cur&&cur.pos===i&&tri.phase!=='end'?'hl':''}" style="--c:${o?o.c:'#fff'}"><span class="k">${i||''}</span>${body}<span class="pw">${pw}</span></div>`}).join('');
+ $('#triTurn').innerHTML=tri.phase==='end'?'🏆 Fim de jogo!':`<i style="background:${TRI_COL[tri.turn]}"></i>Vez de ${tName(tri.turn)}`;
+ $('#triDie').textContent=tri.die||'🎲';
+ const b=$('#triBtns'),card=$('#triCard'),cb=$('#triCardBtns');
+ b.innerHTML=tri.phase==='roll'?`<button class="pri" id="triRoll">Jogar o dado</button>`:'';
+ if(tri.phase==='roll')$('#triRoll').onclick=triRoll;
+ card.hidden=!tri.card;cb.innerHTML='';
+ if(tri.card){const C=tri.card,o=C.k?TRI_C[C.k]:null,sp=C.sp?TRI_SP[C.sp]:null;
+  card.style.setProperty('--c',sp?sp.c:o?o.c:'#ffcf5a');
+  let pre=C.sp==='todos'?'⭐ Todo mundo responde!':C.sp==='esc'?`🎁 ${tName(C.p)} escolhe quem vai responder`:C.fin?`🏁 ${tName(C.p)} chegou! Pergunta da chegada:`:`${tName(C.p)} responde`;
+  card.innerHTML=(o?`<span class="tag" style="--cbg:${o.c}55;--c2:#3a3560">${o.e} ${o.n}</span>`:'')+`<div class="pre">${pre}</div><div class="big">${esc(C.t)}</div>`+(C.msg?`<div class="sub">${C.msg}</div>`:'');
+  if(tri.phase==='card'){cb.innerHTML=`<button class="ghost" id="triSkip">Trocar pergunta</button><button class="pri" id="triOk">Próximo jogador ➜</button>`;$('#triOk').onclick=triNext;$('#triSkip').onclick=()=>{const n=triDraw(C.k);C.t=n.t;triSave();triRender()}}
+ }
+ if(tri.phase==='end'){const rank=tri.done.map((j,x)=>`${x+1}º ${tName(j)}`).join(' · ');
+  card.hidden=false;card.style.setProperty('--c','#ffcf5a');card.innerHTML=`<div class="emo">🏆</div><div class="big">${tName(tri.done[0])} chegou primeiro!</div><div class="sub">${rank}<br>Obrigado(a) pelas conversas 💛</div>`;
+  const left=tri.players.length-tri.done.length;
+  cb.innerHTML=(left>1?`<button class="ghost" id="triCont">Continuar até todos chegarem</button>`:'')+`<button class="pri" id="triAgain">Jogar de novo</button>`;
+  if(left>1)$('#triCont').onclick=()=>{tri.cont=true;tri.phase='roll';tri.card=null;triAdvanceTurn();triSave();triRender()};
+  $('#triAgain').onclick=triRestart}
+}
+function triAdvanceTurn(){const n=tri.players.length;for(let s=1;s<=n;s++){const j=(tri.turn+s)%n;if(!tri.done.includes(j)){tri.turn=j;return}}}
+function triRoll(){if(triBusy)return;triBusy=true;tri.card=null;const d=1+(Math.random()*6|0);const die=$('#triDie');die.classList.remove('roll');void die.offsetWidth;die.classList.add('roll');
+ let f=0;const spin=setInterval(()=>{die.textContent=1+(Math.random()*6|0);if(++f>=6){clearInterval(spin);tri.die=d;die.textContent=d;triMove(d,()=>{triBusy=false})}},80);
+ tri.phase='move';$('#triBtns').innerHTML=''}
+function triMove(n,done,noChain){const p=tri.players[tri.turn];let k=0;tri.phase='move';
+ const st=setInterval(()=>{if(k>=n||p.pos>=29){clearInterval(st);triLand(done,noChain);return}p.pos++;k++;triRender()},260)}
+function triLand(done,noChain){const i=tri.turn,p=tri.players[i];let t=TRI_SQ[p.pos];
+ if(t==='end'){if(!tri.done.includes(i))tri.done.push(i);const c=triDraw('any');tri.card={...c,p:i,fin:true};
+  confetti(150);tri.phase='card';tri.finPending=!tri.cont&&tri.done.length===1;triSave();triRender();done();return}
+ if(t==='avanca'&&!noChain){tri.card={sp:'avanca',t:'Avance 2 casas!',p:i};triRender();setTimeout(()=>{tri.card=null;triMove(2,done,true)},1100);return}
+ if(t==='avanca')t=pick(TRI_KEYS);
+ triResolve(i,t);done()}
+function triResolve(i,t){
+ if(t==='todos'||t==='esc'){const c=triDraw('any');tri.card={...c,sp:t,p:i}}
+ else if(t==='start'){tri.card={k:null,t:'Fala um pouco de como você chegou nesta festa hoje 😄',p:i}}
+ else{const c=triDraw(t);tri.card={...c,p:i}}
+ tri.phase='card';triSave();triRender();setTimeout(()=>$('#triCard').scrollIntoView({block:'nearest',behavior:'smooth'}),50)}
+function triNext(){tri.card=null;
+ if(tri.finPending){tri.finPending=false;tri.phase='end';triSave();triRender();return}
+ if(tri.done.length>=tri.players.length){tri.phase='end';triSave();triRender();return}
+ triAdvanceTurn();tri.phase='roll';triSave();triRender()}
+function triRestart(){tri.players.forEach(p=>p.pos=0);Object.assign(tri,{turn:0,phase:'setup',card:null,die:0,done:[],cont:false,finPending:false});triSave();triRender()}
+$('#triAdd').onclick=()=>{if(tri.players.length<8){tri.players.push({n:'',pos:0});triSave();triSetupRender();const ins=$('#triPl').querySelectorAll('input');ins[ins.length-1].focus()}};
+$('#triStart').onclick=()=>{tri.players.forEach(p=>p.pos=0);Object.assign(tri,{turn:0,phase:'roll',card:null,die:0,done:[],cont:false,finPending:false});triSave();triRender()};
+$('#triNew').onclick=()=>{if(!confirm('Começar um novo jogo? (os nomes continuam)'))return;triRestart()};
+if(tri.phase==='move')tri.phase='roll';
+triRender();
 
 /* ---------- quanto você me conhece ---------- */
 const kn=Object.assign({names:['',''],order:shuffle(KN.map((_,i)=>i)),i:0,turn:0,pts:[0,0]},store.get('kn',{}));
