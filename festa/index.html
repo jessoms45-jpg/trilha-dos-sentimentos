@@ -147,6 +147,16 @@ footer{text-align:center;color:#ffffff66;font-size:13px;margin-top:30px}
     <button class="tab" data-v="nos">⚡ Quem de nós dois?</button>
     <button class="tab" data-v="con">💛 Nossa conversa</button>
   </div>
+  <div class="grp irm" role="tablist">
+    <b>Eu e meu esposo</b>
+    <button class="tab" data-v="kn">😄 Quanto você me conhece?</button>
+    <button class="tab" data-v="cas">💞 Nós dois</button>
+  </div>
+  <div class="grp irm" role="tablist">
+    <b>Eu e minhas primas</b>
+    <button class="tab" data-v="pri">🎀 Primas de infância</button>
+    <button class="tab" data-v="ent">🕯️ Entre nós</button>
+  </div>
 </nav>
 <div class="netbar" id="netbar" hidden><span class="dot" id="netDot"></span><span id="netTxt">Jogando neste celular</span><button class="pri" id="netBtn">📞 Jogar à distância</button></div>
 
@@ -248,6 +258,42 @@ footer{text-align:center;color:#ffffff66;font-size:13px;margin-top:30px}
   <div class="row"><button class="ghost dk" id="netLeave" hidden>Sair da sala</button><button class="ghost dk" id="netClose">Fechar</button></div>
 </div></div>
 
+<!-- QUANTO VOCÊ ME CONHECE -->
+<section id="v-kn">
+  <div class="intro"><h2>😄 Quanto você me conhece?</h2>
+    <p>Um de cada vez tenta adivinhar a resposta sobre o outro. Quem está sendo “adivinhado” diz se acertou. Vale discutir se a resposta foi “quase” 😂</p></div>
+  <div class="panel names">
+    <div><label for="k0">Eu</label><input id="k0" maxlength="20" placeholder="Seu nome"></div>
+    <div><label for="k1">Meu esposo</label><input id="k1" maxlength="20" placeholder="Nome dele"></div>
+  </div>
+  <div class="duel"><div class="sc"><b id="kp0">0</b><span id="kl0">Eu</span></div><div style="font-size:26px">💘</div><div class="sc"><b id="kp1">0</b><span id="kl1">Meu esposo</span></div></div>
+  <div class="card" id="knCard" style="--c:#ff8fb1"></div>
+  <div class="row" id="knBtns"></div>
+  <div class="row"><button class="ghost" id="knRestart">Recomeçar o jogo</button></div>
+</section>
+
+<!-- CASAL -->
+<section id="v-cas">
+  <div class="intro"><h2>💞 Nós dois</h2>
+    <p>Cartas para o casal: lembranças, carinho, sonhos e alguns desafios fofos. Os dois respondem cada carta, um de cada vez. Escolham os temas ou deixem todos ligados para misturar.</p></div>
+  <div class="deck" data-deck="cas"></div>
+</section>
+
+<!-- PRIMAS -->
+<section id="v-pri">
+  <div class="intro"><h2>🎀 Primas de infância</h2>
+    <p>Para quem cresceu junto: lembranças, “quem de nós…” (todo mundo aponta no 3, 2, 1) e como estamos hoje. Quem tira a carta responde primeiro e depois a roda completa.</p></div>
+  <div class="deck" data-deck="pri"></div>
+</section>
+
+<!-- ENTRE NÓS -->
+<section id="v-ent">
+  <div class="intro"><h2>🕯️ Entre nós</h2>
+    <p>Um jogo de conversas profundas, para qualquer roda. São 3 níveis: comecem pelo 1 e avancem quando sentirem que a conversa pediu. As cartas ✨ Coringa são ações para fazer junto.</p>
+    <span class="how">Combinados: escutar sem interromper, ninguém é obrigado a responder e o que é dito aqui fica aqui 🤍</span></div>
+  <div class="deck" data-deck="ent"></div>
+</section>
+
 <footer>Os jogos da turma funcionam num aparelho só: é só passar o celular de mão em mão. Os jogos com o irmão também funcionam à distância, cada um no seu celular. Boas festas! 🥂</footer>
 </div>
 
@@ -306,11 +352,11 @@ function show(v,remote){view=v;store.set('view',v);
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{show(b.dataset.v);window.scrollTo({top:0,behavior:'smooth'})});
 
 /* ---------- baralho genérico ---------- */
-function Deck(key,{items,cats,pre,color,emo,sub,btn='Próxima carta'}){
+function Deck(key,{items,cats,pre,color,emo,sub,btn='Próxima carta',onlyFirst}){
  const root=document.querySelector(`[data-deck="${key}"]`);
  let st=store.get('d-'+key,null);
  const pool=()=>items.filter(it=>!cats||st.on.includes(it.c));
- const fresh=keep=>{const on=keep||(cats?Object.keys(cats):[]);st={on,order:[],i:-1};st.order=shuffle(pool().map(it=>items.indexOf(it)))};
+ const fresh=keep=>{const on=keep||(cats?(onlyFirst?[onlyFirst]:Object.keys(cats)):[]);st={on,order:[],i:-1};st.order=shuffle(pool().map(it=>items.indexOf(it)))};
  if(!st||!Array.isArray(st.order)||st.order.some(i=>!items[i]))fresh();
  root.innerHTML=(cats?`<div class="chips"></div>`:'')+`<div class="card"></div><div class="row"><button class="ghost bk">Voltar</button><button class="pri nx">${btn}</button></div><div class="cnt"></div>`;
  const card=root.querySelector('.card'),cnt=root.querySelector('.cnt');
@@ -338,6 +384,25 @@ Deck('prov',{items:PROV.map(t=>({t})),pre:'Quem é mais provável de…',color:'
 Deck('nunca',{items:NUNCA.map(t=>({t})),pre:'Eu nunca…',color:'#ff6b9a',emo:'🙈',sub:'Quem já fez abaixa um dedo ✋'});
 Deck('retro',{items:Object.entries(RETRO).flatMap(([c,o])=>o.l.map(t=>({t,c}))),cats:RETRO,color:'#ffcf5a',emo:'🗓️'});
 
+
+const KN=["Qual é a comida preferida de {x}?","O que {x} pediria num restaurante que nunca foi?","Qual é a maior mania de {x}?","Qual música {x} canta quando acha que ninguém está ouvindo?","Qual é o maior medo de {x}?","O que deixa {x} de mau humor na hora?","Qual seria a viagem dos sonhos de {x}?","Que filme ou série {x} veria de novo mil vezes?","Qual é o doce que {x} não resiste?","O que {x} faria com um dia inteiro livre?","Qual comida {x} não come de jeito nenhum?","Que presente deixaria {x} feliz de verdade?","Qual era o apelido de infância de {x}?","Qual foi o primeiro emprego de {x}?","Qual é a bebida preferida de {x}?","Qual é a parte do dia preferida de {x}?","Quem é uma pessoa que {x} admira muito?","O que {x} vive esquecendo?","Qual é a frase que {x} mais fala?","O que {x} queria ser quando criança?","O que acalma {x} depois de um dia difícil?","Qual é o maior talento de {x}, na opinião de {x}?","Qual cheiro {x} ama?","Qual foi o momento mais feliz de {x} este ano?","Qual é a estação do ano favorita de {x}?","Se {x} ganhasse na loteria, qual seria a primeira compra?","Qual é o maior sonho de {x} hoje?","Do que {x} mais sente falta da infância?","Que animal {x} seria?","Qual é o emoji que {x} mais usa?","Qual tarefa de casa {x} mais odeia?","Que superpoder {x} escolheria?","Qual lembrança do nosso namoro {x} mais gosta?","O que {x} pensou no nosso primeiro encontro?","Qual foi a viagem nossa que {x} mais gostou?","Qual é a nossa música, na opinião de {x}?","O que {x} faria se ficasse invisível por um dia?","Qual é o lugar da casa preferido de {x}?","O que {x} pede quando está doente?","Qual é a palavra que {x} usaria para descrever o nosso ano?"];
+const CAS={
+ hist:{n:'📖 Nossa história',c:'#ff8fb1',l:["Qual foi a primeira coisa que você reparou em mim?","Do que você lembra do nosso primeiro encontro?","Em que momento você percebeu que queria ficar comigo?","Qual foi a nossa maior aventura juntos?","Qual momento difícil a gente superou que te deu orgulho de nós?","Qual é a sua lembrança favorita deste ano com a gente?","Qual foi a vez em que você mais riu comigo?","Que fase da nossa história você viveria de novo?"]},
+ car:{n:'🫶 Carinho',c:'#ffb86b',l:["Qual gesto meu faz você se sentir mais cuidado(a)?","Quando você mais se sente em casa comigo?","O que você admira em mim e talvez nunca tenha dito?","Qual é o seu jeito preferido de receber carinho?","Tem alguma coisa pequena que eu poderia fazer mais vezes?","O que você mais gosta na nossa rotina?","Qual qualidade minha você gostaria de ter?","Como eu posso te apoiar melhor nos dias difíceis?"]},
+ son:{n:'🌅 Sonhos',c:'#8f7bff',l:["Onde você se vê com a gente daqui a 5 anos?","Que viagem você quer fazer comigo?","Que tradição só nossa a gente podia criar?","O que você quer que a gente aprenda junto?","Como seria um domingo perfeito para nós dois?","Que sonho seu eu posso ajudar a realizar?","O que você quer que a gente faça mais no ano que vem?","Que casal você quer que a gente seja daqui a 30 anos?"]},
+ des:{n:'💌 Desafios fofos',c:'#3ed6c0',l:["Diga 3 coisas que você ama em mim","Olhem nos olhos um do outro por 30 segundos, sem falar nada","Conte como você descreveria a gente para quem não nos conhece","Imite o meu jeito quando estou com fome","Escolha uma música para a gente dançar agora","Faça um brinde para o nosso ano","Diga um elogio que você nunca me disse","Faça uma promessa fofa para o ano que vem","Dê um abraço de 20 segundos","Conte qual foi o dia em que você mais se sentiu amado(a) por mim"]}
+};
+const PRI={
+ lem:{n:'🧸 Lembra quando…',c:'#ffcf5a',l:["Qual era a brincadeira que a gente mais fazia quando se encontrava?","Qual foi a maior arte que a gente aprontou junto?","Lembra de alguma bronca que a gente levou junto? Conta!","Qual casa da família era o nosso ponto de encontro?","Qual cheiro ou comida te leva direto para a nossa infância?","Que música a gente cantava ou dançava sem parar?","Qual moda a gente seguia e hoje dá vergonha?","Qual festa de família da infância ficou marcada para você?","Quem era a mais medrosa? E a mais corajosa?","Que segredo de infância já dá para contar hoje?","Qual desenho, novela ou filme a gente via junto?","Qual viagem ou férias juntas foi inesquecível?"]},
+ quem:{n:'👉 Quem de nós…',c:'#ff6b9a',l:["Quem de nós era a mais mandona nas brincadeiras?","Quem de nós chorava mais fácil?","Quem de nós mais mudou desde a infância?","Quem de nós continua igualzinha?","Quem de nós toparia primeiro uma aventura maluca?","Quem de nós dá os melhores conselhos?","Quem de nós é a mais organizada?","Quem de nós conta as melhores histórias?","Quem de nós seria a tia mais divertida?","Quem de nós demora mais para responder no grupo?","Quem de nós é a mais parecida com alguém mais velho da família?","Quem de nós dançaria em cima da mesa hoje?"]},
+ hoje:{n:'🌷 Hoje, adultas',c:'#8f7bff',l:["O que a menina que você foi acharia da mulher que você é hoje?","O que você aprendeu com a nossa família e leva para a vida?","Uma coisa da sua vida hoje que você queria que a gente soubesse","Qual é a maior diferença entre a sua vida de 10 anos atrás e a de hoje?","Do que você sente mais saudade da nossa infância?","Que tradição nossa você quer passar adiante?","O que você admira em uma prima desta roda?","Como a gente pode se ver mais vezes no ano que vem?"]}
+};
+const ENT={
+ n1:{n:'1 · Aquecer',c:'#ffcf5a',l:["Que música você acha que combina com a pessoa à sua direita? Por quê?","Que profissão você imagina para a pessoa à sua esquerda numa outra vida?","Qual é o seu jeito de recarregar as energias?","Qual foi a melhor notícia que você recebeu este ano?","Que pequena coisa do dia a dia te deixa feliz?","Qual é o conselho que você mais ouviu e menos seguiu?","O que você acha que as pessoas pensam de você logo que te conhecem? E o que é verdade?","Qual é uma opinião sua que quase ninguém aqui conhece?","Em que lugar do mundo você se sente em paz?","O que a criança que você foi diria se te visse agora?","Que hábito seu você gostaria de mudar, e qual gostaria de manter para sempre?","Qual foi o elogio que mais marcou você?"]},
+ n2:{n:'2 · Aprofundar',c:'#ff8f6b',l:["O que você está aprendendo sobre si mesmo(a) ultimamente?","Qual é a coisa mais difícil para você pedir aos outros?","Quando você se sentiu mais sozinho(a)? O que te ajudou?","O que você precisava ouvir mais vezes?","Qual parte de você você costuma esconder para agradar os outros?","O que você tem medo de perder?","Qual escolha mudou o rumo da sua vida?","Tem algo que você gostaria de perdoar, em você ou em alguém?","Quando foi a última vez que você chorou? O que estava sentindo?","Que história sobre você mesmo(a) você está pronto(a) para mudar?","Do que você se orgulha e quase ninguém viu?","O que você anda carregando sozinho(a) agora?"]},
+ n3:{n:'3 · Entre nós',c:'#c36bff',l:["O que você acha que as pessoas desta roda ainda não sabem sobre você?","O que você admira em alguém daqui e nunca disse?","Que lembrança com alguém desta roda você guarda com carinho?","Teve algum momento em que você precisou de alguém daqui e não pediu?","O que você acha que a pessoa à sua direita precisa ouvir hoje?","Como seria a sua vida sem as pessoas desta roda?","O que você quer que a gente lembre desta noite?","Que palavra você daria para a pessoa à sua esquerda? Por quê?","Em que momento você se sentiu cuidado(a) por alguém daqui?","Que promessa você quer fazer para esta roda no próximo ano?"]},
+ cor:{n:'✨ Coringa',c:'#3ed6c0',l:["Escreva um bilhete para alguém da roda e entregue no fim do jogo","Escolha alguém e conte o que você aprendeu com essa pessoa","Todo mundo responde: qual é a sua lembrança favorita com este grupo?","Faça para alguém daqui uma pergunta que você sempre quis fazer","Dê um abraço em quem você não abraça faz tempo","Conte para a pessoa à sua esquerda uma qualidade que você vê nela","Todo mundo diz uma palavra que resume esta conversa","Volte numa carta que alguém pulou e responda você"]}
+};
 /* ---------- confete ---------- */
 const cv=$('#conf'),cx=cv.getContext('2d');let parts=[],raf=0;
 function confetti(n=140){cv.width=innerWidth;cv.height=innerHeight;const cols=['#ffcf5a','#ff6b9a','#3ed6c0','#8f7bff','#ff9a4a','#fff'];
@@ -387,6 +452,30 @@ mimRender();
   setTimeout(()=>{busy=false;$('#spin').disabled=false;cur=i;showCh(i,pick(ROL[i].l));confetti(50)},4300)};
  $('#rolOther').onclick=()=>{if(cur==null)return;const l=ROL[cur].l;const now=card.querySelector('.big').textContent;showCh(cur,pick(l.filter(x=>x!==now)))};
 })();
+
+Deck('cas',{items:Object.entries(CAS).flatMap(([c,o])=>o.l.map(t=>({t,c}))),cats:CAS,color:'#ff8fb1',emo:'💞'});
+Deck('pri',{items:Object.entries(PRI).flatMap(([c,o])=>o.l.map(t=>({t,c}))),cats:PRI,color:'#ffcf5a',emo:'🎀'});
+Deck('ent',{items:Object.entries(ENT).flatMap(([c,o])=>o.l.map(t=>({t,c}))),cats:ENT,color:'#c36bff',emo:'🕯️',onlyFirst:'n1'});
+
+/* ---------- quanto você me conhece ---------- */
+const kn=Object.assign({names:['',''],order:shuffle(KN.map((_,i)=>i)),i:0,turn:0,pts:[0,0]},store.get('kn',{}));
+if(!Array.isArray(kn.order)||kn.order.length!==KN.length)kn.order=shuffle(KN.map((_,i)=>i));
+const knSave=()=>store.set('kn',kn);
+const kName=i=>esc(kn.names[i]||(i?'Meu esposo':'Eu'));
+function knRender(anim){
+ for(const i of [0,1]){$('#kp'+i).textContent=kn.pts[i];$('#kl'+i).innerHTML=kName(i)+' acertou';const n=$('#k'+i);if(document.activeElement!==n)n.value=kn.names[i]}
+ const card=$('#knCard'),b=$('#knBtns');
+ if(kn.i>=KN.length){const w=kn.pts[0]===kn.pts[1]?'Empate! Vocês se conhecem na mesma medida 💘':`${kName(kn.pts[0]>kn.pts[1]?0:1)} venceu! 🏆`;card.innerHTML=`<div class="emo">💘</div><div class="big">Fim do jogo!</div><div class="sub">${w}</div>`;b.innerHTML=`<button class="pri" id="knAgain">Jogar de novo</button>`;$('#knAgain').onclick=knReset;return}
+ const g=kn.turn,t=1-g,q=esc(KN[kn.order[kn.i]]).replace(/\{x\}/g,`<span style="color:#d6336c">${kName(t)}</span>`);
+ card.innerHTML=`<span class="num">${kn.i+1}/${KN.length}</span><div class="pre">🎯 Vez de ${kName(g)} adivinhar</div><div class="big">${q}</div><div class="sub">${kName(g)} responde, e ${kName(t)} diz se acertou.</div>`;
+ if(anim){card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip')}
+ b.innerHTML=`<button class="no" data-r="0">❌ Errou</button><button class="ok" data-r="1">✅ Acertou!</button>`;
+ b.querySelectorAll('button').forEach(x=>x.onclick=()=>{if(x.dataset.r==='1'){kn.pts[g]++;confetti(40)}kn.i++;kn.turn=1-kn.turn;knSave();knRender(true)});
+}
+function knReset(){Object.assign(kn,{order:shuffle(KN.map((_,i)=>i)),i:0,turn:0,pts:[0,0]});knSave();knRender(true)}
+for(const i of [0,1])$('#k'+i).oninput=e=>{kn.names[i]=e.target.value.trim().slice(0,20);knSave();knRender()};
+$('#knRestart').onclick=()=>{if(kn.i>0&&!confirm('Recomeçar e zerar o placar?'))return;knReset()};
+knRender();
 
 /* ---------- quem de nós dois ---------- */
 const nos=Object.assign({names:['',''],order:shuffle(NOS.map((_,i)=>i)),i:0,agr:0,dis:0,voted:false,v:[null,null]},store.get('nos',{}));
